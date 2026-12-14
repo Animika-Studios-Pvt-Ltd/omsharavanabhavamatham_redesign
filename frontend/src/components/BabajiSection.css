@@ -65,14 +65,12 @@
 }
 
 .babaji-motif-img {
-  height: 24px;
-  width: auto;
-  object-fit: contain;
+  display: block;
 }
 
 .babaji-heading {
   margin-top: 12px;
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: 3.6px;
   color: #6b2121;
@@ -80,7 +78,8 @@
 
 .babaji-bio {
   margin: 12px auto 0;
-  font-size: 12px;
+  width: 52%;
+  font-size: 15px;
   line-height: 1.625;
   color: #475569;
 }
@@ -93,8 +92,8 @@
   display: inline-block;
   border-radius: 9999px;
   background-color: #7a1c1c;
-  padding: 8px 32px;
-  font-size: 12px;
+  padding: 9px 36px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.4px;
   color: #ffffff;

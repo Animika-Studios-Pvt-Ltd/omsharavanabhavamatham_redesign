@@ -30,10 +30,9 @@ export default function BabajiSection() {
 
       {/* Bio Paragraph */}
       <p className="babaji-bio">
-        Sri Sharavana Baba is a spiritual master and humanitarian whose life and teachings
-        inspire countless devotees across the world. Through the Shree Sharavana Baba Foundation
-        and its Ashrams, Babaji guides seekers on the path of devotion, selfless service, and
-        inner awakening.
+        Babaji was born to a humble family in the village of Sreekrishnapuram, Kerala.
+        Swami Murali Krishna is the eighth child of Smt. Lakshmi Ammal and the late
+        Sri Krishnankutty Gupthan. Despite the definite signs of divinity
       </p>
 
       {/* Read More Button */}
