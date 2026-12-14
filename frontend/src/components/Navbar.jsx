@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import './Navbar.css';
 
 const NAV_LINKS = [
   { label: 'ABOUT US', href: '#about' },
@@ -15,28 +16,28 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center px-8 sm:px-14 lg:px-20">
-      <div className="pointer-events-auto flex w-full max-w-[1140px] items-center justify-between rounded-b-[24px] bg-white px-5 py-2 shadow-sm sm:rounded-b-[28px] sm:px-8 sm:py-2.5">
+    <header className="navbar-header">
+      <div className="navbar-bar">
         {/* Circular Foundation Logo overlapping into hero */}
         <a
           href="#"
-          className="relative z-30 -mb-12 flex-shrink-0 transition-transform duration-200 hover:scale-105 sm:-mb-16"
+          className="navbar-logo-link"
           aria-label="Shree Sharavana Baba Foundation Home"
         >
           <img
             src="/images/sbf-logo.webp"
             alt="Shree Sharavana Baba Foundation"
-            className="h-20 w-20 rounded-full bg-white object-contain shadow-md ring-2 ring-white sm:h-24 sm:w-24"
+            className="navbar-logo-img"
           />
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Main navigation">
+        <nav className="navbar-desktop-nav" aria-label="Main navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="whitespace-nowrap text-[11px] font-medium tracking-wide text-[#6b2121] transition-colors hover:text-[#1aa8b0] xl:text-xs"
+              className="navbar-link"
             >
               {link.label}
             </a>
@@ -47,27 +48,27 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-md p-2 text-[#6b2121] hover:bg-slate-100 lg:hidden"
+          className="navbar-mobile-btn"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          {mobileOpen ? <X className="navbar-mobile-icon" /> : <Menu className="navbar-mobile-icon" />}
         </button>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
-          className="pointer-events-auto absolute inset-x-8 top-full mt-1 rounded-2xl border border-slate-100 bg-white px-6 py-4 shadow-lg sm:inset-x-14 lg:hidden"
+          className="navbar-mobile-drawer"
           aria-label="Mobile navigation"
         >
-          <ul className="flex flex-col gap-3">
+          <ul className="navbar-mobile-list">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-1 text-xs font-medium tracking-wide text-[#6b2121] transition-colors hover:text-[#1aa8b0]"
+                  className="navbar-mobile-link"
                 >
                   {link.label}
                 </a>

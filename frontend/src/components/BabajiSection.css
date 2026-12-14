@@ -1,0 +1,133 @@
+.babaji-section {
+  margin: 0 auto;
+  padding: 110px 0px;
+  text-align: center;
+}
+
+.babaji-portrait-wrapper {
+  position: relative;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-top: 24px;
+}
+
+.babaji-petal {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.babaji-petal-center {
+  width: 150px;
+  transform: translateX(-50%);
+}
+
+.babaji-petal-inner-left {
+  width: 150px;
+  transform: translateX(-95%) rotate(-24deg);
+  transform-origin: bottom center;
+}
+
+.babaji-petal-inner-right {
+  width: 150px;
+  transform: translateX(-5%) scaleX(-1) rotate(-24deg);
+  transform-origin: bottom center;
+}
+
+.babaji-petal-outer-left {
+  width: 150px;
+  transform: translateX(-120%) rotate(-52deg);
+  transform-origin: bottom center;
+}
+
+.babaji-petal-outer-right {
+  width: 150px;
+  transform: translateX(20%) scaleX(-1) rotate(-52deg);
+  transform-origin: bottom center;
+}
+
+.babaji-portrait-img {
+  position: relative;
+  z-index: 2;
+
+  object-fit: contain;
+}
+
+.babaji-motif-wrapper {
+  margin-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.babaji-motif-img {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+}
+
+.babaji-heading {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 3.6px;
+  color: #6b2121;
+}
+
+.babaji-bio {
+  margin: 12px auto 0;
+  font-size: 12px;
+  line-height: 1.625;
+  color: #475569;
+}
+
+.babaji-btn-wrapper {
+  margin-top: 24px;
+}
+
+.babaji-btn {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: #7a1c1c;
+  padding: 8px 32px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  transition: background-color 150ms ease;
+}
+
+.babaji-btn:hover {
+  background-color: #5e1414;
+}
+
+
+
+.babaji-section {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.babaji-petal-center,
+.babaji-petal-inner-left,
+.babaji-petal-inner-right,
+.babaji-petal-outer-left,
+.babaji-petal-outer-right {
+  width: 220px;
+}
+
+
+
+.babaji-heading {
+  font-size: 24px;
+}
+
+.babaji-bio {
+  font-size: 14px;
+}

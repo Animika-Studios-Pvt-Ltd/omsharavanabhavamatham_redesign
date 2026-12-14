@@ -1,25 +1,26 @@
 import React from 'react';
 import Navbar from './Navbar';
+import './HeroSection.css';
 
 export default function HeroSection() {
   return (
-    <section className="relative mx-auto mb-14 w-[98%] pt-2">
+    <section className="hero-section">
       {/* Hero Banner with floating Navbar inside */}
-      <div className="relative w-full">
+      <div className="hero-banner">
         <Navbar />
         <img
           src="/images/banner.webp"
           alt="Palakkad Ashram Temple"
-          className="block h-auto w-full"
+          className="hero-banner-img"
         />
       </div>
 
       {/* Centered Golden Motif overlapping the bottom edge */}
-      <div className="pointer-events-none absolute -bottom-8 left-1/2 z-20 -translate-x-1/2 sm:-bottom-10">
+      <div className="hero-motif-wrapper">
         <img
           src="/images/motif.webp"
           alt="Sacred Vel and Naga Motif"
-          className="h-16 w-auto drop-shadow-md sm:h-20"
+          className="hero-motif-img"
         />
       </div>
     </section>

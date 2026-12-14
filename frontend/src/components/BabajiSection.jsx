@@ -1,34 +1,35 @@
 import React from 'react';
+import './BabajiSection.css';
 
 export default function BabajiSection() {
   return (
-    <section id="babaji" className="mx-auto max-w-4xl px-4 pb-16 pt-4 text-center sm:px-6">
-      {/* Babaji Portrait with Lotus Backdrop */}
-      <div className="mx-auto flex justify-center">
+    <section id="babaji" className="container babaji-section">
+      {/* Babaji Portrait */}
+      <div className="babaji-portrait-wrapper">
         <img
           src="/images/babaji.webp"
           alt="Sri Sharavana Baba"
-          className="h-auto w-72 object-contain sm:w-96"
+          className="babaji-portrait-img"
         />
       </div>
 
       {/* Small Golden Motif Divider */}
-      <div className="mt-4 flex justify-center">
+      <div className="babaji-motif-wrapper">
         <img
           src="/images/motif-1.webp"
           alt=""
           aria-hidden="true"
-          className="h-6 w-auto object-contain"
+          className="babaji-motif-img"
         />
       </div>
 
       {/* Section Heading */}
-      <h2 className="font-serif-heading mt-3 text-xl font-semibold tracking-[0.18em] text-[#6b2121] sm:text-2xl">
+      <h2 className="babaji-heading font-serif-heading">
         SRI SHARAVANA BABA
       </h2>
 
       {/* Bio Paragraph */}
-      <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-slate-600 sm:text-sm">
+      <p className="babaji-bio">
         Sri Sharavana Baba is a spiritual master and humanitarian whose life and teachings
         inspire countless devotees across the world. Through the Shree Sharavana Baba Foundation
         and its Ashrams, Babaji guides seekers on the path of devotion, selfless service, and
@@ -36,10 +37,10 @@ export default function BabajiSection() {
       </p>
 
       {/* Read More Button */}
-      <div className="mt-6">
+      <div className="babaji-btn-wrapper">
         <a
           href="#babaji-details"
-          className="inline-block rounded-full bg-[#7a1c1c] px-8 py-2 text-xs font-medium tracking-wide text-white shadow-sm transition-colors hover:bg-[#5e1414]"
+          className="btn babaji-btn"
         >
           Read More
         </a>

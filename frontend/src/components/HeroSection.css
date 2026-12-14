@@ -1,0 +1,32 @@
+.hero-section {
+  position: relative;
+  width: 96%;
+  margin: 0 auto 50px;
+  padding-top: 44px;
+}
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+}
+
+.hero-banner-img {
+  display: block;
+ 
+
+}
+
+.hero-motif-wrapper {
+  pointer-events: none;
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  z-index: 20;
+  transform: translateX(-50%);
+}
+
+.hero-motif-img {
+
+  width: auto;
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+}
