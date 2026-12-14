@@ -21,11 +21,11 @@ const SERVICES = [
 
 export default function ServicesSection() {
   return (
-    <section className="services-section" aria-label="Services and Offerings">
+    <section className="services-section container" aria-label="Services and Offerings">
       {/* Top Centered Golden Motif */}
       <div className="services-motif-wrapper">
         <img
-          src="/images/motif-2.webp"
+          src="/images/motif-3.webp"
           alt=""
           aria-hidden="true"
           className="services-motif-img"

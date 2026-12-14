@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSection from './components/HeroSection';
 import BabajiSection from './components/BabajiSection';
 import ServicesSection from './components/ServicesSection';
+import NewsCalendarSection from './components/NewsCalendarSection';
 import './App.css';
 
 export default function App() {
@@ -14,6 +15,8 @@ export default function App() {
         <BabajiSection />
         {/* Section 3: Book a Pooja, Donate, Devotee Experiences */}
         <ServicesSection />
+        {/* Section 4: News & Events + Calendar */}
+        <NewsCalendarSection />
       </main>
     </div>
   );
