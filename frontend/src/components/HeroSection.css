@@ -12,8 +12,7 @@
 
 .hero-banner-img {
   display: block;
- 
-
+  filter: drop-shadow(0 10px 20px rgb(0 0 0 / 0.15));
 }
 
 .hero-motif-wrapper {
