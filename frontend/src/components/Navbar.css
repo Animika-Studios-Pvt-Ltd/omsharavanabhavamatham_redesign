@@ -29,11 +29,6 @@
   z-index: 50;
   margin-bottom: -120px;
   flex-shrink: 0;
-  transition: transform 200ms ease;
-}
-
-.navbar-logo-link:hover {
-  transform: scale(1.05);
 }
 
 .navbar-logo-img {
