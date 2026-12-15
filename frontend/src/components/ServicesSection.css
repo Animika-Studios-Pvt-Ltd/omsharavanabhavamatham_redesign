@@ -49,13 +49,18 @@
 
 .services-card-btn {
   display: inline-block;
-  border-radius: 9999px;
-  background-color: #e6cb63;
-  padding: 8px 30px;
+  border-radius: 0;
+  border: none;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%,
+      calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%,
+      calc(100% - 10px) 100%, 10px 100%,
+      6px 75%, 0% 50%, 6px 25%);
+  background-color: #f7c750;
+  padding: 10px 56px;
   font-family: 'Roboto', sans-serif;
-  font-size: 13px;
+  font-size: 18px;
   font-weight: 300;
-  color: #5b2c1a;
+  color: #860615;
   text-decoration: none;
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.12);
   transition: background-color 150ms ease, transform 150ms ease;

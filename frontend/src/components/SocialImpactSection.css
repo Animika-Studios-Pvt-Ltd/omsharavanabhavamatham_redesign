@@ -32,7 +32,7 @@
   font-size: 24px;
   font-weight: 400;
   letter-spacing: 2.5px;
-  color: #6b2121;
+  color: #890315;
 }
 
 .social-impact-motif {
@@ -57,7 +57,14 @@
 
 .social-impact-btn {
   display: inline-block;
-  border-radius: 9999px;
+  border-radius: 0;
+  border: none;
+  clip-path: polygon(
+    10px 0%, calc(100% - 10px) 0%,
+    calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%,
+    calc(100% - 10px) 100%, 10px 100%,
+    6px 75%, 0% 50%, 6px 25%
+  );
   background-color: #7a1c1c;
   padding: 8px 34px;
   font-family: 'Roboto', sans-serif;

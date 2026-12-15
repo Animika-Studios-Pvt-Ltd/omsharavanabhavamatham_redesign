@@ -1,5 +1,5 @@
 import React from 'react';
-import { Play } from 'lucide-react';
+import { Play, Download } from 'lucide-react';
 import './MediaSection.css';
 
 const AUDIO_TRACKS = [
@@ -95,6 +95,24 @@ export default function MediaSection() {
               alt="Sri Babaji Chanting Sri Subrahmanya Ashtothara"
               className="media-banner-img"
             />
+            <div className="media-chanting-overlay">
+              <img
+                src="/images/motif-4.webp"
+                alt=""
+                aria-hidden="true"
+                className="media-chanting-motif"
+              />
+              <h3 className="media-chanting-title">
+                SRI BABAJI CHANTING
+                <br />
+                SRI SUBRAHMANYA
+                <br />
+                ASHTOTHARA
+              </h3>
+            </div>
+            <span className="media-banner-play-btn" aria-hidden="true">
+              <Play size={18} fill="currentColor" />
+            </span>
           </a>
         </div>
         <div className="col-md-5 media-banner-col">
@@ -104,6 +122,17 @@ export default function MediaSection() {
               alt="Download Sri Sharavana Baba Ashtothram"
               className="media-banner-img"
             />
+            <div className="media-download-overlay">
+              <div className="media-download-label">
+                <Download size={18} />
+                <span>Download</span>
+              </div>
+              <p className="media-download-title">
+                Sri Sharavana Baba
+                <br />
+                Ashtothram
+              </p>
+            </div>
           </a>
         </div>
       </div>

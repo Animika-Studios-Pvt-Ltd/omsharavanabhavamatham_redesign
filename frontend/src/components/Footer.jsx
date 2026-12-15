@@ -1,0 +1,87 @@
+import React from 'react';
+import { Facebook, Instagram, Youtube } from 'lucide-react';
+import './Footer.css';
+
+export default function Footer() {
+  return (
+    <footer className="footer-section">
+      {/* Top Temple & Peacock Silhouette */}
+      <div className="footer-silhouette-wrapper">
+        <img
+          src="/images/footer.webp"
+          alt="Shree Sharavana Baba Foundation Temple Silhouette"
+          className="footer-silhouette-img"
+        />
+      </div>
+
+      {/* Main Teal Footer Bar */}
+      <div className="footer-bar">
+        <div className="container">
+          <div className="row">
+            {/* Column 1 */}
+            <div className="col-md-2 footer-col">
+              <ul className="footer-links">
+                <li><a href="#sitemap" className="footer-link">Sitemap</a></li>
+                <li><a href="#divine-voice" className="footer-link">Divine Voice</a></li>
+                <li><a href="#babaji" className="footer-link">Sri Sharavana Baba</a></li>
+                <li><a href="#matham" className="footer-link">Matham</a></li>
+                <li><a href="#ashrams" className="footer-link">Ashrams&amp;Centres</a></li>
+                <li><a href="#temples" className="footer-link">Temples</a></li>
+              </ul>
+            </div>
+
+            {/* Column 2 */}
+            <div className="col-md-5 footer-col">
+              <div className="footer-inline-links">
+                <a href="#contact" className="footer-link">Contact Us</a>
+                <span className="footer-sep">|</span>
+                <a href="#book-pooja" className="footer-link">Book a Pooja online</a>
+                <span className="footer-sep">|</span>
+                <a href="#donate" className="footer-link">Donate online</a>
+                <span className="footer-sep">|</span>
+                <a href="#register" className="footer-link">Register</a>
+              </div>
+              <ul className="footer-links">
+                <li><a href="#social-impact" className="footer-link">Social Impact</a></li>
+                <li><a href="#activities" className="footer-link">Activities</a></li>
+                <li><a href="#youth-wing" className="footer-link">Youth Wing</a></li>
+              </ul>
+            </div>
+
+            {/* Column 3 */}
+            <div className="col-md-3 footer-col">
+              <ul className="footer-links">
+                <li><a href="#disclaimer" className="footer-link">Disclaimer</a></li>
+                <li><a href="#privacy" className="footer-link">Privacy Policy</a></li>
+              </ul>
+            </div>
+
+            {/* Column 4: Social Icons */}
+            <div className="col-md-2 footer-col">
+              <div className="footer-social-list">
+                <a href="#facebook" className="footer-social-link" aria-label="Facebook">
+                  <Facebook size={16} />
+                </a>
+                <a href="#instagram" className="footer-social-link" aria-label="Instagram">
+                  <Instagram size={16} />
+                </a>
+                <a href="#youtube" className="footer-social-link" aria-label="YouTube">
+                  <Youtube size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="footer-bottom-bar">
+        <div className="container footer-bottom-inner">
+          <p className="footer-copyright">
+            &copy; 2026 Shree Sharavana Baba Foundation. All Rights Reserved.
+          </p>
+          <p className="footer-copyright">Design : LUMOS.in</p>
+        </div>
+      </div>
+    </footer>
+  );
+}

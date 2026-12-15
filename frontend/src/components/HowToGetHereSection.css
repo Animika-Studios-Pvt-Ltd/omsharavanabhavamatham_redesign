@@ -1,0 +1,119 @@
+.how-to-get-section {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.how-to-get-motif {
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.how-to-get-heading {
+  margin: 0 0 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  color: #890315;
+}
+
+.how-to-get-card {
+  position: relative;
+  z-index: 2;
+  border-radius: 16px;
+  background: rgb(53 178 189 / 0.88);
+  padding: 26px 28px 60px;
+  color: #ffffff;
+  text-align: left;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
+}
+
+.how-to-get-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 18px;
+  padding: 6px 16px;
+  border-right: 1px solid rgb(255 255 255 / 0.55);
+}
+
+.how-to-get-item:last-child {
+  border-right: none;
+}
+
+.how-to-get-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.how-to-get-icon {
+  display: block;
+}
+
+.how-to-get-title {
+  margin: 0;
+  font-family: 'Forum', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.how-to-get-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.how-to-get-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #f0fdfa;
+}
+
+.how-to-get-btn-wrapper {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.how-to-get-btn {
+  display: inline-block;
+  border-radius: 0;
+  border: none;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%,
+      calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%,
+      calc(100% - 10px) 100%, 10px 100%,
+      6px 75%, 0% 50%, 6px 25%);
+  background-color: #ffffff;
+  padding: 6px 28px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #249ca8;
+  text-decoration: none;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.12);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.how-to-get-btn:hover {
+  background-color: #f0fdfa;
+  color: #167a84;
+}
+
+.how-to-get-map-wrapper {
+  position: relative;
+  z-index: 1;
+  margin-top: -178px;
+}
+
+.how-to-get-map-img {
+  display: block;
+  width: 100%;
+
+}

@@ -5,6 +5,8 @@ import ServicesSection from './components/ServicesSection';
 import NewsCalendarSection from './components/NewsCalendarSection';
 import SocialImpactSection from './components/SocialImpactSection';
 import MediaSection from './components/MediaSection';
+import HowToGetHereSection from './components/HowToGetHereSection';
+import Footer from './components/Footer';
 import './App.css';
 
 export default function App() {
@@ -23,7 +25,10 @@ export default function App() {
         <SocialImpactSection />
         {/* Section 6: Babaji's Videos & Divine Voice */}
         <MediaSection />
+        {/* Section 7: How To Get Here */}
+        <HowToGetHereSection />
       </main>
+      <Footer />
     </div>
   );
 }
