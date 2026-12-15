@@ -6,7 +6,7 @@
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-position: center;
-  padding: 48px 36px 80px;
+  padding: 70px 28px 100px;
 }
 
 .services-motif-wrapper {
@@ -40,7 +40,8 @@
 
 .services-card-title {
   margin: 0 0 14px;
-  font-size: 22px;
+  font-family: 'Forum', serif;
+  font-size: 38px;
   font-weight: 400;
   color: #ffffff;
   letter-spacing: 0.3px;
@@ -51,8 +52,9 @@
   border-radius: 9999px;
   background-color: #e6cb63;
   padding: 8px 30px;
+  font-family: 'Roboto', sans-serif;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 300;
   color: #5b2c1a;
   text-decoration: none;
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.12);

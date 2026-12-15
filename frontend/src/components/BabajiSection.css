@@ -70,9 +70,10 @@
 
 .babaji-heading {
   margin-top: 12px;
-  font-size: 41px;
-  font-weight: 600;
-  letter-spacing: 3.6px;
+  font-family: 'Cinzel', serif;
+  font-size: 60px;
+  font-weight: 400;
+  letter-spacing: 1.6px;
   color: #6b2121;
 }
 
@@ -93,8 +94,9 @@
   border-radius: 9999px;
   background-color: #7a1c1c;
   padding: 9px 36px;
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 300;
   letter-spacing: 0.4px;
   color: #ffffff;
   text-decoration: none;

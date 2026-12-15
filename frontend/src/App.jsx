@@ -3,6 +3,8 @@ import HeroSection from './components/HeroSection';
 import BabajiSection from './components/BabajiSection';
 import ServicesSection from './components/ServicesSection';
 import NewsCalendarSection from './components/NewsCalendarSection';
+import SocialImpactSection from './components/SocialImpactSection';
+import MediaSection from './components/MediaSection';
 import './App.css';
 
 export default function App() {
@@ -17,6 +19,10 @@ export default function App() {
         <ServicesSection />
         {/* Section 4: News & Events + Calendar */}
         <NewsCalendarSection />
+        {/* Section 5: Social Impact */}
+        <SocialImpactSection />
+        {/* Section 6: Babaji's Videos & Divine Voice */}
+        <MediaSection />
       </main>
     </div>
   );

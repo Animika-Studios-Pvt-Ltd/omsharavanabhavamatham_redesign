@@ -1,0 +1,76 @@
+.social-impact-section {
+  width: 100%;
+  background-color: #f5dc99;
+  padding: 100px 0;
+  margin-bottom: 64px;
+}
+
+.social-impact-inner {
+  margin: 0 auto;
+}
+
+.social-impact-row {
+  align-items: center;
+}
+
+.social-impact-img {
+  display: block;
+  border-radius: 16px;
+}
+
+.social-impact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 24px;
+}
+
+.social-impact-heading {
+  margin: 0 0 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  color: #6b2121;
+}
+
+.social-impact-motif {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.social-impact-subheading {
+  margin: 0 0 12px;
+  font-family: 'Forum', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: #5b2c1a;
+}
+
+.social-impact-text {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4a2511;
+}
+
+.social-impact-btn {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: #7a1c1c;
+  padding: 8px 34px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.12);
+  transition: background-color 150ms ease;
+}
+
+.social-impact-btn:hover {
+  background-color: #5e1414;
+  color: #ffffff;
+}

@@ -1,0 +1,160 @@
+.media-section {
+  margin: 0 auto 64px;
+}
+
+.media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.media-motif {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.media-heading {
+  margin: 0 0 18px;
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  color: #6b2121;
+  text-align: center;
+}
+
+/* Babaji's Videos Card */
+.media-video-card {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+
+.media-video-img {
+  display: block;
+}
+
+.media-video-play-btn {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: none;
+  background-color: #ffffff;
+  color: #1698a6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
+  transition: transform 150ms ease;
+}
+
+.media-video-play-btn:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+
+/* Babaji's Divine Voice Card */
+.media-voice-card {
+  width: 100%;
+  flex: 1;
+  border-radius: 14px;
+  background-image: url("/images/Babaji's Divine Voice bg.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+}
+
+.media-audio-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.45);
+}
+
+.media-audio-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.media-audio-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.media-audio-thumb {
+  display: block;
+}
+
+.media-audio-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.media-audio-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.media-audio-meta {
+  font-size: 12px;
+  color: #334155;
+}
+
+.media-audio-play-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1px solid #0e7490;
+  background-color: transparent;
+  color: #0e7490;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.media-audio-play-btn:hover {
+  background-color: #0e7490;
+  color: #ffffff;
+}
+
+/* Bottom Banners */
+.media-banner-col {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.media-banner-link {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+  transition: transform 150ms ease;
+}
+
+.media-banner-link:hover {
+  transform: translateY(-2px);
+}
+
+.media-banner-img {
+  display: block;
+}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import './NewsCalendarSection.css';
 
 const NEWS_EVENTS = [
@@ -44,7 +45,7 @@ export default function NewsCalendarSection() {
   }
 
   return (
-    <section className="news-calendar-section" aria-label="News, Events, and Calendar">
+    <section className="container news-calendar-section" aria-label="News, Events, and Calendar">
       <div className="row">
         {/* Left Column: News & Events */}
         <div className="col-md-6 news-calendar-col">
@@ -67,7 +68,9 @@ export default function NewsCalendarSection() {
                     </div>
                     <span className="news-item-title">{item.title}</span>
                   </div>
-                  <span className="news-item-arrow" aria-hidden="true">&gt;</span>
+                  <span className="news-item-arrow" aria-hidden="true">
+                    <ArrowUpRight size={16} strokeWidth={2} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -107,26 +110,31 @@ export default function NewsCalendarSection() {
               </button>
             </div>
 
-            <div className="calendar-weekdays">
-              {WEEKDAYS.map((day) => (
-                <span key={day} className="calendar-weekday">{day}</span>
-              ))}
-            </div>
+            <div className="calendar-table-box">
+              <div className="calendar-weekdays">
+                {WEEKDAYS.map((day) => (
+                  <span key={day} className="calendar-weekday">{day}</span>
+                ))}
+              </div>
 
-            <div className="calendar-days-grid">
-              {calendarCells.map((day, idx) => (
-                <div key={idx} className="calendar-day-cell">
-                  {day !== null && (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedDay(day)}
-                      className={`calendar-day-btn${selectedDay === day ? ' calendar-day-btn-active' : ''}`}
-                    >
-                      {day}
-                    </button>
-                  )}
-                </div>
-              ))}
+              <div className="calendar-days-grid">
+                {calendarCells.map((day, idx) => {
+                  const isWeekend = idx % 7 === 0 || idx % 7 === 6;
+                  return (
+                    <div key={idx} className="calendar-day-cell">
+                      {day !== null && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDay(day)}
+                          className={`calendar-day-btn${isWeekend ? ' calendar-day-btn-weekend' : ''}${selectedDay === day ? ' calendar-day-btn-active' : ''}`}
+                        >
+                          {day}
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
