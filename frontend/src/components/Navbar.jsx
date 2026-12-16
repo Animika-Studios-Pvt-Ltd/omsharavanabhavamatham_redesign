@@ -8,7 +8,7 @@ const NAV_LINKS = [
     label: 'SRI SHARAVANA BABA',
     href: '#',
     children: [
-      { label: "Babaji's Birth", href: '#' },
+      { label: "Babaji's Birth", href: '/babajis-birth' },
       { label: 'Education', href: '#' },
       { label: 'Growing Years', href: '#' },
       { label: "Babaji's Mission", href: '#' },
@@ -38,7 +38,7 @@ const NAV_LINKS = [
     label: 'TEMPLES',
     href: '#',
     children: [
-      { label: 'Sri Maha Ganapathi Temple', href: '#' },
+      { label: 'Sri Maha Ganapathi Temple', href: '/sri-maha-ganapathi-temple' },
       { label: 'Sri Kalyana Subramanya Temple', href: '#' },
       { label: 'Sri Shirdi Sai Baba Temple', href: '#' },
       { label: 'Sri Siddars', href: '#' },
