@@ -51,6 +51,8 @@
   top: -30px;
   margin-left: 20px;
   display: block;
+  width: 180px;
+  height: auto;
   object-fit: contain;
 }
 
@@ -323,8 +325,13 @@
     padding: 12px 24px;
   }
 
+  .navbar-logo-link {
+    margin-bottom: -96px;
+  }
+
   .navbar-logo-img {
-    width: clamp(130px, 13vw, 156px);
+    top: -20px;
+    width: clamp(124px, 12.5vw, 148px);
     margin-left: 8px;
   }
 }
@@ -342,6 +349,28 @@
   .navbar-link {
     font-size: 13px;
     letter-spacing: 0.2px;
+  }
+
+  .navbar-logo-link {
+    margin-bottom: -88px;
+  }
+
+  .navbar-logo-img {
+    top: -18px;
+    margin-left: 12px;
+    width: clamp(132px, 10.5vw, 148px);
+  }
+}
+
+@media (min-width: 1500px) and (max-width: 1679px) {
+  .navbar-logo-link {
+    margin-bottom: -100px;
+  }
+
+  .navbar-logo-img {
+    top: -22px;
+    margin-left: 14px;
+    width: clamp(148px, 9.5vw, 164px);
   }
 }
 
