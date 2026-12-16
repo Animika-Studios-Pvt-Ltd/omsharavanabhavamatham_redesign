@@ -91,6 +91,22 @@
   color: #2a2a2a;
 }
 
+.matham-intro-subtitle {
+  text-align: center;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.matham-heading-wrap .matham-mantapam-btn {
+  margin-top: 18px;
+}
+
+.matham-intro-closing {
+  margin-top: 28px;
+  max-width: none;
+  width: 100%;
+}
+
 .matham-intro-text p {
   margin: 0 0 16px;
 }
@@ -186,9 +202,23 @@
   transform: translateY(-1px);
 }
 
-/* Media / voice section */
+/* Media / voice section (Matham banners + Babaji Voice/Videos) */
 .matham-media-section {
   margin-bottom: 44px;
+}
+
+.matham-media-section .media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+}
+
+.matham-media-section .media-video-card,
+.matham-media-section .media-voice-card {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
 }
 
 .matham-media-card {
@@ -209,77 +239,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-/* Babaji Divine Voice audio list (Babaji Birth page) */
-.matham-voice-panel {
-  background: url("/images/Babaji's Divine Voice bg.webp") center / 100% 100% no-repeat;
-  border-radius: 20px;
-  padding: 12px 18px;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
-}
-
-.matham-audio-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 0;
-  border-bottom: 2px solid #ffffff;
-}
-
-.matham-audio-row:last-child {
-  border-bottom: none;
-  padding-bottom: 4px;
-}
-
-.matham-audio-thumb {
-  display: block;
-  width: 56px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-.matham-audio-meta {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.matham-audio-title {
-  font-family: 'Roboto', sans-serif;
-  font-size: 18px;
-  font-weight: 300;
-  color: #212529;
-}
-
-.matham-audio-sub {
-  font-family: 'Roboto', sans-serif;
-  font-size: 15px;
-  font-weight: 300;
-  color: #555;
-}
-
-.matham-audio-play {
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  border: 1.5px solid #0e7490;
-  background-color: transparent;
-  color: #0e7490;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  text-decoration: none;
-  transition: background-color 150ms ease, color 150ms ease;
-}
-
-.matham-audio-play:hover {
-  background-color: #0e7490;
-  color: #ffffff;
 }
 
 /* Mantapam / related 2-column section */
@@ -444,13 +403,20 @@
     margin-bottom: 36px;
   }
 
-  .matham-media-section .media-banner-play-btn {
+  .matham-media-section .media-heading {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .matham-media-section .media-banner-play-btn,
+  .matham-media-section .media-video-play-btn {
     width: 56px;
     height: 54px;
     right: 10px;
   }
 
-  .matham-media-section .media-banner-play-btn svg {
+  .matham-media-section .media-banner-play-btn svg,
+  .matham-media-section .media-video-play-btn svg {
     width: 26px;
     height: 26px;
   }
@@ -476,12 +442,23 @@
     font-size: clamp(16px, 9cqw, 34px);
   }
 
-  .matham-audio-title {
-    font-size: 16px;
+  .matham-media-section .media-audio-left {
+    gap: 10px;
   }
 
-  .matham-audio-sub {
-    font-size: 13px;
+  .matham-media-section .media-audio-thumb {
+    width: 60px;
+    height: auto;
+  }
+
+  .matham-media-section .media-audio-title,
+  .matham-media-section .media-audio-meta {
+    font-size: 14px;
+  }
+
+  .matham-media-section .media-audio-play-btn {
+    width: 38px;
+    height: 38px;
   }
 
   .matham-mantapam-section {
@@ -580,6 +557,39 @@
     margin-bottom: 28px;
   }
 
+  .matham-media-section .media-col {
+    margin-bottom: 40px;
+  }
+
+  .matham-media-section .media-col:last-child {
+    margin-bottom: 0;
+  }
+
+  .matham-media-section .media-video-card,
+  .matham-media-section .media-voice-card {
+    max-width: none;
+    width: 100%;
+  }
+
+  .matham-media-section .media-voice-card {
+    gap: 4px;
+    padding: 10px 16px;
+    background-image: linear-gradient(180deg, #e8f7f7 0%, #c5ecec 100%);
+  }
+
+  .matham-media-section .media-audio-row {
+    padding: 8px 0;
+  }
+
+  .matham-media-section .media-audio-thumb {
+    width: 64px;
+  }
+
+  .matham-media-section .media-audio-title,
+  .matham-media-section .media-audio-meta {
+    font-size: 16px;
+  }
+
   .matham-media-section .media-banner-link {
     min-height: 180px;
   }
@@ -603,7 +613,8 @@
     width: clamp(56px, 14vw, 88px);
   }
 
-  .matham-media-section .media-banner-play-btn {
+  .matham-media-section .media-banner-play-btn,
+  .matham-media-section .media-video-play-btn {
     width: 52px;
     height: 50px;
   }
@@ -619,11 +630,6 @@
 
   .matham-media-section .media-download-title {
     font-size: clamp(20px, 5.5vw, 30px);
-  }
-
-  .matham-voice-panel {
-    margin-bottom: 28px;
-    background-image: linear-gradient(180deg, #e8f7f7 0%, #c5ecec 100%);
   }
 
   /* Margin on columns — each card is :last-child of its col, so card:last-child was clearing all gaps */
@@ -691,14 +697,29 @@
     padding: 6px 14px;
   }
 
-  .matham-audio-thumb {
-    width: 48px;
-    height: 48px;
+  .matham-media-section .media-audio-thumb {
+    width: 52px;
   }
 
-  .matham-audio-play {
-    width: 38px;
-    height: 38px;
+  .matham-media-section .media-audio-title,
+  .matham-media-section .media-audio-meta {
+    font-size: 14px;
+  }
+
+  .matham-media-section .media-audio-play-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .matham-media-section .media-video-play-btn {
+    right: 8px;
+    width: 46px;
+    height: 44px;
+  }
+
+  .matham-media-section .media-video-play-btn svg {
+    width: 22px;
+    height: 22px;
   }
 
   .matham-mantapam-title {

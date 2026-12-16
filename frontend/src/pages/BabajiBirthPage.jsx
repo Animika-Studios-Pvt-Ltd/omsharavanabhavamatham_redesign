@@ -3,6 +3,7 @@ import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import { BABAJI_PAGES } from '../data/babajiData';
+import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
 
 const ACTION_CARDS = [
@@ -128,43 +129,65 @@ export default function BabajiBirthPage({ slug = '/babajis-birth' }) {
             </div>
           </section>
 
-          {/* Babaji's Divine Voice & Babaji's Videos */}
+          {/* Divine Voice left, Videos right — responsive like Matham media section */}
           <section className="matham-media-section" aria-label="Babaji's Divine Voice and Videos">
             <div className="row">
-              <div className="col-12 col-lg-6">
-                <h2 className="matham-mantapam-title">Babaji&apos;s Divine Voice</h2>
-                <div className="matham-voice-panel">
+              <div className="col-12 col-md-6 media-col">
+                <img
+                  src="/images/motif-1.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="media-motif"
+                />
+                <h2 className="media-heading">BABAJI&apos;S DIVINE VOICE</h2>
+                <div className="media-voice-card">
                   {AUDIO_ITEMS.map((audio) => (
-                    <div key={audio.title} className="matham-audio-row">
-                      <img
-                        src={audio.image}
-                        alt={audio.title}
-                        className="matham-audio-thumb"
-                      />
-                      <div className="matham-audio-meta">
-                        <div className="matham-audio-title">{audio.title}</div>
-                        <div className="matham-audio-sub">{audio.subtitle}</div>
+                    <div key={audio.title} className="media-audio-row">
+                      <div className="media-audio-left">
+                        <img
+                          src={audio.image}
+                          alt={audio.title}
+                          className="media-audio-thumb"
+                        />
+                        <div className="media-audio-info">
+                          <span className="media-audio-title">{audio.title}</span>
+                          <span className="media-audio-meta">{audio.subtitle}</span>
+                        </div>
                       </div>
-                      <a
-                        href="#"
-                        className="matham-audio-play"
+                      <button
+                        type="button"
+                        className="media-audio-play-btn"
                         aria-label={`Play ${audio.title}`}
                       >
-                        <Play size={14} />
-                      </a>
+                        <Play size={16} fill="currentColor" />
+                      </button>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="col-12 col-lg-6">
-                <h2 className="matham-mantapam-title">Babaji&apos;s Videos</h2>
-                <a href="#" className="matham-media-card">
+
+              <div className="col-12 col-md-6 media-col">
+                <img
+                  src="/images/motif-1.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="media-motif"
+                />
+                <h2 className="media-heading">BABAJI&apos;S VIDEOS</h2>
+                <div className="media-video-card">
                   <img
                     src="/images/Babaji's Videos.webp"
                     alt="Babaji's Videos"
-                    className="matham-media-img"
+                    className="media-video-img"
                   />
-                </a>
+                  <button
+                    type="button"
+                    className="media-video-play-btn"
+                    aria-label="Play Babaji's Video"
+                  >
+                    <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
+                  </button>
+                </div>
               </div>
             </div>
           </section>
