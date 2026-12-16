@@ -5,7 +5,7 @@ const SERVICES = [
   {
     title: 'Book a Pooja',
     image: '/images/Book a Pooja.webp',
-    href: '#book-pooja',
+    href: '/pooja',
   },
   {
     title: 'Donate for a Cause',

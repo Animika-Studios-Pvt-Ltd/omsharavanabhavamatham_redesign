@@ -49,7 +49,7 @@ const NAV_LINKS = [
       { label: 'Sri Shanishwara Kshethra', href: '/sri-shanishwara-temple' },
     ],
   },
-  { label: 'POOJA', href: '#' },
+  { label: 'POOJA', href: '/pooja' },
   { label: 'SOCIAL IMPACT', href: '#' },
   { label: 'ASHRAMS & CENTRES', href: '#' },
   { label: 'CONTACT US', href: '#' },

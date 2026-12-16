@@ -1,0 +1,305 @@
+.pooja-section {
+  margin-bottom: 48px;
+}
+
+.pooja-grid > [class*='col-'] {
+  margin-bottom: 44px;
+  overflow: visible;
+}
+
+.pooja-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  overflow: visible;
+  text-align: center;
+}
+
+.pooja-card-img-wrap {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.1);
+  margin-bottom: 18px;
+}
+
+.pooja-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.pooja-card-title {
+  margin: 0 0 18px;
+  max-width: 300px;
+  font-family: 'Forum', 'Cinzel', serif;
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  color: #890315;
+}
+
+.pooja-card-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: auto;
+  padding: 8px 4px;
+  overflow: visible;
+  width: 100%;
+}
+
+/* Ribbon buttons — same concave ends as Matham */
+.pooja-btn {
+  --btn-cap: 14px;
+  --ribbon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E");
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  margin: 0 var(--btn-cap);
+  border: none;
+  border-radius: 0;
+  padding: 9px 18px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease,
+    filter 150ms ease;
+}
+
+.pooja-btn::before,
+.pooja-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--btn-cap) + 1px);
+  background-color: inherit;
+  -webkit-mask: var(--ribbon-mask) center / 100% 100% no-repeat;
+  mask: var(--ribbon-mask) center / 100% 100% no-repeat;
+}
+
+.pooja-btn::before {
+  right: 100%;
+  margin-right: -1px;
+}
+
+.pooja-btn::after {
+  left: 100%;
+  margin-left: -1px;
+  transform: scaleX(-1);
+}
+
+.pooja-btn-primary {
+  background-color: #890315;
+  color: #ffffff;
+}
+
+.pooja-btn-primary:hover {
+  background-color: #6e0211;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* More — same ribbon as primary, white fill + thin maroon outline */
+.pooja-btn-outline {
+  background-color: #ffffff;
+  color: #5f8aa0;
+  filter: drop-shadow(0 0 0.6px #890315) drop-shadow(0 0 0.6px #890315)
+    drop-shadow(0 0 0.6px #890315);
+}
+
+.pooja-btn-outline::before,
+.pooja-btn-outline::after {
+  background-color: #ffffff;
+}
+
+.pooja-btn-outline:hover {
+  background-color: #890315;
+  color: #ffffff;
+  filter: none;
+  transform: translateY(-1px);
+}
+
+.pooja-btn-outline:hover::before,
+.pooja-btn-outline:hover::after {
+  background-color: #890315;
+}
+
+/* Expandable sevas list (from live pooja-sevas page) */
+.pooja-sevas {
+  width: 100%;
+  max-width: 340px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.pooja-sevas[hidden] {
+  display: none;
+}
+
+.pooja-sevas-list {
+  list-style: none;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fafafa;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.pooja-sevas-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ececec;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.pooja-sevas-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pooja-sevas-item:first-child {
+  padding-top: 0;
+}
+
+.pooja-sevas-name {
+  color: #333;
+  font-weight: 400;
+}
+
+.pooja-sevas-price {
+  flex-shrink: 0;
+  color: #890315;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pooja-btn-primary.is-open {
+  background-color: #6e0211;
+}
+
+/* Tablet / mid widths — 2-col cards, keep buttons in one row */
+@media (max-width: 991px) {
+  .pooja-section {
+    margin-bottom: 36px;
+  }
+
+  .pooja-grid > [class*='col-'] {
+    margin-bottom: 36px;
+  }
+
+  .pooja-card-title {
+    font-size: 20px;
+    max-width: 260px;
+  }
+
+  .pooja-card-actions {
+    flex-wrap: nowrap;
+    gap: 14px;
+    padding: 6px 2px;
+  }
+
+  .pooja-btn {
+    --btn-cap: 10px;
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+}
+
+/* ~576–767: still 2 cards (col-sm-6) — tighten so both buttons fit */
+@media (max-width: 767px) {
+  .pooja-section {
+    margin-bottom: 28px;
+  }
+
+  .pooja-grid > [class*='col-'] {
+    margin-bottom: 32px;
+  }
+
+  .pooja-card-img-wrap {
+    border-radius: 10px;
+  }
+
+  .pooja-card-title {
+    font-size: 18px;
+    margin-bottom: 14px;
+    max-width: none;
+  }
+
+  .pooja-card-actions {
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding: 4px 0;
+  }
+
+  .pooja-btn {
+    --btn-cap: 9px;
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+}
+
+/* Narrow phones — single column, slightly larger tap targets, buttons still row */
+@media (max-width: 575px) {
+  .pooja-grid > [class*='col-'] {
+    margin-bottom: 36px;
+  }
+
+  .pooja-card-img-wrap {
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .pooja-card-title {
+    font-size: 20px;
+  }
+
+  .pooja-card-actions {
+    flex-wrap: nowrap;
+    gap: 16px;
+    padding: 6px 4px;
+  }
+
+  .pooja-btn {
+    --btn-cap: 11px;
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .pooja-card-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .pooja-card-actions {
+    gap: 12px;
+  }
+
+  .pooja-btn {
+    --btn-cap: 9px;
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+}

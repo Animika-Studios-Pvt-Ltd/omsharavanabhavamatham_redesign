@@ -44,7 +44,7 @@ export default function Footer() {
               <div className="footer-inline-links">
                 <a href="#contact" className="footer-link">Contact Us</a>
                 <span className="footer-sep">|</span>
-                <a href="#book-pooja" className="footer-link">Book a Pooja online</a>
+                <a href="/pooja" className="footer-link">Book a Pooja online</a>
                 <span className="footer-sep">|</span>
                 <a href="#donate" className="footer-link">Donate online</a>
                 <span className="footer-sep">|</span>

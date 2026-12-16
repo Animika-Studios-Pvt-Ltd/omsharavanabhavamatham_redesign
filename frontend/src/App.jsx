@@ -11,6 +11,7 @@ import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import BabajiBirthPage from './pages/BabajiBirthPage';
 import TemplePage from './pages/TemplePage';
 import SriKalyanaSubramanyaTemplePage from './pages/SriKalyanaSubramanyaTemplePage';
+import PoojaPage from './pages/PoojaPage';
 import { TEMPLES_LIST } from './data/templesData';
 import { BABAJI_PAGES } from './data/babajiData';
 import { MATHAM_PAGES } from './data/mathamData';
@@ -48,6 +49,10 @@ export default function App() {
 
   if (TEMPLES_LIST.some((temple) => temple.slug === pathname)) {
     return <TemplePage slug={pathname} />;
+  }
+
+  if (pathname === '/pooja') {
+    return <PoojaPage />;
   }
 
   return (
