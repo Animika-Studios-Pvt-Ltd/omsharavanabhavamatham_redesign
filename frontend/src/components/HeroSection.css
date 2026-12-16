@@ -24,7 +24,18 @@
 /*
   Design 2 — full peacock banner + user curve mask.
   No forced tall aspect-ratio (that was cropping the side peacocks).
+  Short inner banners must clear the absolute navbar (home hero is tall enough).
+  Use padding (not margin) so it does not collapse and drag the absolute nav down.
 */
+.hero-section.is-inner {
+  padding-top: 12px;
+}
+
+.hero-section.is-inner .hero-banner {
+  /* Clears the white nav bar; logo may still hang into the banner */
+  padding-top: 88px;
+}
+
 .hero-banner-frame.is-curved {
   filter: drop-shadow(0 10px 20px rgb(0 0 0 / 0.15));
 }
@@ -63,6 +74,14 @@
     margin-bottom: 44px;
   }
 
+  .hero-section.is-inner {
+    padding-top: 10px;
+  }
+
+  .hero-section.is-inner .hero-banner {
+    padding-top: 80px;
+  }
+
   .hero-motif-wrapper {
     bottom: -48px;
   }
@@ -74,7 +93,16 @@
 
 @media (max-width: 991px) {
   .hero-section {
+    padding-top: 24px;
     margin-bottom: 36px;
+  }
+
+  .hero-section.is-inner {
+    padding-top: 8px;
+  }
+
+  .hero-section.is-inner .hero-banner {
+    padding-top: 60px;
   }
 
   .hero-motif-wrapper {
@@ -91,6 +119,14 @@
     width: 100%;
     padding: 20px 8px 0;
     margin-bottom: 28px;
+  }
+
+  .hero-section.is-inner {
+    padding: 8px 8px 0;
+  }
+
+  .hero-section.is-inner .hero-banner {
+    padding-top: 54px;
   }
 
   .hero-motif-wrapper {
@@ -113,7 +149,15 @@
 
 @media (max-width: 480px) {
   .hero-section {
-    padding-top: 16px;
+    padding-top: 28px;
+  }
+
+  .hero-section.is-inner {
+    padding-top: 6px;
+  }
+
+  .hero-section.is-inner .hero-banner {
+    padding-top: 54px;
   }
 
   .hero-motif-wrapper {
@@ -122,5 +166,27 @@
 
   .hero-motif-img {
     width: min(100px, 30vw);
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-section {
+    padding-top: 36px;
+  }
+
+  .hero-section.is-inner {
+    padding-top: 6px;
+  }
+
+  .hero-section.is-inner .hero-banner {
+    padding-top: 52px;
+  }
+
+  .hero-motif-wrapper {
+    bottom: -18px;
+  }
+
+  .hero-motif-img {
+    width: min(88px, 32vw);
   }
 }

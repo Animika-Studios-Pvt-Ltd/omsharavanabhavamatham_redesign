@@ -1,6 +1,7 @@
 .navbar-header {
   pointer-events: none;
   position: absolute;
+  top: 0;
   left: 0;
   right: 0;
   z-index: 30;
@@ -367,6 +368,7 @@
 
   .navbar-bar {
     width: calc(100% - 48px);
+    align-items: flex-start;
     padding: 8px 20px;
     border-bottom-left-radius: 22px;
     border-bottom-right-radius: 22px;
@@ -377,12 +379,16 @@
   }
 
   .navbar-logo-img {
-    top: -18px;
+    /* Hang down into the banner only — never above the viewport */
+    top: 0;
     margin-left: 0;
     width: 130px;
     height: auto;
   }
 
+  .navbar-mobile-btn {
+    margin-top: 10px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -398,10 +404,13 @@
   }
 
   .navbar-logo-img {
-    top: -10px;
+    top: 0;
     width: 92px;
   }
 
+  .navbar-mobile-btn {
+    margin-top: 6px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -414,8 +423,12 @@
   }
 
   .navbar-logo-img {
-    top: -8px;
+    top: 0;
     width: 72px;
+  }
+
+  .navbar-mobile-btn {
+    margin-top: 4px;
   }
 
   .navbar-mobile-icon {

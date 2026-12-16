@@ -322,8 +322,8 @@
 
 .matham-mantapam-desc {
   margin: 0 0 16px;
-  font-size: 13.5px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.6;
   text-align: left;
   width: 100%;
 }
@@ -488,12 +488,21 @@
     margin-bottom: 12px;
   }
 
+  /* Stacked below lg — space between History / Founder cards */
+  .matham-mantapam-section .row > [class*='col-'] {
+    margin-bottom: 44px;
+  }
+
+  .matham-mantapam-section .row > [class*='col-']:last-child {
+    margin-bottom: 0;
+  }
+
   .matham-mantapam-title {
     font-size: clamp(20px, 3vw, 26px);
   }
 
   .matham-mantapam-desc {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .matham-mantapam-btn {
@@ -617,11 +626,12 @@
     background-image: linear-gradient(180deg, #e8f7f7 0%, #c5ecec 100%);
   }
 
-  .matham-mantapam-card {
-    margin-bottom: 36px;
+  /* Margin on columns — each card is :last-child of its col, so card:last-child was clearing all gaps */
+  .matham-mantapam-section .row > [class*='col-'] {
+    margin-bottom: 48px;
   }
 
-  .matham-mantapam-card:last-child {
+  .matham-mantapam-section .row > [class*='col-']:last-child {
     margin-bottom: 0;
   }
 
@@ -631,7 +641,7 @@
   }
 
   .matham-mantapam-desc {
-    font-size: 14px;
+    font-size: 15px;
     text-align: center;
   }
 
@@ -639,6 +649,7 @@
     --btn-cap: 14px;
     font-size: 15px;
     padding: 9px 24px;
+    margin-bottom: 4px;
   }
 }
 
@@ -695,7 +706,7 @@
   }
 
   .matham-mantapam-desc {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .matham-mantapam-btn {

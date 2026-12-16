@@ -9,7 +9,7 @@ export default function HeroSection({
   useCurveMask = false,
 }) {
   return (
-    <section className="hero-section">
+    <section className={`hero-section${useCurveMask ? ' is-inner' : ''}`}>
       <div className="hero-banner">
         <Navbar />
         <div className={`hero-banner-frame${useCurveMask ? ' is-curved' : ''}`}>
