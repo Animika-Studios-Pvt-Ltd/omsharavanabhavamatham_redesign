@@ -78,7 +78,7 @@ export default function MediaSection() {
                   className="media-audio-play-btn"
                   aria-label={`Play ${track.title}`}
                 >
-                  <Play size={14} fill="currentColor" />
+                  <Play size={16} fill="currentColor" />
                 </button>
               </div>
             ))}
@@ -88,7 +88,7 @@ export default function MediaSection() {
 
       {/* Bottom Row: Chanting & Download Banners */}
       <div className="row">
-        <div className="col-md-7 media-banner-col">
+        <div className="col-md-8 media-banner-col">
           <a href="#chanting" className="media-banner-link">
             <img
               src="/images/Sri Babaji chanting  Sri Subrahmanya  Ashtothara.webp"
@@ -111,12 +111,12 @@ export default function MediaSection() {
               </h3>
             </div>
             <span className="media-banner-play-btn" aria-hidden="true">
-              <Play size={18} fill="currentColor" />
+              <Play size={22} fill="currentColor" />
             </span>
           </a>
         </div>
-        <div className="col-md-5 media-banner-col">
-          <a href="#download-ashtothram" className="media-banner-link">
+        <div className="col-md-4 media-banner-col">
+          <a href="#download-ashtothram" className="media-banner-link media-banner-download">
             <img
               src="/images/download Sri Sharavana Baba Ashtothram.webp"
               alt="Download Sri Sharavana Baba Ashtothram"
@@ -124,7 +124,7 @@ export default function MediaSection() {
             />
             <div className="media-download-overlay">
               <div className="media-download-label">
-                <Download size={18} />
+                <Download size={46} />
                 <span>Download</span>
               </div>
               <p className="media-download-title">

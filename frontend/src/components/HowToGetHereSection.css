@@ -1,5 +1,6 @@
 .how-to-get-section {
   margin: 0 auto;
+  padding-top: 40px;
   text-align: center;
 }
 
@@ -11,7 +12,7 @@
 .how-to-get-heading {
   margin: 0 0 20px;
   font-family: 'Cinzel', serif;
-  font-size: 26px;
+  font-size: 35px;
   font-weight: 400;
   letter-spacing: 2.5px;
   color: #890315;
@@ -20,9 +21,12 @@
 .how-to-get-card {
   position: relative;
   z-index: 2;
+  width: 90%;
+  margin: 0 auto;
   border-radius: 16px;
-  background: rgb(53 178 189 / 0.88);
-  padding: 26px 28px 60px;
+  background: rgba(28, 143, 135, 0.78);
+  border: 1.5px solid #0e7490;
+  padding: 1px 28px 14px;
   color: #ffffff;
   text-align: left;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.08);
@@ -34,7 +38,8 @@
   justify-content: center;
   gap: 18px;
   padding: 6px 16px;
-  border-right: 1px solid rgb(255 255 255 / 0.55);
+  margin: 12px 0;
+  border-right: 2px solid rgba(255, 255, 255, 0.7);
 }
 
 .how-to-get-item:last-child {
@@ -56,7 +61,7 @@
 .how-to-get-title {
   margin: 0;
   font-family: 'Forum', serif;
-  font-size: 24px;
+  font-size: 40px;
   font-weight: 400;
   color: #ffffff;
   line-height: 1.1;
@@ -70,14 +75,16 @@
 
 .how-to-get-desc {
   margin: 0;
-  font-size: 14px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  font-weight: 400;
   line-height: 1.45;
   color: #f0fdfa;
 }
 
 .how-to-get-btn-wrapper {
   position: absolute;
-  bottom: -16px;
+  bottom: -22px;
   left: 50%;
   transform: translateX(-50%);
 }
@@ -85,24 +92,21 @@
 .how-to-get-btn {
   display: inline-block;
   border-radius: 0;
-  border: none;
-  clip-path: polygon(10px 0%, calc(100% - 10px) 0%,
-      calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%,
-      calc(100% - 10px) 100%, 10px 100%,
-      6px 75%, 0% 50%, 6px 25%);
-  background-color: #ffffff;
-  padding: 6px 28px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 40' preserveAspectRatio='none'%3E%3Cpath d='M18,1 L142,1 Q142,15 159,20 Q142,25 142,39 L18,39 Q18,25 1,20 Q18,15 18,1 Z' fill='%23ffffff' stroke='%230e7490' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  padding: 10px 50px;
   font-family: 'Roboto', sans-serif;
-  font-size: 12px;
+  font-size: 20px;
   font-weight: 400;
-  color: #249ca8;
+  color: #2b5b84;
   text-decoration: none;
-  box-shadow: 0 3px 8px rgb(0 0 0 / 0.12);
-  transition: background-color 150ms ease, color 150ms ease;
+  transition: transform 150ms ease;
 }
 
 .how-to-get-btn:hover {
-  background-color: #f0fdfa;
+  transform: translateY(-1px);
   color: #167a84;
 }
 

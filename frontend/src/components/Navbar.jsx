@@ -38,6 +38,8 @@ export default function Navbar() {
               key={link.label}
               href={link.href}
               className="navbar-link"
+              
+
             >
               {link.label}
             </a>

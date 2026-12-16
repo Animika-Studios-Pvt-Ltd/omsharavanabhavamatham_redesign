@@ -3,7 +3,6 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
   z-index: 30;
   display: flex;
   justify-content: center;
@@ -44,12 +43,16 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  gap: 24px;
+  gap: 24.5px;
+  padding-top: 9px;
+  padding-left: 29px;
 }
+
 
 .navbar-link {
   white-space: nowrap;
-  font-size: 16px;
+  font-family: "Roboto-Regular";
+  font-size: 15px;
   letter-spacing: 0.4px;
   color: #6b2121;
   text-decoration: none;
@@ -128,5 +131,3 @@
     display: none;
   }
 }
-
-

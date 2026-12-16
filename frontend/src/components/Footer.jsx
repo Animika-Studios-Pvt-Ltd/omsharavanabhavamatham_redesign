@@ -60,13 +60,13 @@ export default function Footer() {
             <div className="col-md-2 footer-col">
               <div className="footer-social-list">
                 <a href="#facebook" className="footer-social-link" aria-label="Facebook">
-                  <Facebook size={16} />
+                  <Facebook size={20} />
                 </a>
                 <a href="#instagram" className="footer-social-link" aria-label="Instagram">
-                  <Instagram size={16} />
+                  <Instagram size={20} />
                 </a>
                 <a href="#youtube" className="footer-social-link" aria-label="YouTube">
-                  <Youtube size={16} />
+                  <Youtube size={20} />
                 </a>
               </div>
             </div>

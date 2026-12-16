@@ -28,8 +28,7 @@
 
 .social-impact-heading {
   margin: 0 0 10px;
-  font-family: 'Cinzel', serif;
-  font-size: 24px;
+
   font-weight: 400;
   letter-spacing: 2.5px;
   color: #890315;
@@ -43,32 +42,29 @@
 .social-impact-subheading {
   margin: 0 0 12px;
   font-family: 'Forum', serif;
-  font-size: 20px;
+  font-size: 40px;
   font-weight: 400;
-  color: #5b2c1a;
+  color: #890315;
 }
 
 .social-impact-text {
   margin: 0 0 22px;
-  font-size: 14px;
+
   line-height: 1.65;
-  color: #4a2511;
+  color: #1d1d1d;
 }
 
 .social-impact-btn {
   display: inline-block;
   border-radius: 0;
   border: none;
-  clip-path: polygon(
-    10px 0%, calc(100% - 10px) 0%,
-    calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%,
-    calc(100% - 10px) 100%, 10px 100%,
-    6px 75%, 0% 50%, 6px 25%
-  );
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%,
+      calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%,
+      calc(100% - 10px) 100%, 10px 100%,
+      6px 75%, 0% 50%, 6px 25%);
   background-color: #7a1c1c;
   padding: 8px 34px;
-  font-family: 'Roboto', sans-serif;
-  font-size: 13px;
+
   font-weight: 300;
   letter-spacing: 0.4px;
   color: #ffffff;

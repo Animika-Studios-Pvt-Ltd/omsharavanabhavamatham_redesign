@@ -4,8 +4,13 @@ import './BabajiSection.css';
 export default function BabajiSection() {
   return (
     <section id="babaji" className="container babaji-section">
-      {/* Babaji Portrait */}
+      {/* Babaji Portrait with Lotus Petals */}
       <div className="babaji-portrait-wrapper">
+        <img src="/images/p3.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-outer-left" />
+        <img src="/images/p3.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-outer-right" />
+        <img src="/images/p2.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-inner-left" />
+        <img src="/images/p2.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-inner-right" />
+        <img src="/images/p1.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-center" />
         <img
           src="/images/babaji.webp"
           alt="Sri Sharavana Baba"
