@@ -1,7 +1,8 @@
-/* Width matches home sections via Bootstrap .container (1140px / 1320px) */
+/* Width matches home sections via Bootstrap .container (1140px / 1320px).
+   Extra bottom space clears the footer silhouette (negative margin-top). */
 .matham-page-content {
   padding-top: 0;
-  padding-bottom: 60px;
+  padding-bottom: max(168px, calc(52px + 6.67vw));
 }
 
 /* Breadcrumb */
@@ -243,7 +244,7 @@
 
 /* Mantapam / related 2-column section */
 .matham-mantapam-section {
-  margin-bottom: 20px;
+  margin-bottom: 36px;
 }
 
 .matham-mantapam-card {
@@ -339,7 +340,7 @@
 @media (max-width: 991px) {
   .matham-page-content {
     padding-top: 28px;
-    padding-bottom: 48px;
+    padding-bottom: max(140px, calc(48px + 8vw));
   }
 
   .matham-breadcrumb {
@@ -491,7 +492,7 @@
 
 @media (max-width: 767px) {
   .matham-page-content {
-    padding-bottom: 40px;
+    padding-bottom: max(120px, calc(40px + 10vw));
   }
 
   .matham-breadcrumb {
