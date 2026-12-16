@@ -113,59 +113,74 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           type="button"
-          onClick={() => (mobileOpen ? closeMobile() : setMobileOpen(true))}
+          onClick={() => setMobileOpen(true)}
           className="navbar-mobile-btn"
-          aria-label="Toggle navigation menu"
+          aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
         >
-          {mobileOpen ? <X className="navbar-mobile-icon" /> : <Menu className="navbar-mobile-icon" />}
+          <Menu className="navbar-mobile-icon" />
         </button>
       </div>
 
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <nav className="navbar-mobile-drawer" aria-label="Mobile navigation">
-          <ul className="navbar-mobile-list">
-            {links.map((link) => (
-              <li key={link.label}>
-                {link.children ? (
-                  <>
-                    <button
-                      type="button"
-                      className="navbar-mobile-link navbar-mobile-toggle"
-                      aria-expanded={openSubmenu === link.label}
-                      onClick={() =>
-                        setOpenSubmenu((cur) => (cur === link.label ? null : link.label))
-                      }
-                    >
-                      {link.label}
-                      <ChevronDown
-                        className={`navbar-caret${openSubmenu === link.label ? ' is-open' : ''}`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    {openSubmenu === link.label && (
-                      <ul className="navbar-mobile-sublist">
-                        {link.children.map((child) => (
-                          <li key={child.label}>
-                            <a href={child.href} onClick={closeMobile} className="navbar-mobile-sublink">
-                              {child.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </>
-                ) : (
-                  <a href={link.href} onClick={closeMobile} className="navbar-mobile-link">
+      <div
+        className={`navbar-mobile-backdrop${mobileOpen ? ' is-open' : ''}`}
+        onClick={closeMobile}
+        aria-hidden="true"
+      />
+      <nav
+        className={`navbar-mobile-drawer${mobileOpen ? ' is-open' : ''}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!mobileOpen}
+      >
+        <button
+          type="button"
+          className="navbar-mobile-close"
+          onClick={closeMobile}
+          aria-label="Close navigation menu"
+          tabIndex={mobileOpen ? 0 : -1}
+        >
+          <X />
+        </button>
+        <ul className="navbar-mobile-list">
+          {links.map((link) => (
+            <li key={link.label}>
+              {link.children ? (
+                <>
+                  <button
+                    type="button"
+                    className="navbar-mobile-link navbar-mobile-toggle"
+                    aria-expanded={openSubmenu === link.label}
+                    onClick={() =>
+                      setOpenSubmenu((cur) => (cur === link.label ? null : link.label))
+                    }
+                  >
                     {link.label}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+                    <ChevronDown
+                      className={`navbar-caret${openSubmenu === link.label ? ' is-open' : ''}`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {openSubmenu === link.label && (
+                    <ul className="navbar-mobile-sublist">
+                      {link.children.map((child) => (
+                        <li key={child.label}>
+                          <a href={child.href} onClick={closeMobile} className="navbar-mobile-sublink">
+                            {child.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </>
+              ) : (
+                <a href={link.href} onClick={closeMobile} className="navbar-mobile-link">
+                  {link.label}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

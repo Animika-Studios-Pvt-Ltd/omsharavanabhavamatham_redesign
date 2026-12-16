@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="container">
           <div className="row">
             {/* Column 1 */}
-            <div className="col-md-2 footer-col">
+            <div className="col-12 col-md-6 col-lg-2 footer-col">
               <ul className="footer-links">
                 <li><a href="#sitemap" className="footer-link">Sitemap</a></li>
                 <li><a href="#divine-voice" className="footer-link">Divine Voice</a></li>
@@ -40,7 +40,7 @@ export default function Footer() {
             </div>
 
             {/* Column 2 */}
-            <div className="col-md-5 footer-col">
+            <div className="col-12 col-md-6 col-lg-5 footer-col">
               <div className="footer-inline-links">
                 <a href="#contact" className="footer-link">Contact Us</a>
                 <span className="footer-sep">|</span>
@@ -58,7 +58,7 @@ export default function Footer() {
             </div>
 
             {/* Column 3 */}
-            <div className="col-md-3 footer-col">
+            <div className="col-12 col-md-6 col-lg-3 footer-col">
               <ul className="footer-links">
                 <li><a href="#disclaimer" className="footer-link">Disclaimer</a></li>
                 <li><a href="#privacy" className="footer-link">Privacy Policy</a></li>
@@ -66,7 +66,7 @@ export default function Footer() {
             </div>
 
             {/* Column 4: Social Icons */}
-            <div className="col-md-2 footer-col">
+            <div className="col-12 col-md-6 col-lg-2 footer-col">
               <div className="footer-social-list">
                 <a href="#facebook" className="footer-social-link" aria-label="Facebook">
                   <Facebook size={20} />

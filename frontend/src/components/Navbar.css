@@ -21,6 +21,21 @@
   border-bottom-right-radius: 30px;
   background-color: #ffffff;
   padding: 12px 32px;
+  transform: translate3d(0, -100%, 0);
+  animation: navbarSlideDown 1s ease forwards;
+}
+
+@keyframes navbarSlideDown {
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-bar {
+    transform: none;
+    animation: none;
+  }
 }
 
 .navbar-logo-link {
@@ -159,24 +174,66 @@
   width: 24px;
 }
 
+.navbar-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(0 0 0 / 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 250ms ease, visibility 250ms ease;
+}
+
 .navbar-mobile-drawer {
   pointer-events: auto;
-  position: absolute;
-  left: 32px;
-  right: 32px;
-  top: 100%;
-  margin-top: 4px;
-  border-radius: 16px;
-  border: 1px solid #f1f5f9;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(320px, 82vw);
   background-color: #ffffff;
-  padding: 16px 24px;
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  padding: 72px 28px 32px;
+  box-shadow: -8px 0 24px rgb(0 0 0 / 0.18);
+  overflow-y: auto;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 300ms ease, visibility 300ms ease;
+}
+
+.navbar-mobile-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.navbar-mobile-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.navbar-mobile-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  color: #6b2121;
+  cursor: pointer;
+}
+
+.navbar-mobile-close svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.5;
 }
 
 .navbar-mobile-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -185,7 +242,7 @@
 .navbar-mobile-link {
   display: block;
   padding: 4px 0;
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.4px;
   color: #6b2121;
@@ -231,18 +288,43 @@
   color: #1aa8b0;
 }
 
-.navbar-mobile-drawer {
-  max-height: calc(100vh - 120px);
-  overflow-y: auto;
-}
-
-@media (min-width: 1200px) {
+@media (min-width: 992px) {
   .navbar-desktop-nav {
     display: flex;
   }
 
   .navbar-mobile-btn {
     display: none;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .navbar-desktop-nav {
+    padding-top: 0;
+    padding-left: 12px;
+  }
+
+  .navbar-menu {
+    gap: 12px;
+  }
+
+  .navbar-link {
+    font-size: 12.5px;
+    letter-spacing: 0.1px;
+  }
+
+  .navbar-caret {
+    width: 12px;
+    height: 12px;
+  }
+
+  .navbar-bar {
+    padding: 12px 24px;
+  }
+
+  .navbar-logo-img {
+    width: clamp(130px, 13vw, 156px);
+    margin-left: 8px;
   }
 }
 
@@ -262,14 +344,29 @@
   }
 }
 
-@media (max-width: 1199px) {
+@media (min-width: 992px) and (max-width: 1099px) {
+  .navbar-desktop-nav {
+    padding-left: 6px;
+  }
+
+  .navbar-menu {
+    gap: 8px;
+  }
+
+  .navbar-link {
+    font-size: 11.5px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 991px) {
   .navbar-header {
-    padding-left: 16px;
-    padding-right: 16px;
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .navbar-bar {
-    width: 100%;
+    width: calc(100% - 48px);
     padding: 8px 20px;
     border-bottom-left-radius: 22px;
     border-bottom-right-radius: 22px;
@@ -286,23 +383,11 @@
     height: auto;
   }
 
-  .navbar-mobile-drawer {
-    left: 16px;
-    right: 16px;
-  }
-
-  .navbar-mobile-link {
-    font-size: 14px;
-  }
 }
 
 @media (max-width: 767px) {
-  .navbar-header {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
-
   .navbar-bar {
+    width: calc(100% - 28px);
     padding: 6px 14px;
     border-bottom-left-radius: 16px;
     border-bottom-right-radius: 16px;
@@ -317,13 +402,13 @@
     width: 92px;
   }
 
-  .navbar-mobile-drawer {
-    left: 8px;
-    right: 8px;
-  }
 }
 
 @media (max-width: 480px) {
+  .navbar-bar {
+    width: calc(100% - 20px);
+  }
+
   .navbar-logo-link {
     margin-bottom: -44px;
   }

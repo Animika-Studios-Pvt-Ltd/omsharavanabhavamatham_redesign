@@ -8,7 +8,16 @@ import MediaSection from './components/MediaSection';
 import HowToGetHereSection from './components/HowToGetHereSection';
 import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
+import FadeContent from './components/FadeContent';
 import './App.css';
+
+const fadeProps = {
+  effect: 'mist',
+  duration: 2.8,
+  ease: 'power2.out',
+  threshold: 0.1,
+  once: true,
+};
 
 export default function App() {
   const [pathname, setPathname] = useState(() => window.location.pathname);
@@ -26,22 +35,27 @@ export default function App() {
   return (
     <div className="app-container">
       <main>
-        {/* Section 1: Floating Navbar & Temple Hero */}
         <HeroSection />
-        {/* Section 2: Sri Sharavana Baba */}
         <BabajiSection />
-        {/* Section 3: Book a Pooja, Donate, Devotee Experiences */}
-        <ServicesSection />
-        {/* Section 4: News & Events + Calendar */}
-        <NewsCalendarSection />
-        {/* Section 5: Social Impact */}
-        <SocialImpactSection />
-        {/* Section 6: Babaji's Videos & Divine Voice */}
-        <MediaSection />
-        {/* Section 7: How To Get Here */}
-        <HowToGetHereSection />
+        <FadeContent {...fadeProps} delay={0.05}>
+          <ServicesSection />
+        </FadeContent>
+        <FadeContent {...fadeProps}>
+          <NewsCalendarSection />
+        </FadeContent>
+        <FadeContent {...fadeProps}>
+          <SocialImpactSection />
+        </FadeContent>
+        <FadeContent {...fadeProps}>
+          <MediaSection />
+        </FadeContent>
+        <FadeContent {...fadeProps}>
+          <HowToGetHereSection />
+        </FadeContent>
       </main>
-      <Footer />
+      <FadeContent {...fadeProps}>
+        <Footer />
+      </FadeContent>
     </div>
   );
 }
