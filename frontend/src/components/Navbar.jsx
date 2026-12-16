@@ -2,59 +2,57 @@ import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import './Navbar.css';
 
-const SITE = 'https://omsharavanabhavamatham.org';
-
 const NAV_LINKS = [
   { label: 'HOME', href: '/' },
   {
     label: 'SRI SHARAVANA BABA',
-    href: `${SITE}/birth`,
+    href: '#',
     children: [
-      { label: "Babaji's Birth", href: `${SITE}/birth` },
-      { label: 'Education', href: `${SITE}/education` },
-      { label: 'Growing Years', href: `${SITE}/growing-years` },
-      { label: "Babaji's Mission", href: `${SITE}/babaji-mission` },
-      { label: 'Life Of Babaji', href: `${SITE}/life-of-babaji` },
-      { label: 'Devotee Experiences', href: `${SITE}/devotees-experience` },
+      { label: "Babaji's Birth", href: '#' },
+      { label: 'Education', href: '#' },
+      { label: 'Growing Years', href: '#' },
+      { label: "Babaji's Mission", href: '#' },
+      { label: 'Life Of Babaji', href: '#' },
+      { label: 'Devotee Experiences', href: '#' },
     ],
   },
   {
     label: 'MATHAM',
-    href: `${SITE}/om-sharvanababa-matham`,
+    href: '#',
     children: [
-      { label: 'Om Sharvanababa Matham', href: `${SITE}/om-sharvanababa-matham` },
-      { label: 'History', href: `${SITE}/history` },
-      { label: 'Founder', href: `${SITE}/founder` },
-      { label: 'Vision', href: `${SITE}/vision` },
-      { label: 'Sri Saraswathi Mantapam', href: `${SITE}/sri-saraswathi-matapam` },
-      { label: 'Sri Lakshmi Mantapam', href: `${SITE}/sri-lakshami-mantapam` },
-      { label: 'Satchitanandam Hall', href: `${SITE}/satchitanandam-hall` },
-      { label: 'Guest Houses', href: `${SITE}/guest-houses` },
-      { label: 'Kitchen & Dining Hall', href: `${SITE}/kitchen-dining-hall` },
-      { label: 'Admin Block', href: `${SITE}/admin-block` },
-      { label: 'Cloak Room', href: `${SITE}/cloak-room` },
-      { label: 'Parking', href: `${SITE}/parking` },
+      { label: 'Om Sharvanababa Matham', href: '/om-sharvanababa-matham' },
+      { label: 'History', href: '#' },
+      { label: 'Founder', href: '#' },
+      { label: 'Vision', href: '#' },
+      { label: 'Sri Saraswathi Mantapam', href: '#' },
+      { label: 'Sri Lakshmi Mantapam', href: '#' },
+      { label: 'Satchitanandam Hall', href: '#' },
+      { label: 'Guest Houses', href: '#' },
+      { label: 'Kitchen & Dining Hall', href: '#' },
+      { label: 'Admin Block', href: '#' },
+      { label: 'Cloak Room', href: '#' },
+      { label: 'Parking', href: '#' },
     ],
   },
   {
     label: 'TEMPLES',
-    href: `${SITE}/sri-maha-ganapathi-temple`,
+    href: '#',
     children: [
-      { label: 'Sri Maha Ganapathi Temple', href: `${SITE}/sri-maha-ganapathi-temple` },
-      { label: 'Sri Kalyana Subramanya Temple', href: `${SITE}/sri-kalyana-subramanya-temple` },
-      { label: 'Sri Shirdi Sai Baba Temple', href: `${SITE}/sri-shirdi-sai-baba` },
-      { label: 'Sri Siddars', href: `${SITE}/sri-siddars` },
-      { label: 'Copper Sri Shiva Linga', href: `${SITE}/copper-sri-shiva-linga` },
-      { label: 'Sri Dakshinamoorthy Temple', href: `${SITE}/sri-dakshinamoorthy-temple` },
-      { label: 'Sri Kala Bhairava Temple', href: `${SITE}/sri-kala-bhairava-temple` },
-      { label: 'Sri Naga Kshethra', href: `${SITE}/sri-naga-kshethra` },
-      { label: 'Sri Shanishwara Kshethra', href: `${SITE}/sri-shanishwara-temple` },
+      { label: 'Sri Maha Ganapathi Temple', href: '#' },
+      { label: 'Sri Kalyana Subramanya Temple', href: '#' },
+      { label: 'Sri Shirdi Sai Baba Temple', href: '#' },
+      { label: 'Sri Siddars', href: '#' },
+      { label: 'Copper Sri Shiva Linga', href: '#' },
+      { label: 'Sri Dakshinamoorthy Temple', href: '#' },
+      { label: 'Sri Kala Bhairava Temple', href: '#' },
+      { label: 'Sri Naga Kshethra', href: '#' },
+      { label: 'Sri Shanishwara Kshethra', href: '#' },
     ],
   },
-  { label: 'POOJA', href: `${SITE}/pooja-sevas` },
-  { label: 'SOCIAL IMPACT', href: `${SITE}/social-impact` },
-  { label: 'ASHRAMS & CENTRES', href: `${SITE}/ashramas-and-centres` },
-  { label: 'CONTACT US', href: `${SITE}/contact-us` },
+  { label: 'POOJA', href: '#' },
+  { label: 'SOCIAL IMPACT', href: '#' },
+  { label: 'ASHRAMS & CENTRES', href: '#' },
+  { label: 'CONTACT US', href: '#' },
 ];
 
 export default function Navbar() {
@@ -73,7 +71,7 @@ export default function Navbar() {
       <div className="navbar-bar">
         {/* Circular Foundation Logo overlapping into hero */}
         <a
-          href="#"
+          href="/"
           className="navbar-logo-link"
           aria-label="Shree Sharavana Baba Foundation Home"
         >

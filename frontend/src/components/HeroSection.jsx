@@ -2,15 +2,18 @@ import React from 'react';
 import Navbar from './Navbar';
 import './HeroSection.css';
 
-export default function HeroSection() {
+export default function HeroSection({
+  bannerSrc = '/images/banner.webp',
+  bannerAlt = 'Palakkad Ashram Temple',
+}) {
   return (
     <section className="hero-section">
       {/* Hero Banner with floating Navbar inside */}
       <div className="hero-banner">
         <Navbar />
         <img
-          src="/images/banner.webp"
-          alt="Palakkad Ashram Temple"
+          src={bannerSrc}
+          alt={bannerAlt}
           className="hero-banner-img"
         />
       </div>

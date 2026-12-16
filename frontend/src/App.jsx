@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import HeroSection from './components/HeroSection';
 import BabajiSection from './components/BabajiSection';
 import ServicesSection from './components/ServicesSection';
@@ -7,9 +7,22 @@ import SocialImpactSection from './components/SocialImpactSection';
 import MediaSection from './components/MediaSection';
 import HowToGetHereSection from './components/HowToGetHereSection';
 import Footer from './components/Footer';
+import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import './App.css';
 
 export default function App() {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  if (pathname === '/om-sharvanababa-matham') {
+    return <OmSharvanabhavaMathamPage />;
+  }
+
   return (
     <div className="app-container">
       <main>
