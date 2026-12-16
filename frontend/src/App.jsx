@@ -9,7 +9,10 @@ import HowToGetHereSection from './components/HowToGetHereSection';
 import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import BabajiBirthPage from './pages/BabajiBirthPage';
-import SriMahaGanapathiTemplePage from './pages/SriMahaGanapathiTemplePage';
+import TemplePage from './pages/TemplePage';
+import { TEMPLES_LIST } from './data/templesData';
+import { BABAJI_PAGES } from './data/babajiData';
+import { MATHAM_PAGES } from './data/mathamData';
 import FadeContent from './components/FadeContent';
 import './App.css';
 
@@ -30,16 +33,16 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  if (pathname === '/om-sharvanababa-matham') {
-    return <OmSharvanabhavaMathamPage />;
+  if (MATHAM_PAGES.some((page) => page.slug === pathname)) {
+    return <OmSharvanabhavaMathamPage slug={pathname} />;
   }
 
-  if (pathname === '/babajis-birth') {
-    return <BabajiBirthPage />;
+  if (BABAJI_PAGES.some((page) => page.slug === pathname)) {
+    return <BabajiBirthPage slug={pathname} />;
   }
 
-  if (pathname === '/sri-maha-ganapathi-temple') {
-    return <SriMahaGanapathiTemplePage />;
+  if (TEMPLES_LIST.some((temple) => temple.slug === pathname)) {
+    return <TemplePage slug={pathname} />;
   }
 
   return (

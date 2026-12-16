@@ -2,6 +2,7 @@ import React from 'react';
 import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import { BABAJI_PAGES } from '../data/babajiData';
 import './OmSharvanabhavaMathamPage.css';
 
 const ACTION_CARDS = [
@@ -62,14 +63,22 @@ const RELATED_CARDS = [
   },
 ];
 
-export default function BabajiBirthPage() {
+export default function BabajiBirthPage({ slug = '/babajis-birth' }) {
+  const index = BABAJI_PAGES.findIndex((p) => p.slug === slug);
+  const currentIndex = index >= 0 ? index : 0;
+  const page = BABAJI_PAGES[currentIndex];
+  const nextPages = [
+    BABAJI_PAGES[(currentIndex + 1) % BABAJI_PAGES.length],
+    BABAJI_PAGES[(currentIndex + 2) % BABAJI_PAGES.length],
+  ];
+
   return (
     <div className="app-container">
       <main>
         {/* Section 1: Floating Navbar & Inner Page Banner */}
         <HeroSection
           bannerSrc="/images/inner-page-banner.webp?v=2"
-          bannerAlt="Babaji's Birth"
+          bannerAlt={page.title}
         />
 
         <div className="matham-page-content">
@@ -81,7 +90,7 @@ export default function BabajiBirthPage() {
             <span className="matham-breadcrumb-sep">&gt;</span>
             <span>Sri Sharavana Baba</span>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span className="matham-breadcrumb-current">Babaji&apos;s Birth</span>
+            <span className="matham-breadcrumb-current">{page.title}</span>
           </nav>
 
           {/* Main Intro Section */}
@@ -93,33 +102,24 @@ export default function BabajiBirthPage() {
                 aria-hidden="true"
                 className="matham-heading-motif"
               />
-              <h1 className="matham-page-title font-serif-heading">BABAJI&apos;S BIRTH</h1>
+              <h1 className="matham-page-title font-serif-heading">{page.heading}</h1>
             </div>
 
             <div className="row">
               <div className="col-12 col-md-6">
                 <div className="matham-intro-image-wrap">
                   <img
-                    src="/images/birth.webp"
-                    alt="Sadhguru Sri Sharavana Baba"
+                    src={page.image}
+                    alt={page.title}
                     className="matham-intro-image"
                   />
                 </div>
               </div>
               <div className="col-12 col-md-6">
                 <div className="matham-intro-text">
-                  <p>
-                    Babaji was born to a humble family in the village of Sreekrishnapuram, Kerala.
-                    Swami Murali Krishna is the eighth child of Smt Lakshmi Ammal and the late Sri
-                    Krishnankutty Gupthan.
-                  </p>
-                  <p>
-                    Despite the definite signs of divinity (always absorbed in prayers and helping
-                    others, snakes would frequent His cradle), He displayed after His birth, He was
-                    often the cruel victim of ignorance of people who failed to understand,
-                    appreciate or acknowledge His real identity. He was born self-realized; fully
-                    aware of His divinity.
-                  </p>
+                  {page.paragraphs.map((text, idx) => (
+                    <p key={idx}>{text}</p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -181,18 +181,18 @@ export default function BabajiBirthPage() {
             </div>
           </section>
 
-          {/* Babaji's Education & Life of Babaji */}
+          {/* Next Two Pages 2-Column Section */}
           <section className="matham-mantapam-section" aria-label="Related Pages">
             <div className="row">
-              {RELATED_CARDS.map((item) => (
-                <div key={item.title} className="col-12 col-md-6">
+              {nextPages.map((item) => (
+                <div key={item.slug} className="col-12 col-md-6">
                   <article className="matham-mantapam-card">
                     <h2 className="matham-mantapam-title font-serif-heading">{item.title}</h2>
                     <div className="matham-mantapam-img-wrap">
                       <img src={item.image} alt={item.title} className="matham-mantapam-img" />
                     </div>
-                    <p className="matham-mantapam-desc">{item.description}</p>
-                    <a href={item.href} className="matham-mantapam-btn">
+                    <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
+                    <a href={item.slug} className="matham-mantapam-btn">
                       Read More
                     </a>
                   </article>
