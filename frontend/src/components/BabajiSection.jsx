@@ -1,16 +1,74 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import './BabajiSection.css';
 
+// Lotus opens while the wrapper travels from 20% to 50% of its pass through the viewport.
+const OPEN_START = 0.2;
+const OPEN_END = 0.5;
+
 export default function BabajiSection() {
+  const lotusRef = useRef(null);
+
+  useEffect(() => {
+    const el = lotusRef.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = (vh - rect.top) / (vh + rect.height);
+      const open = Math.min(Math.max((progress - OPEN_START) / (OPEN_END - OPEN_START), 0), 1);
+      el.style.setProperty('--lotus-open', open.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
   return (
-    <section id="babaji" className="container babaji-section">
-      {/* Babaji Portrait with Lotus Petals */}
-      <div className="babaji-portrait-wrapper">
-        <img src="/images/p3.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-outer-left" />
-        <img src="/images/p3.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-outer-right" />
-        <img src="/images/p2.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-inner-left" />
-        <img src="/images/p2.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-inner-right" />
-        <img src="/images/p1.webp" alt="" aria-hidden="true" className="babaji-petal babaji-petal-center" />
+    <section id="babaji" className="container babaji-section" aria-labelledby="babaji-heading">
+      {/* Babaji portrait framed by layered lotus petals */}
+      <div className="babaji-portrait-wrapper" ref={lotusRef}>
+        <img
+          src="/images/p3.webp"
+          alt=""
+          aria-hidden="true"
+          className="babaji-petal babaji-petal-outer-left"
+        />
+        <img
+          src="/images/p3.webp"
+          alt=""
+          aria-hidden="true"
+          className="babaji-petal babaji-petal-outer-right"
+        />
+        <img
+          src="/images/p2.webp"
+          alt=""
+          aria-hidden="true"
+          className="babaji-petal babaji-petal-inner-left"
+        />
+        <img
+          src="/images/p2.webp"
+          alt=""
+          aria-hidden="true"
+          className="babaji-petal babaji-petal-inner-right"
+        />
+        <img
+          src="/images/p1.webp"
+          alt=""
+          aria-hidden="true"
+          className="babaji-petal babaji-petal-center"
+        />
         <img
           src="/images/babaji.webp"
           alt="Sri Sharavana Baba"
@@ -18,7 +76,6 @@ export default function BabajiSection() {
         />
       </div>
 
-      {/* Small Golden Motif Divider */}
       <div className="babaji-motif-wrapper">
         <img
           src="/images/motif-1.webp"
@@ -28,24 +85,18 @@ export default function BabajiSection() {
         />
       </div>
 
-      {/* Section Heading */}
-      <h2 className="babaji-heading font-serif-heading">
+      <h2 id="babaji-heading" className="babaji-heading">
         SRI SHARAVANA BABA
       </h2>
 
-      {/* Bio Paragraph */}
       <p className="babaji-bio">
         Babaji was born to a humble family in the village of Sreekrishnapuram, Kerala.
         Swami Murali Krishna is the eighth child of Smt. Lakshmi Ammal and the late
         Sri Krishnankutty Gupthan. Despite the definite signs of divinity
       </p>
 
-      {/* Read More Button */}
       <div className="babaji-btn-wrapper">
-        <a
-          href="#babaji-details"
-          className="btn babaji-btn"
-        >
+        <a href="#babaji-details" className="babaji-btn">
           Read More
         </a>
       </div>

@@ -1,153 +1,235 @@
 .babaji-section {
   margin: 0 auto;
-  padding: 110px 24px;
+  padding: 72px 24px 96px;
   text-align: center;
+  background: #ffffff;
+  overflow: visible;
 }
 
+/* --babaji-w drives the portrait; the lotus and box scale from it. */
 .babaji-portrait-wrapper {
+  --babaji-w: 496px;
   position: relative;
   margin: 0 auto;
+  width: min(calc(var(--babaji-w) * 2.3), 100%);
+  height: calc(var(--babaji-w) * 1.36);
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding-top: 48px;
-  min-height: 380px;
+  overflow: visible;
 }
 
+/* Soft bowl fade — do NOT mask the wrapper (that clips side tips) */
 .babaji-portrait-wrapper::after {
   content: '';
   position: absolute;
-  bottom: 0;
   left: 50%;
+  bottom: 0;
   transform: translateX(-50%);
-  width: 320px;
-  height: 70px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 85%);
-  z-index: 3;
+  width: 100%;
+  height: 170px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 25%,
+    rgba(255, 255, 255, 0.65) 55%,
+    rgba(255, 255, 255, 0.92) 80%,
+    #ffffff 100%
+  );
+  z-index: 5;
   pointer-events: none;
 }
 
+/* All petals share one size and one pivot; only the rotation differs. */
 .babaji-petal {
+  --petal-w: calc(var(--babaji-w) * 0.553);
   position: absolute;
-  bottom: 0;
   left: 50%;
-  width: 220px;
+  bottom: calc(var(--babaji-w) * 0.113);
+  width: var(--petal-w);
+  margin-left: calc(var(--petal-w) / -2);
   height: auto;
   pointer-events: none;
-  z-index: 1;
-  transform-origin: bottom center;
+  user-select: none;
+  transform-origin: 50% 100%;
+  transform: rotate(calc(var(--petal-angle, 0deg) * var(--lotus-open, 1)));
+  will-change: transform;
 }
 
 .babaji-petal-center {
-  bottom: 40px;
-  transform: translateX(-50%) scale(1.25);
   z-index: 1;
 }
 
 .babaji-petal-inner-left {
-  transform: translateX(-82%) rotate(-18deg);
+  --petal-angle: -30deg;
+  z-index: 2;
 }
 
 .babaji-petal-inner-right {
-  transform: translateX(-18%) scaleX(-1) rotate(-18deg);
+  --petal-angle: 30deg;
+  z-index: 2;
 }
 
 .babaji-petal-outer-left {
-  transform: translateX(-105%) rotate(-44deg);
+  --petal-angle: -58deg;
+  z-index: 1;
 }
 
 .babaji-petal-outer-right {
-  transform: translateX(5%) scaleX(-1) rotate(-44deg);
+  --petal-angle: 58deg;
+  z-index: 1;
 }
 
 .babaji-portrait-img {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   display: block;
-  max-width: 100%;
+  width: var(--babaji-w);
   height: auto;
   object-fit: contain;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.5) 72%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 52%,
+    rgba(0, 0, 0, 0.5) 72%,
+    transparent 100%
+  );
 }
 
+/* —— Motif / heading / bio / CTA —— */
 .babaji-motif-wrapper {
-  margin-top: 16px;
+  margin-top: 4px;
   display: flex;
   justify-content: center;
 }
 
 .babaji-motif-img {
   display: block;
+  width: 120px;
+  height: auto;
 }
 
 .babaji-heading {
-  margin-top: 12px;
+  margin: 14px 0 0;
   font-family: 'Cinzel', serif;
-  font-size: 38px;
+  font-size: clamp(28px, 3.2vw, 38px);
   font-weight: 400;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: #890315;
+  line-height: 1.2;
 }
 
 .babaji-bio {
-  margin: 12px auto 0;
-
-  width: 58%;
-  /* font-size: 18px; */
-  line-height: 1.625;
-  color: #1d1d1d;
+  margin: 18px auto 0;
+  max-width: 640px;
+  width: 90%;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  color: #2a2a2a;
 }
 
 .babaji-btn-wrapper {
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
+/* Banner with concave, pointed ends; caps are masked so they share the body colour. */
 .babaji-btn {
+  --btn-bg: #890315;
+  --btn-cap: 20px;
+  position: relative;
   display: inline-block;
-  border-radius: 0;
-  border: none;
-  clip-path: polygon(10px 0%, calc(100% - 10px) 0%,
-      calc(100% - 6px) 25%, 100% 50%, calc(100% - 6px) 75%,
-      calc(100% - 10px) 100%, 10px 100%,
-      6px 75%, 0% 50%, 6px 25%);
-  background-color: #7a1c1c;
-  padding: 9px 36px;
+  margin: 0 var(--btn-cap);
+  padding: 10px 34px;
+  background-color: var(--btn-bg);
   font-family: 'Roboto', sans-serif;
-  font-size: 14px;
-  font-weight: 300;
-  letter-spacing: 0.4px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
   color: #ffffff;
   text-decoration: none;
-  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  transition: background-color 150ms ease;
+  transition: background-color 160ms ease;
+}
+
+.babaji-btn::before,
+.babaji-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--btn-cap) + 1px);
+  background-color: inherit;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.babaji-btn::before {
+  right: 100%;
+  margin-right: -1px;
+}
+
+.babaji-btn::after {
+  left: 100%;
+  margin-left: -1px;
+  transform: scaleX(-1);
 }
 
 .babaji-btn:hover {
-  background-color: #5e1414;
+  --btn-bg: #6b0210;
+  background-color: var(--btn-bg);
+  color: #ffffff;
+}
+
+.babaji-btn:focus-visible {
+  outline: 2px solid #890315;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .babaji-portrait-wrapper {
+    --babaji-w: 344px;
+  }
 }
 
 @media (max-width: 768px) {
   .babaji-section {
-    padding: 72px 16px;
+    padding: 48px 16px 72px;
   }
 
   .babaji-portrait-wrapper {
-    min-height: 280px;
-    padding-top: 32px;
+    --babaji-w: 230px;
   }
 
-  .babaji-petal {
-    width: 150px;
+  .babaji-portrait-wrapper::after {
+    height: 110px;
   }
 
-  .babaji-petal-center {
-    bottom: 24px;
-  }
-
-  .babaji-bio {
-    width: 90%;
+  .babaji-motif-img {
+    width: 96px;
   }
 
   .babaji-heading {
-    font-size: 30px;
+    font-size: 26px;
+  }
+
+  .babaji-bio {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .babaji-btn {
+    --btn-cap: 16px;
+    padding: 8px 22px;
+    font-size: 16px;
   }
 }

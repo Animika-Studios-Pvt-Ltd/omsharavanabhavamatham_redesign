@@ -45,7 +45,7 @@ export default function MediaSection() {
               className="media-video-play-btn"
               aria-label="Play Babaji's Video"
             >
-              <Play size={18} fill="currentColor" />
+              <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
             </button>
           </div>
         </div>
@@ -111,7 +111,7 @@ export default function MediaSection() {
               </h3>
             </div>
             <span className="media-banner-play-btn" aria-hidden="true">
-              <Play size={22} fill="currentColor" />
+              <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
             </span>
           </a>
         </div>

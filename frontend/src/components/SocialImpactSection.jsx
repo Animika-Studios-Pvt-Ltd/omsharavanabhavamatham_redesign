@@ -19,7 +19,7 @@ export default function SocialImpactSection() {
           <div className="col-md-6 social-impact-content">
             <h2 className="social-impact-heading font-serif-heading">SOCIAL IMPACT</h2>
             <img
-              src="/images/motif-1.webp"
+              src="/images/motif-2.webp"
               alt=""
               aria-hidden="true"
               className="social-impact-motif"

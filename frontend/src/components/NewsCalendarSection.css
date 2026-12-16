@@ -118,9 +118,13 @@
   flex-direction: column;
   border-radius: 18px;
   background-color: #fdfaf2;
-  border: 1px solid #d9b25f;
+  border: 1.5px solid #f0c66a;
   padding: 20px 22px;
-  box-shadow: 0 6px 18px rgb(180 140 60 / 0.16);
+  box-shadow:
+    0 0 0 5px rgb(252 226 160 / 0.45),
+    0 0 22px 6px rgb(246 196 92 / 0.55),
+    0 0 56px 16px rgb(250 214 130 / 0.38),
+    inset 0 0 14px rgb(246 200 110 / 0.25);
 }
 
 .calendar-header {

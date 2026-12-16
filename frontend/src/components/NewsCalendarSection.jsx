@@ -50,7 +50,7 @@ export default function NewsCalendarSection() {
         {/* Left Column: News & Events */}
         <div className="col-md-6 news-calendar-col">
           <img
-            src="/images/motif-1.webp"
+            src="/images/motif-2.webp"
             alt=""
             aria-hidden="true"
             className="news-calendar-motif"

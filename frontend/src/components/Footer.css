@@ -22,11 +22,11 @@
   width: 100%;
   background-color: #18baac;
   color: #ffffff;
-  padding: 16px 0 28px;
+  padding: 12px 0 14px;
 }
 
 .footer-col {
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 
 .footer-links {
@@ -55,7 +55,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .footer-sep {
@@ -84,10 +84,32 @@
   color: #ffffff;
 }
 
+.footer-yt-icon {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  font-size: 10px;
+}
+
+.footer-yt-tube {
+  margin-top: 1px;
+  padding: 1px 2px;
+  border-radius: 3px;
+  background-color: currentColor;
+  font-size: 9px;
+}
+
+.footer-yt-tube::first-line {
+  color: #18baac;
+}
+
 .footer-bottom-bar {
   width: 100%;
   background-color: #119b93;
-  padding: 14px 0;
+  padding: 11px 0;
 }
 
 .footer-bottom-inner {
