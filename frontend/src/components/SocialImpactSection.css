@@ -100,3 +100,85 @@
   background-color: #844b1a;
   color: #ffffff;
 }
+
+.social-impact-img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1199px) {
+  .social-impact-section {
+    padding: 72px 0;
+  }
+
+  .social-impact-subheading {
+    font-size: 34px;
+  }
+
+  .social-impact-text {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 991px) {
+  .social-impact-section {
+    padding: 56px 0;
+    margin-bottom: 48px;
+  }
+
+  .social-impact-heading {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .social-impact-subheading {
+    font-size: 28px;
+  }
+
+  .social-impact-content {
+    padding: 8px 4px;
+  }
+
+  .social-impact-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .social-impact-btn {
+    font-size: 16px;
+    padding: 8px 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .social-impact-section {
+    padding: 44px 0;
+  }
+
+  .social-impact-img {
+    max-width: 560px;
+    margin: 0 auto 28px;
+  }
+
+  .social-impact-text {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-impact-section {
+    padding: 36px 0;
+  }
+
+  .social-impact-heading {
+    font-size: 24px;
+  }
+
+  .social-impact-subheading {
+    font-size: 26px;
+  }
+
+  .social-impact-text {
+    font-size: 15px;
+  }
+}

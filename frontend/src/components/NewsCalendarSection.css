@@ -241,3 +241,146 @@
 .calendar-day-btn-active:hover {
   background-color: #5e1414;
 }
+
+@media (max-width: 1199px) {
+  .news-card {
+    padding: 18px 14px;
+  }
+
+  .news-date-badge {
+    padding: 12px 14px;
+  }
+
+  .news-item-title {
+    font-size: 14px;
+  }
+
+  .calendar-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 991px) {
+  .news-calendar-section {
+    margin-bottom: 48px;
+  }
+
+  .news-calendar-heading {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+
+  .news-item-left {
+    gap: 10px;
+  }
+
+  .news-date-badge {
+    min-width: 48px;
+    padding: 10px 10px;
+  }
+
+  .news-date-day {
+    font-size: 18px;
+  }
+
+  .news-date-month {
+    font-size: 13px;
+  }
+
+  .news-item-title {
+    font-size: 13px;
+    line-height: 1.35;
+    padding: 6px 0;
+  }
+
+  .news-item {
+    gap: 8px;
+    padding-right: 10px;
+  }
+
+  .news-item-arrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .calendar-day-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .calendar-weekday {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 767px) {
+  .news-calendar-col + .news-calendar-col {
+    margin-top: 48px;
+  }
+
+  .news-item-title {
+    font-size: 14px;
+  }
+
+  .calendar-card {
+    max-width: 520px;
+  }
+
+  .news-card {
+    max-width: 520px;
+  }
+
+  .calendar-day-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .news-card {
+    padding: 12px 10px;
+  }
+
+  .news-item-title {
+    font-size: 13px;
+  }
+
+  .calendar-card {
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+
+  .calendar-header {
+    padding: 0;
+    margin-bottom: 12px;
+  }
+
+  .calendar-month-title {
+    font-size: 17px;
+  }
+
+  .calendar-day-cell {
+    padding: 5px 2px;
+  }
+
+  .calendar-day-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .calendar-weekday {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .calendar-day-btn {
+    width: 24px;
+    height: 24px;
+    font-size: 11px;
+  }
+}

@@ -3,12 +3,13 @@
   padding: 72px 24px 96px;
   text-align: center;
   background: #ffffff;
-  overflow: visible;
+  overflow-x: clip;
 }
 
 /* --babaji-w drives the portrait; the lotus and box scale from it. */
 .babaji-portrait-wrapper {
-  --babaji-w: 496px;
+  /* The open lotus spans ~2.2x the portrait, so shrink with the viewport to keep tips on-screen. */
+  --babaji-w: clamp(160px, 42vw, 496px);
   position: relative;
   margin: 0 auto;
   width: min(calc(var(--babaji-w) * 2.3), 100%);
@@ -27,7 +28,7 @@
   bottom: 0;
   transform: translateX(-50%);
   width: 100%;
-  height: 170px;
+  height: calc(var(--babaji-w) * 0.34);
   background: linear-gradient(
     to bottom,
     rgba(255, 255, 255, 0) 0%,
@@ -195,23 +196,15 @@
   outline-offset: 4px;
 }
 
-@media (max-width: 900px) {
-  .babaji-portrait-wrapper {
-    --babaji-w: 344px;
+@media (max-width: 991px) {
+  .babaji-section {
+    padding: 56px 20px 80px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .babaji-section {
-    padding: 48px 16px 72px;
-  }
-
-  .babaji-portrait-wrapper {
-    --babaji-w: 230px;
-  }
-
-  .babaji-portrait-wrapper::after {
-    height: 110px;
+    padding: 44px 16px 64px;
   }
 
   .babaji-motif-img {
@@ -223,6 +216,7 @@
   }
 
   .babaji-bio {
+    width: 100%;
     font-size: 16px;
     line-height: 1.65;
   }
@@ -231,5 +225,19 @@
     --btn-cap: 16px;
     padding: 8px 22px;
     font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .babaji-section {
+    padding: 36px 14px 56px;
+  }
+
+  .babaji-heading {
+    font-size: 22px;
+  }
+
+  .babaji-bio {
+    font-size: 15px;
   }
 }

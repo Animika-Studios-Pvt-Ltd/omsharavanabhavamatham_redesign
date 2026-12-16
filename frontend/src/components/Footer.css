@@ -1,6 +1,7 @@
+/* Overlap scales with footer.webp (1920px wide), whose top is transparent sky. */
 .footer-section {
   width: 100%;
-  margin-top: -128px;
+  margin-top: max(-128px, -6.67vw);
 }
 
 .footer-silhouette-wrapper {
@@ -14,6 +15,8 @@
 
 .footer-silhouette-img {
   display: block;
+  width: 100%;
+  height: auto;
 }
 
 .footer-bar {
@@ -125,6 +128,69 @@
 .footer-copyright {
   margin: 0;
   color: #ffffff;
+}
+
+@media (max-width: 1199px) {
+  .footer-link {
+    font-size: 16px;
+  }
+
+  .footer-copyright {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 991px) {
+  .footer-link {
+    font-size: 14px;
+  }
+
+  .footer-inline-links {
+    gap: 6px;
+  }
+
+  .footer-social-list {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-bar {
+    padding: 20px 0 8px;
+    text-align: center;
+  }
+
+  .footer-col {
+    margin-bottom: 18px;
+  }
+
+  .footer-links {
+    align-items: center;
+  }
+
+  .footer-inline-links {
+    justify-content: center;
+  }
+
+  .footer-link {
+    font-size: 15px;
+  }
+
+  .footer-social-list {
+    justify-content: center;
+    gap: 22px;
+  }
+
+  .footer-bottom-inner {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .footer-copyright {
+    font-size: 13px;
+  }
 }
 
   

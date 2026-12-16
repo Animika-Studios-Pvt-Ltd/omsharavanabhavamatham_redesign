@@ -119,5 +119,122 @@
 .how-to-get-map-img {
   display: block;
   width: 100%;
+  height: auto;
+}
 
+@media (max-width: 1199px) {
+  .how-to-get-card {
+    width: 96%;
+    padding: 1px 16px 18px;
+  }
+
+  .how-to-get-item {
+    gap: 12px;
+    padding: 6px 10px;
+  }
+
+  .how-to-get-title {
+    font-size: 32px;
+  }
+
+  .how-to-get-desc {
+    font-size: 17px;
+  }
+
+  .how-to-get-map-wrapper {
+    margin-top: -130px;
+  }
+}
+
+@media (max-width: 991px) {
+  .how-to-get-heading {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .how-to-get-card {
+    width: 100%;
+    padding: 1px 8px 20px;
+  }
+
+  .how-to-get-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .how-to-get-left {
+    flex-direction: row;
+  }
+
+  .how-to-get-icon {
+    width: 40px;
+    height: auto;
+  }
+
+  .how-to-get-title {
+    font-size: 28px;
+  }
+
+  .how-to-get-desc {
+    font-size: 15px;
+  }
+
+  .how-to-get-btn {
+    font-size: 17px;
+    padding: 8px 40px;
+  }
+
+  .how-to-get-map-wrapper {
+    margin-top: -90px;
+  }
+}
+
+@media (max-width: 767px) {
+  .how-to-get-section {
+    padding-top: 24px;
+  }
+
+  .how-to-get-card {
+    padding: 4px 16px 32px;
+  }
+
+  .how-to-get-item {
+    margin: 0;
+    padding: 16px 8px;
+    border-right: none;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .how-to-get-item:last-child {
+    border-bottom: none;
+  }
+
+  .how-to-get-desc {
+    font-size: 16px;
+  }
+
+  .how-to-get-map-wrapper {
+    margin-top: -40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .how-to-get-heading {
+    font-size: 23px;
+  }
+
+  .how-to-get-title {
+    font-size: 26px;
+  }
+
+  .how-to-get-desc {
+    font-size: 15px;
+  }
+
+  .how-to-get-btn {
+    font-size: 16px;
+    padding: 7px 34px;
+  }
 }

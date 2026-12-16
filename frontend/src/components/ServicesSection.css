@@ -95,3 +95,78 @@
   background-color: #f0d775;
   transform: translateY(-1px);
 }
+
+@media (max-width: 991px) {
+  .services-section {
+    padding: 64px 16px 90px;
+  }
+
+  .services-motif-img {
+    width: 180px;
+    height: auto;
+  }
+
+  .services-motif-wrapper {
+    top: -40px;
+  }
+
+  .services-card-img {
+    width: min(200px, 100%);
+  }
+
+  .services-card-title {
+    font-size: clamp(22px, 3vw, 30px);
+  }
+
+  .services-card-btn {
+    font-size: 15px;
+    padding: 6px 18px;
+  }
+}
+
+/* Stacked cards would stretch the stepped background art, so fall back to a plain gradient panel. */
+@media (max-width: 767px) {
+  .services-section {
+    width: calc(100% - 24px);
+    margin: 56px auto 48px;
+    padding: 56px 16px 40px;
+    border-radius: 24px;
+    background-image: linear-gradient(180deg, #4fd4dc 0%, #17a8a4 100%);
+    background-size: auto;
+  }
+
+  .services-card {
+    margin-bottom: 32px;
+  }
+
+  .services-card:last-child {
+    margin-bottom: 0;
+  }
+
+  .services-card-img {
+    width: 180px;
+  }
+
+  .services-card-title {
+    font-size: 28px;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-motif-img {
+    width: 150px;
+  }
+
+  .services-motif-wrapper {
+    top: -32px;
+  }
+
+  .services-card-img {
+    width: 150px;
+  }
+
+  .services-card-title {
+    font-size: 24px;
+  }
+}
