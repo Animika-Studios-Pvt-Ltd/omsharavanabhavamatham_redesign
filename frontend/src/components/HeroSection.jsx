@@ -5,20 +5,22 @@ import './HeroSection.css';
 export default function HeroSection({
   bannerSrc = '/images/banner.webp',
   bannerAlt = 'Palakkad Ashram Temple',
+  /** Apply the shared stepped curve mask (inner pages / design 2) */
+  useCurveMask = false,
 }) {
   return (
     <section className="hero-section">
-      {/* Hero Banner with floating Navbar inside */}
       <div className="hero-banner">
         <Navbar />
-        <img
-          src={bannerSrc}
-          alt={bannerAlt}
-          className="hero-banner-img"
-        />
+        <div className={`hero-banner-frame${useCurveMask ? ' is-curved' : ''}`}>
+          <img
+            src={bannerSrc}
+            alt={bannerAlt}
+            className={`hero-banner-img${useCurveMask ? ' is-curved' : ''}`}
+          />
+        </div>
       </div>
 
-      {/* Centered Golden Motif overlapping the bottom edge */}
       <div className="hero-motif-wrapper">
         <img
           src="/images/motif.webp"

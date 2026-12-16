@@ -49,7 +49,8 @@ export default function SriMahaGanapathiTemplePage() {
       <main>
         {/* Section 1: Floating Navbar & Inner Page Banner */}
         <HeroSection
-          bannerSrc="/images/inner-page-banner.webp?v=2"
+          bannerSrc="/images/inner-page-banner-1.webp?v=2"
+          useCurveMask
           bannerAlt="Sri Maha Ganapathi Temple"
         />
 
