@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import BabajiBirthPage from './pages/BabajiBirthPage';
 import TemplePage from './pages/TemplePage';
+import SriKalyanaSubramanyaTemplePage from './pages/SriKalyanaSubramanyaTemplePage';
 import { TEMPLES_LIST } from './data/templesData';
 import { BABAJI_PAGES } from './data/babajiData';
 import { MATHAM_PAGES } from './data/mathamData';
@@ -39,6 +40,10 @@ export default function App() {
 
   if (BABAJI_PAGES.some((page) => page.slug === pathname)) {
     return <BabajiBirthPage slug={pathname} />;
+  }
+
+  if (pathname === '/sri-kalyana-subramanya-temple') {
+    return <SriKalyanaSubramanyaTemplePage />;
   }
 
   if (TEMPLES_LIST.some((temple) => temple.slug === pathname)) {
