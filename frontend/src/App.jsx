@@ -8,6 +8,8 @@ import MediaSection from './components/MediaSection';
 import HowToGetHereSection from './components/HowToGetHereSection';
 import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
+import BabajiBirthPage from './pages/BabajiBirthPage';
+import SriMahaGanapathiTemplePage from './pages/SriMahaGanapathiTemplePage';
 import FadeContent from './components/FadeContent';
 import './App.css';
 
@@ -30,6 +32,14 @@ export default function App() {
 
   if (pathname === '/om-sharvanababa-matham') {
     return <OmSharvanabhavaMathamPage />;
+  }
+
+  if (pathname === '/babajis-birth') {
+    return <BabajiBirthPage />;
+  }
+
+  if (pathname === '/sri-maha-ganapathi-temple') {
+    return <SriMahaGanapathiTemplePage />;
   }
 
   return (
