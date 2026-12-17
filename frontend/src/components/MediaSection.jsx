@@ -32,27 +32,23 @@ export default function MediaSection() {
             className="col-md-6 media-col reveal-item is-from-left"
             style={{ '--reveal-delay': '0ms' }}
           >
-            <img
-              src="/images/motif-1.webp"
-              alt=""
-              aria-hidden="true"
-              className="media-motif"
-            />
             <h2 className="media-heading">BABAJI&apos;S VIDEOS</h2>
-            <div className="media-video-card">
+            <a
+              href="https://www.youtube.com/@sharavanababa/videos"
+              className="media-video-card"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Babaji's Videos on YouTube"
+            >
               <img
                 src="/images/Babaji's Videos.webp"
                 alt="Babaji's Videos"
                 className="media-video-img"
               />
-              <button
-                type="button"
-                className="media-video-play-btn"
-                aria-label="Play Babaji's Video"
-              >
+              <span className="media-video-play-btn" aria-hidden="true">
                 <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
-              </button>
-            </div>
+              </span>
+            </a>
           </div>
 
           {/* Right: Babaji's Divine Voice */}
@@ -60,12 +56,6 @@ export default function MediaSection() {
             className="col-md-6 media-col reveal-item is-from-right"
             style={{ '--reveal-delay': '280ms' }}
           >
-            <img
-              src="/images/motif-1.webp"
-              alt=""
-              aria-hidden="true"
-              className="media-motif"
-            />
             <h2 className="media-heading">BABAJI&apos;S DIVINE VOICE</h2>
             <div className="media-voice-card">
               {AUDIO_TRACKS.map((track) => (

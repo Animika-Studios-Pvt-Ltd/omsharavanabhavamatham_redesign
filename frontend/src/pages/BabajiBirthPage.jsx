@@ -118,7 +118,9 @@ export default function BabajiBirthPage() {
                   </HeadingTag>
                 </div>
 
-                <div className="matham-intro-flow">
+                <div
+                  className={`matham-intro-flow${sectionIndex % 2 === 1 ? ' is-image-right' : ''}`}
+                >
                   <div className="matham-intro-image-wrap">
                     <img
                       src={section.image}
@@ -144,12 +146,6 @@ export default function BabajiBirthPage() {
           >
             <div className="row">
               <div className="col-12 col-md-6 media-col">
-                <img
-                  src="/images/motif-1.webp"
-                  alt=""
-                  aria-hidden="true"
-                  className="media-motif"
-                />
                 <h2 className="media-heading">BABAJI&apos;S DIVINE VOICE</h2>
                 <div className="media-voice-card">
                   {AUDIO_ITEMS.map((audio) => (
@@ -178,32 +174,28 @@ export default function BabajiBirthPage() {
               </div>
 
               <div className="col-12 col-md-6 media-col">
-                <img
-                  src="/images/motif-1.webp"
-                  alt=""
-                  aria-hidden="true"
-                  className="media-motif"
-                />
                 <h2 className="media-heading">BABAJI&apos;S VIDEOS</h2>
-                <div className="media-video-card">
+                <a
+                  href="https://www.youtube.com/@sharavanababa/videos"
+                  className="media-video-card"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Babaji's Videos on YouTube"
+                >
                   <img
                     src="/images/Babaji's Videos.webp"
                     alt="Babaji's Videos"
                     className="media-video-img"
                   />
-                  <button
-                    type="button"
-                    className="media-video-play-btn"
-                    aria-label="Play Babaji's Video"
-                  >
+                  <span className="media-video-play-btn" aria-hidden="true">
                     <Play
                       size={34}
                       fill="currentColor"
                       strokeWidth={2.5}
                       strokeLinejoin="round"
                     />
-                  </button>
-                </div>
+                  </span>
+                </a>
               </div>
             </div>
           </section>

@@ -1,10 +1,20 @@
 .pooja-section {
-  margin-bottom: 48px;
+  margin-bottom: 12px;
 }
 
 .pooja-grid > [class*='col-'] {
-  margin-bottom: 44px;
+  margin-bottom: 36px;
   overflow: visible;
+}
+
+.pooja-page-content .matham-media-section {
+  margin-top: 0;
+  margin-bottom: 28px;
+}
+
+.pooja-page-content .matham-media-section .media-heading {
+  margin-top: 0;
+  margin-bottom: 12px;
 }
 
 .pooja-card {
@@ -41,6 +51,22 @@
   line-height: 1.3;
   color: #890315;
   white-space: nowrap;
+}
+
+@media (max-width: 991px) {
+  .pooja-card-title {
+    white-space: normal;
+    font-size: clamp(15px, 2vw, 18px);
+  }
+
+  .pooja-grid > [class*='col-'] {
+    min-width: 0;
+  }
+
+  .pooja-card {
+    width: 100%;
+    max-width: 100%;
+  }
 }
 
 .pooja-card-actions {
@@ -201,11 +227,11 @@
 /* Tablet / mid widths — 2-col cards, keep buttons in one row */
 @media (max-width: 991px) {
   .pooja-section {
-    margin-bottom: 36px;
+    margin-bottom: 10px;
   }
 
   .pooja-grid > [class*='col-'] {
-    margin-bottom: 36px;
+    margin-bottom: 28px;
   }
 
   .pooja-card-title {
@@ -229,11 +255,11 @@
 /* ~576–767: still 2 cards (col-sm-6) — tighten so both buttons fit */
 @media (max-width: 767px) {
   .pooja-section {
-    margin-bottom: 28px;
+    margin-bottom: 8px;
   }
 
   .pooja-grid > [class*='col-'] {
-    margin-bottom: 32px;
+    margin-bottom: 24px;
   }
 
   .pooja-card-img-wrap {

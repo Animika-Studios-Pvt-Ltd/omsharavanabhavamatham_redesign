@@ -34,7 +34,7 @@ export default function Footer() {
                 <li><a href="#divine-voice" className="footer-link">Divine Voice</a></li>
                 <li><a href="#babaji" className="footer-link">Sri Sharavana Baba</a></li>
                 <li><a href="#matham" className="footer-link">Matham</a></li>
-                <li><a href="#ashrams" className="footer-link">Ashrams&amp;Centres</a></li>
+                <li><a href="#ashrams" className="footer-link">Ashrams &amp; Centres</a></li>
                 <li><a href="#temples" className="footer-link">Temples</a></li>
               </ul>
             </div>

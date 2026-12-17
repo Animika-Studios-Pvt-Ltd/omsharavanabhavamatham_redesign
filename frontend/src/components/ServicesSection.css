@@ -7,7 +7,7 @@
 .services-panel {
   position: relative;
   overflow: hidden;
-  background-color: #2abdc1;
+  background: linear-gradient(180deg, #7aeff2 0%, #3ccdd1 35%, #1aaeb3 70%, #0e858a 100%);
   padding: 100px 28px 100px;
 }
 
@@ -30,12 +30,16 @@
   z-index: 1;
   align-items: flex-start;
   text-align: center;
+  flex-wrap: nowrap;
 }
 
 .services-card {
   display: flex;
   flex-direction: column;
   align-items: center;
+  min-width: 0;
+  flex: 1 1 0;
+  max-width: 33.333%;
 }
 
 .services-card-img,
@@ -260,15 +264,16 @@
   }
 
   .services-card-title {
-    font-size: clamp(22px, 3vw, 30px);
+    font-size: clamp(18px, 2.8vw, 28px);
   }
 
   .services-card-btn {
-    font-size: 15px;
-    padding: 6px 18px;
+    font-size: 14px;
+    padding: 6px 16px;
   }
 }
 
+/* Mobile only: stack vertically */
 @media (max-width: 767px) {
   .services-section {
     width: calc(100% - 24px);
@@ -279,16 +284,22 @@
     padding: 72px 16px 56px;
   }
 
-  .services-step {
-    height: 28px;
+  .services-grid {
+    flex-wrap: wrap;
   }
 
   .services-card {
+    flex: 0 0 100%;
+    max-width: 100%;
     margin-bottom: 32px;
   }
 
   .services-card:last-child {
     margin-bottom: 0;
+  }
+
+  .services-step {
+    height: 28px;
   }
 
   .services-card-img {

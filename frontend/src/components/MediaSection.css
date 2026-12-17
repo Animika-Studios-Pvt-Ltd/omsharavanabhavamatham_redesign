@@ -13,6 +13,7 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  min-width: 0;
   margin-bottom: 28px;
 }
 
@@ -30,11 +31,7 @@
 }
 
 .media-heading {
-  margin: 0 0 18px;
-  min-height: 2.4em;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  margin: 0 0 14px;
   font-family: 'Cinzel', serif;
   font-size: 30px;
   font-weight: 400;
@@ -47,12 +44,16 @@
 /* Babaji's Videos Card */
 .media-video-card {
   position: relative;
+  display: block;
   width: 100%;
   border-radius: 20px;
   overflow: hidden;
   background-color: #b5b874;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
   aspect-ratio: 16 / 11;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .media-video-img {
@@ -97,7 +98,8 @@
   overflow: visible;
 }
 
-.media-video-play-btn:hover {
+.media-video-card:hover .media-video-play-btn,
+.media-video-card:focus-visible .media-video-play-btn {
   transform: translateY(-50%) scale(1.08);
   background-color: #ffffff;
   color: #0f7f84;
@@ -411,8 +413,16 @@
   }
 
   .media-heading {
-    font-size: 22px;
-    letter-spacing: 2px;
+    font-size: clamp(16px, 2.8vw, 22px);
+    letter-spacing: 1.5px;
+    white-space: normal;
+    max-width: 100%;
+    padding: 0 6px;
+  }
+
+  .media-col,
+  .media-banner-col {
+    min-width: 0;
   }
 
   .media-audio-left {

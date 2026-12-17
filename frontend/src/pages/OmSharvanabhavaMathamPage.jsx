@@ -96,7 +96,9 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
           </HeadingTag>
         </div>
 
-        <div className="matham-intro-flow">
+        <div
+          className={`matham-intro-flow${sectionIndex % 2 === 1 ? ' is-image-right' : ''}`}
+        >
           <div className="matham-intro-image-wrap">
             <img
               src={section.image}
