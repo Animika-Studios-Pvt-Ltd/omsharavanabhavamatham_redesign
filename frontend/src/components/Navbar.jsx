@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { TEMPLES_LIST } from '../data/templesData';
+import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
 import './Navbar.css';
 
 /* Same menu on home + temples: logo is the home control (no HOME link). */
@@ -64,8 +65,12 @@ export default function Navbar() {
   const pathname = window.location.pathname;
   const onHome = pathname === '/';
   const onTemplePage = TEMPLES_LIST.some((temple) => temple.slug === pathname);
-  /* Temples match homepage navbar; other inner pages keep HOME for navigation */
-  const links = onHome || onTemplePage ? NAV_LINKS : [HOME_LINK, ...NAV_LINKS];
+  const onSocialImpactPage =
+    pathname === '/social-impact' ||
+    SOCIAL_IMPACT_PAGES.some((page) => page.slug === pathname);
+  /* Home / temples / social impact match homepage navbar; other inner pages keep HOME */
+  const links =
+    onHome || onTemplePage || onSocialImpactPage ? NAV_LINKS : [HOME_LINK, ...NAV_LINKS];
 
   const closeMobile = () => {
     setMobileOpen(false);

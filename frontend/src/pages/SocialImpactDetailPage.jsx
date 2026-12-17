@@ -4,9 +4,37 @@ import Footer from '../components/Footer';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
 import './OmSharvanabhavaMathamPage.css';
 
+const ACTION_CARDS = [
+  {
+    title: 'Book a Pooja',
+    image: '/images/Book a Pooja.webp',
+    href: '/pooja',
+  },
+  {
+    title: 'Donate for a Cause',
+    image: '/images/Donate for a Cause.webp',
+    href: '/social-impact',
+  },
+  {
+    title: 'Become a Volunteer',
+    image: '/images/Become a Volunteer.webp',
+    href: '#',
+  },
+  {
+    title: 'Youth Wing',
+    image: '/images/Youth Wing.webp',
+    href: '#',
+  },
+];
+
 export default function SocialImpactDetailPage({ slug }) {
-  const page =
-    SOCIAL_IMPACT_PAGES.find((item) => item.slug === slug) || SOCIAL_IMPACT_PAGES[0];
+  const index = SOCIAL_IMPACT_PAGES.findIndex((item) => item.slug === slug);
+  const currentIndex = index >= 0 ? index : 0;
+  const page = SOCIAL_IMPACT_PAGES[currentIndex];
+  const nextPages = [
+    SOCIAL_IMPACT_PAGES[(currentIndex + 1) % SOCIAL_IMPACT_PAGES.length],
+    SOCIAL_IMPACT_PAGES[(currentIndex + 2) % SOCIAL_IMPACT_PAGES.length],
+  ];
 
   return (
     <div className="app-container">
@@ -38,31 +66,70 @@ export default function SocialImpactDetailPage({ slug }) {
                 aria-hidden="true"
                 className="matham-heading-motif"
               />
-              <h1 className="matham-page-title font-serif-heading">{page.heading}</h1>
+              <h1 className="matham-page-title">{page.heading}</h1>
+              <a href="/social-impact" className="matham-mantapam-btn">
+                Donate online
+              </a>
             </div>
 
-            <div className="row">
-              <div className="col-12 col-md-6">
-                <div className="matham-intro-image-wrap">
-                  <img src={page.image} alt={page.title} className="matham-intro-image" />
-                </div>
+            <div className="matham-intro-flow">
+              <div className="matham-intro-image-wrap">
+                <img src={page.image} alt={page.title} className="matham-intro-image" />
               </div>
-              <div className="col-12 col-md-6">
-                <div className="matham-intro-text">
-                  {page.paragraphs.slice(0, 2).map((text, idx) => (
-                    <p key={idx}>{text}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {page.paragraphs.length > 2 && (
               <div className="matham-intro-text">
-                {page.paragraphs.slice(2).map((text, idx) => (
+                {page.paragraphs.map((text, idx) => (
                   <p key={idx}>{text}</p>
                 ))}
               </div>
-            )}
+            </div>
+          </section>
+
+          <section className="matham-actions-section" aria-label="Quick Actions">
+            <div className="matham-actions-box">
+              <div className="row">
+                {ACTION_CARDS.map((card) => (
+                  <div key={card.title} className="col-12 col-sm-6 col-lg-3">
+                    <div className="matham-action-item">
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="matham-action-img"
+                      />
+                      <h2 className="matham-action-title">{card.title}</h2>
+                      <a href={card.href} className="matham-action-btn">
+                        Read More
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="matham-mantapam-section" aria-label="Related initiatives">
+            <div className="row">
+              {nextPages.map((item) => (
+                <div key={item.slug} className="col-12 col-xl-6">
+                  <article className="matham-mantapam-card">
+                    <h2 className="matham-mantapam-title">{item.title}</h2>
+                    <div className="matham-mantapam-img-wrap">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="matham-mantapam-img"
+                      />
+                    </div>
+                    <p className="matham-mantapam-desc">
+                      {item.paragraphs[0]?.slice(0, 140)}
+                      {item.paragraphs[0]?.length > 140 ? '...' : ''}
+                    </p>
+                    <a href={item.slug} className="matham-mantapam-btn">
+                      Read More
+                    </a>
+                  </article>
+                </div>
+              ))}
+            </div>
           </section>
         </div>
       </main>

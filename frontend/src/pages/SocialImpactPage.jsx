@@ -33,13 +33,21 @@ export default function SocialImpactPage() {
                 className="matham-heading-motif"
               />
               <h1 className="matham-page-title">SOCIAL IMPACT</h1>
-              <p className="matham-intro-text">
+            </div>
+
+            <div className="matham-intro-text social-impact-copy">
+              <p>
                 Sri Babaji&apos;s global mission is founded on four pillars of charity, which
                 include providing Food, Clothes, Medicines, Education to the underprivileged,
                 especially in rural and tribal areas. Also, many more social service initiatives
                 have been initiated and carried out regularly in India and Srilanka. Further, each
                 ashram/centre overseas also performs similar charitable activities in the respective
                 countries/regions.
+              </p>
+              <p>
+                Devotees can send in their contributions through, Account payee cheque in favour of
+                &apos;Om Sharavana Baba Seva Foundation&apos; You can also directly credit into the
+                bank account or do an online transfer in favour of
               </p>
             </div>
 
@@ -63,12 +71,6 @@ export default function SocialImpactPage() {
                 </div>
               ))}
             </div>
-
-            <p className="matham-intro-text">
-              Devotees can send in their contributions through, Account payee cheque in favour of
-              &apos;Om Sharavana Baba Seva Foundation&apos; You can also directly credit into the
-              bank account or do an online transfer.
-            </p>
           </section>
         </div>
       </main>

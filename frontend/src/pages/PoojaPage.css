@@ -303,3 +303,25 @@
     padding: 7px 10px;
   }
 }
+
+/* Social Impact listing — body copy matches live site */
+.social-impact-copy {
+  max-width: none;
+  width: 100%;
+  margin: 0 0 36px;
+  text-align: left;
+  color: #2a2a2a;
+}
+
+.social-impact-copy p {
+  margin: 0 0 18px;
+}
+
+.social-impact-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.pooja-grid + .social-impact-copy {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
