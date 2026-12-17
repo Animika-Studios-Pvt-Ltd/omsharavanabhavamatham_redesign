@@ -125,22 +125,6 @@
   padding-top: 0;
 }
 
-.hero-banner-frame.is-curved {
-  filter: drop-shadow(0 10px 20px rgb(0 0 0 / 0.15));
-}
-
-.hero-banner-img.is-curved {
-  filter: none;
-  -webkit-mask-image: url('/images/banner-curve-mask.webp');
-  mask-image: url('/images/banner-curve-mask.webp');
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-}
-
 .hero-motif-wrapper {
   pointer-events: none;
   position: absolute;
@@ -218,7 +202,7 @@
     padding-top: 0;
   }
 
-  .hero-section.is-inner .hero-banner-img.is-curved {
+  .hero-section.is-inner .hero-banner-img {
     min-height: 168px;
     object-fit: cover;
     object-position: center top;
@@ -238,11 +222,11 @@
 }
 
 @media (max-width: 575px) {
-  .hero-section:not(.is-inner) .hero-banner-media {
+  .hero-banner-media {
     border-radius: 16px;
   }
 
-  .hero-banner-img:not(.is-curved) {
+  .hero-section:not(.is-inner) .hero-banner-img {
     min-height: 230px;
     object-fit: cover;
     object-position: 40% center;
@@ -288,7 +272,7 @@
     padding-top: 0;
   }
 
-  .hero-section.is-inner .hero-banner-img.is-curved {
+  .hero-section.is-inner .hero-banner-img {
     min-height: 140px;
   }
 

@@ -1,45 +1,56 @@
+/* Intro sits above the full-bleed slider — drop the shared footer clearance gap */
+.siddars-intro-content {
+  padding-bottom: 0;
+}
+
+.siddars-intro-section {
+  margin-bottom: 28px;
+}
+
 .siddars-emblem-wrap {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .siddars-teardrop {
-  width: 140px;
-  height: 140px;
-  border-radius: 0 50% 50% 50%;
-  transform: rotate(45deg);
-  overflow: hidden;
-  border: 3px solid #f5c542;
-  box-shadow: 0 6px 16px rgb(0 0 0 / 0.14);
-  margin: 18px auto 28px;
-  background: #fff;
+  width: 160px;
+  margin: 18px auto 0;
 }
 
 .siddars-teardrop-img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: rotate(-45deg) scale(1.22);
+  height: auto;
 }
 
-.siddars-lead {
-  max-width: 720px;
-  margin: 0 auto;
+.siddars-intro-copy {
+  max-width: 1100px;
+  margin: 0 auto 8px;
+  text-align: center;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.55;
   color: #3a3a3a;
 }
 
-.siddars-intro-body {
-  max-width: 900px;
-  margin: 0 auto;
-  font-size: 14.5px;
-  line-height: 1.7;
-  color: #3a3a3a;
+.siddars-intro-copy p {
+  margin: 0 0 12px;
 }
 
-.siddars-intro-body p {
-  margin: 0 0 14px;
+.siddars-intro-copy p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .siddars-intro-copy {
+    max-width: 100%;
+    padding: 0 8px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .siddars-intro-copy p {
+    margin-bottom: 14px;
+  }
 }
 
 /* Full-width Light Teal 18 Siddhas Slider Band */
@@ -49,7 +60,14 @@
   margin-bottom: 44px;
 }
 
+.siddars-slider-band .row {
+  align-items: stretch;
+  /* Fixed row height so portrait + detail never reflow when copy/image changes */
+  min-height: 480px;
+}
+
 .siddars-portrait-wrap {
+  height: 480px;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.14);
@@ -59,12 +77,26 @@
 .siddars-portrait-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
+}
+
+.siddars-detail-panel {
+  display: flex;
+  flex-direction: column;
+  height: 480px;
+}
+
+.siddars-detail-panel .matham-heading-wrap {
+  flex: 0 0 auto;
+  min-height: 72px;
+  margin-bottom: 16px;
 }
 
 .siddars-name-heading {
   margin: 0;
+  min-height: 1.3em;
   font-size: 26px;
   letter-spacing: 0.04em;
   color: #7b2d1f;
@@ -72,6 +104,7 @@
 }
 
 .siddars-table-wrap {
+  flex: 0 0 auto;
   overflow-x: auto;
   margin-bottom: 18px;
   border-radius: 12px;
@@ -81,6 +114,7 @@
 
 .siddars-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   text-align: center;
   font-size: 13px;
@@ -89,9 +123,17 @@
 
 .siddars-table th,
 .siddars-table td {
-  padding: 10px 10px;
+  padding: 10px 8px;
   border-right: 1px solid #9e3d2b;
   vertical-align: middle;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+
+.siddars-table tbody td {
+  height: 88px;
+  max-height: 88px;
+  overflow: hidden;
 }
 
 .siddars-table th:last-child,
@@ -106,6 +148,9 @@
 }
 
 .siddars-desc {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
   font-size: 14px;
   line-height: 1.65;
   color: #2b2b2b;
@@ -117,6 +162,8 @@
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
+  flex: 0 0 auto;
+  margin-top: auto;
 }
 
 .siddars-nav-btn {
@@ -144,4 +191,47 @@
   font-weight: 600;
   color: #2b2b2b;
   margin-left: 4px;
+}
+
+@media (max-width: 991px) {
+  .siddars-slider-band .row {
+    min-height: 440px;
+  }
+
+  .siddars-portrait-wrap,
+  .siddars-detail-panel {
+    height: 440px;
+  }
+
+  .siddars-table tbody td {
+    height: 80px;
+    max-height: 80px;
+  }
+}
+
+@media (max-width: 767px) {
+  .siddars-slider-band .row {
+    min-height: 0;
+  }
+
+  .siddars-portrait-wrap {
+    height: 320px;
+  }
+
+  .siddars-detail-panel {
+    height: auto;
+    min-height: 380px;
+    margin-top: 20px;
+  }
+
+  .siddars-desc {
+    flex: none;
+    height: 9.5em;
+    overflow-y: auto;
+  }
+
+  .siddars-table tbody td {
+    height: 72px;
+    max-height: 72px;
+  }
 }

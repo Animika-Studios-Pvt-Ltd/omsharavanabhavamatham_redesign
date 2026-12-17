@@ -18,12 +18,12 @@ export default function SriSiddarsPage() {
     <div className="app-container">
       <main>
         <HeroSection
-          bannerSrc="/images/siddar-banner-2.webp"
+          bannerSrc="/images/siddar-banner-1.webp"
           bannerAlt="Sri Siddars"
           useCurveMask
         />
 
-        <div className="container matham-page-content">
+        <div className="container matham-page-content siddars-intro-content">
           <nav className="matham-breadcrumb" aria-label="Breadcrumb">
             <a href="/" className="matham-breadcrumb-link">
               Home
@@ -34,7 +34,7 @@ export default function SriSiddarsPage() {
             <span className="matham-breadcrumb-current">Sri Siddars</span>
           </nav>
 
-          <section className="matham-intro-section">
+          <section className="matham-intro-section siddars-intro-section">
             <div className="matham-heading-wrap">
               <img
                 src="/images/motif-1.webp"
@@ -49,15 +49,15 @@ export default function SriSiddarsPage() {
               <div className="siddars-teardrop">
                 <img src="/images/siddar.webp" alt="Sri Siddars" className="siddars-teardrop-img" />
               </div>
-              <p className="siddars-lead">
+            </div>
+
+            <div className="siddars-intro-copy">
+              <p>
                 Inside the Sri Shirdi Sai Baba Temple, idols of 18 Siddars (great saints) have been
                 consecrated. Each of these 18 Siddars has lived for hundreds of years conducting
                 research on various spheres and documenting in a manner that the future generations
                 can decipher and imbibe it.
               </p>
-            </div>
-
-            <div className="siddars-intro-body">
               <p>
                 These 18 Siddars are from South India renowned for their contributions to fields of
                 science, mathematics, medicine, astronomy, astrology, Yoga, Philosophy, Metaphysics,
@@ -82,9 +82,13 @@ export default function SriSiddarsPage() {
               <div className="col-12 col-md-4">
                 <div className="siddars-portrait-wrap">
                   <img
+                    key={current.image}
                     src={current.image}
                     alt={current.name}
                     className="siddars-portrait-img"
+                    width={480}
+                    height={640}
+                    decoding="async"
                   />
                 </div>
               </div>

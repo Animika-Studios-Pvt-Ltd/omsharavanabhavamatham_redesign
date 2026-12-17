@@ -10,7 +10,7 @@ export default function SocialImpactPage() {
     <div className="app-container">
       <main>
         <HeroSection
-          bannerSrc="/images/inner-page-banner-1.webp?v=2"
+          bannerSrc="/images/inner-page-banner-1.webp?v=3"
           bannerAlt="Social Impact"
           useCurveMask
         />

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 import './NewsCalendarSection.css';
 
 const NEWS_EVENTS = [
@@ -46,9 +47,12 @@ export default function NewsCalendarSection() {
 
   return (
     <section className="container news-calendar-section" aria-label="News, Events, and Calendar">
-      <div className="row">
+      <ScrollReveal className="row">
         {/* Left Column: News & Events */}
-        <div className="col-md-6 news-calendar-col">
+        <div
+          className="col-md-6 news-calendar-col reveal-item is-from-left"
+          style={{ '--reveal-delay': '0ms' }}
+        >
           <img
             src="/images/motif-2.webp"
             alt=""
@@ -78,7 +82,10 @@ export default function NewsCalendarSection() {
         </div>
 
         {/* Right Column: Calendar */}
-        <div className="col-md-6 news-calendar-col">
+        <div
+          className="col-md-6 news-calendar-col reveal-item is-from-right"
+          style={{ '--reveal-delay': '280ms' }}
+        >
           <img
             src="/images/motif-1.webp"
             alt=""
@@ -138,7 +145,7 @@ export default function NewsCalendarSection() {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

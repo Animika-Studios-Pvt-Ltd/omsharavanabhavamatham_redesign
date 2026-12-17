@@ -20,7 +20,7 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
     <div className="app-container">
       <main>
         <HeroSection
-          bannerSrc="/images/inner-page-banner-1.webp?v=2"
+          bannerSrc="/images/inner-page-banner-1.webp?v=3"
           bannerAlt={page.title}
           useCurveMask
         />
