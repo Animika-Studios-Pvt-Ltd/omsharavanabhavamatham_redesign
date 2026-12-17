@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
@@ -6,6 +6,13 @@ import ActionCardsSection from '../components/ActionCardsSection';
 import { BABAJI_PAGES } from '../data/babajiData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
+
+const LIFE_SLUGS = [
+  '/babajis-birth',
+  '/education',
+  '/growing-years',
+  '/babaji-mission',
+];
 
 const AUDIO_ITEMS = [
   {
@@ -25,24 +32,53 @@ const AUDIO_ITEMS = [
   },
 ];
 
-export default function BabajiBirthPage({ slug = '/babajis-birth' }) {
-  const index = BABAJI_PAGES.findIndex((p) => p.slug === slug);
-  const currentIndex = index >= 0 ? index : 0;
-  const page = BABAJI_PAGES[currentIndex];
-  const lifeOfBabaji = BABAJI_PAGES.find((p) => p.slug === '/life-of-babaji');
-  const nextPages = [
-    BABAJI_PAGES[(currentIndex + 1) % BABAJI_PAGES.length],
-    BABAJI_PAGES[(currentIndex + 2) % BABAJI_PAGES.length],
-  ].map((item) =>
-    item.slug === '/growing-years' && lifeOfBabaji ? lifeOfBabaji : item
-  );
+const sectionIdFromSlug = (slug) => slug.replace(/^\//, '');
+
+export default function BabajiBirthPage() {
+  const lifeSections = LIFE_SLUGS.map((slug) =>
+    BABAJI_PAGES.find((page) => page.slug === slug),
+  ).filter(Boolean);
+
+  useEffect(() => {
+    const fromPath = {
+      '/education': 'education',
+      '/growing-years': 'growing-years',
+      '/babaji-mission': 'babaji-mission',
+    };
+    const hash =
+      window.location.hash.replace(/^#/, '') ||
+      fromPath[window.location.pathname] ||
+      '';
+
+    if (
+      fromPath[window.location.pathname] &&
+      window.location.pathname !== '/babajis-birth'
+    ) {
+      window.history.replaceState(
+        {},
+        '',
+        `/babajis-birth#${fromPath[window.location.pathname]}`,
+      );
+    }
+
+    if (!hash) return undefined;
+
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
+
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="app-container">
       <main>
         <HeroSection
           bannerSrc="/images/inner-page-banner-1.webp?v=3"
-          bannerAlt={page.title}
+          bannerAlt="Babaji's Birth"
           useCurveMask
         />
 
@@ -54,40 +90,58 @@ export default function BabajiBirthPage({ slug = '/babajis-birth' }) {
             <span className="matham-breadcrumb-sep">&gt;</span>
             <span>Sri Sharavana Baba</span>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span className="matham-breadcrumb-current">{page.title}</span>
+            <span className="matham-breadcrumb-current">Babaji&apos;s Birth</span>
           </nav>
 
-          <section className="matham-intro-section">
-            <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
-              <h1 className="matham-page-title">{page.heading}</h1>
-            </div>
+          {lifeSections.map((section, sectionIndex) => {
+            const sectionId = sectionIdFromSlug(section.slug);
+            const HeadingTag = sectionIndex === 0 ? 'h1' : 'h2';
+            return (
+              <section
+                key={section.slug}
+                id={sectionId}
+                className="matham-intro-section babaji-life-section"
+                aria-labelledby={`${sectionId}-heading`}
+              >
+                <div className="matham-heading-wrap">
+                  <img
+                    src="/images/motif-1.webp"
+                    alt=""
+                    aria-hidden="true"
+                    className="matham-heading-motif"
+                  />
+                  <HeadingTag
+                    id={`${sectionId}-heading`}
+                    className="matham-page-title"
+                  >
+                    {section.heading}
+                  </HeadingTag>
+                </div>
 
-            <div className="matham-intro-flow">
-              <div className="matham-intro-image-wrap">
-                <img
-                  src={page.image}
-                  alt={page.title}
-                  className="matham-intro-image"
-                />
-              </div>
-              <div className="matham-intro-text">
-                {page.paragraphs.map((text, idx) => (
-                  <p key={idx}>{text}</p>
-                ))}
-              </div>
-            </div>
-          </section>
+                <div className="matham-intro-flow">
+                  <div className="matham-intro-image-wrap">
+                    <img
+                      src={section.image}
+                      alt={section.title}
+                      className="matham-intro-image"
+                    />
+                  </div>
+                  <div className="matham-intro-text">
+                    {section.paragraphs.map((text, idx) => (
+                      <p key={idx}>{text}</p>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            );
+          })}
 
           <ActionCardsSection />
 
-          {/* Divine Voice left, Videos right — responsive like Matham media section */}
-          <section className="matham-media-section" aria-label="Babaji's Divine Voice and Videos">
+          <section
+            className="matham-media-section"
+            aria-label="Babaji's Divine Voice and Videos"
+          >
             <div className="row">
               <div className="col-12 col-md-6 media-col">
                 <img
@@ -142,35 +196,18 @@ export default function BabajiBirthPage({ slug = '/babajis-birth' }) {
                     className="media-video-play-btn"
                     aria-label="Play Babaji's Video"
                   >
-                    <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
+                    <Play
+                      size={34}
+                      fill="currentColor"
+                      strokeWidth={2.5}
+                      strokeLinejoin="round"
+                    />
                   </button>
                 </div>
               </div>
             </div>
           </section>
 
-          <section className="matham-mantapam-section" aria-label="Related Pages">
-            <div className="row">
-              {nextPages.map((item) => (
-                <div key={item.slug} className="col-12 col-lg-6">
-                  <article className="matham-mantapam-card">
-                    <h2 className="matham-mantapam-title">{item.title}</h2>
-                    <div className="matham-mantapam-img-wrap">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="matham-mantapam-img"
-                      />
-                    </div>
-                    <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
-                    <a href={item.slug} className="matham-mantapam-btn">
-                      Read More
-                    </a>
-                  </article>
-                </div>
-              ))}
-            </div>
-          </section>
         </div>
       </main>
 

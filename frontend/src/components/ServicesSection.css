@@ -21,6 +21,8 @@
 
 .services-motif-img {
   display: block;
+  width: 230px;
+  height: auto;
 }
 
 .services-grid {
@@ -36,11 +38,22 @@
   align-items: center;
 }
 
+.services-card-img,
+.services-card-title,
+.services-card-btn {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .services-card-img {
   width: min(250px, 100%);
   height: auto;
   object-fit: contain;
   margin-bottom: 10px;
+  transition-delay: calc(var(--card-index, 0) * 320ms + 120ms);
 }
 
 .services-card-title {
@@ -51,6 +64,14 @@
   font-weight: 400;
   color: #ffffff;
   letter-spacing: 0.3px;
+  transition-delay: calc(var(--card-index, 0) * 320ms + 360ms);
+}
+
+.services-section.is-in-view .services-card-img,
+.services-section.is-in-view .services-card-title,
+.services-section.is-in-view .services-card-btn {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Banner with concave, pointed ends; caps are masked so they share the body colour. */
@@ -69,7 +90,10 @@
   line-height: 1.3;
   color: #860615;
   text-decoration: none;
-  transition: background-color 150ms ease, transform 150ms ease;
+  transition-delay: calc(var(--card-index, 0) * 320ms + 560ms);
+  transition-property: opacity, transform, background-color;
+  transition-duration: 1.8s, 1.8s, 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), cubic-bezier(0.22, 1, 0.36, 1), ease;
 }
 
 .services-card-btn::before,
@@ -95,9 +119,21 @@
   transform: scaleX(-1);
 }
 
-.services-card-btn:hover {
+.services-section.is-in-view .services-card-btn:hover {
   background-color: #f0d775;
   transform: translateY(-1px);
+  transition-delay: 0ms;
+  transition-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-card-img,
+  .services-card-title,
+  .services-card-btn {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Nuevio stepped edges (top + bottom) */

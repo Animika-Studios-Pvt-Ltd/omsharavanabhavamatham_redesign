@@ -24,27 +24,72 @@
   border: none;
   text-align: left;
   cursor: pointer;
-  color: #6b2b1a;
-  font-size: 14.5px;
-  font-weight: 600;
+  /* Closed rows stay B&W until opened */
+  color: #555555;
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.45;
+  transition: color 0.25s ease;
 }
 
 .devotee-accordion-header:hover {
-  color: #8b331d;
+  color: #222222;
+}
+
+.devotee-accordion-item.is-open .devotee-accordion-header,
+.devotee-accordion-item.is-open .devotee-accordion-header:hover {
+  color: #6b2b1a;
+}
+
+.devotee-accordion-title {
+  flex: 1;
 }
 
 .devotee-accordion-icon {
   flex-shrink: 0;
-  color: #6b2b1a;
+  color: #777777;
   display: inline-flex;
   align-items: center;
+  transition: transform 0.35s ease, color 0.25s ease;
+}
+
+.devotee-accordion-item.is-open .devotee-accordion-icon {
+  color: #6b2b1a;
+  transform: rotate(180deg);
+}
+
+.devotee-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.devotee-accordion-item.is-open .devotee-accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.devotee-accordion-panel-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 .devotee-accordion-body {
   padding: 4px 4px 18px;
+  font-family: 'Roboto', sans-serif;
   font-size: 14px;
   line-height: 1.68;
   color: #3a2e23;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.35s ease 0.05s,
+    transform 0.35s ease 0.05s;
+}
+
+.devotee-accordion-item.is-open .devotee-accordion-body {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .devotee-accordion-body p {
@@ -55,9 +100,21 @@
   margin-bottom: 0;
 }
 
-.devotee-voice-box {
-  background: url("/images/Babaji's Divine Voice bg.webp") center / cover no-repeat;
-  border-radius: 16px;
-  padding: 24px 22px;
-  box-shadow: 0 8px 24px rgb(21 168 172 / 0.16);
+@media (prefers-reduced-motion: reduce) {
+  .devotee-accordion-panel,
+  .devotee-accordion-body,
+  .devotee-accordion-icon {
+    transition: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .devotee-accordion {
+    padding: 6px 14px;
+  }
+
+  .devotee-accordion-header {
+    font-size: 13.5px;
+    gap: 10px;
+  }
 }

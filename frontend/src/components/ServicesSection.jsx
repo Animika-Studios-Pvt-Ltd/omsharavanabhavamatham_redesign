@@ -15,7 +15,7 @@ const SERVICES = [
   {
     title: 'Devotee Experiences',
     image: '/images/Devotee Experiences.webp',
-    href: '#devotee-experiences',
+    href: '/devotees-experience',
   },
 ];
 
@@ -70,10 +70,14 @@ export default function ServicesSection() {
           </div>
         </div>
 
-        {/* 3-Column Cards */}
+        {/* 3-Column Cards — stagger in when section loads into view */}
         <div className="row services-grid">
-          {SERVICES.map((item) => (
-            <div key={item.title} className="col-md-4 services-card">
+          {SERVICES.map((item, index) => (
+            <div
+              key={item.title}
+              className="col-md-4 services-card"
+              style={{ '--card-index': index }}
+            >
               <img
                 src={item.image}
                 alt={item.title}

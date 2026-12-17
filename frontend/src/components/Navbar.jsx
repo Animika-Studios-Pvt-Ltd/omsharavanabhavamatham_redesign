@@ -12,10 +12,9 @@ const NAV_LINKS = [
     href: '#',
     children: [
       { label: "Babaji's Birth", href: '/babajis-birth' },
-      { label: 'Education', href: '/education' },
-      { label: 'Growing Years', href: '/growing-years' },
-      { label: "Babaji's Mission", href: '/babaji-mission' },
-      { label: 'Life Of Babaji', href: '/life-of-babaji' },
+      { label: 'Education', href: '/babajis-birth#education' },
+      { label: 'Growing Years', href: '/babajis-birth#growing-years' },
+      { label: "Babaji's Mission", href: '/babajis-birth#babaji-mission' },
       { label: 'Devotee Experiences', href: '/devotees-experience' },
     ],
   },

@@ -39,8 +39,19 @@ export default function App() {
     return <DevoteeExperiencePage />;
   }
 
+  /* Birth + Education + Growing Years + Mission share one merged page */
+  const babajiLifePaths = [
+    '/babajis-birth',
+    '/education',
+    '/growing-years',
+    '/babaji-mission',
+  ];
+  if (babajiLifePaths.includes(pathname)) {
+    return <BabajiBirthPage />;
+  }
+
   if (BABAJI_PAGES.some((page) => page.slug === pathname)) {
-    return <BabajiBirthPage slug={pathname} />;
+    return <BabajiBirthPage />;
   }
 
   if (pathname === '/sri-siddars') {

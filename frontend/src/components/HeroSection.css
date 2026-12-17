@@ -141,22 +141,64 @@
   filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
 }
 
+/*
+  Home banner: always keep Nuevio stepped animation (all breakpoints).
+  Inner pages below 1200px: curve-mask silhouette (no step animation).
+*/
 @media (max-width: 1199px) {
-  .hero-section {
+  .hero-section:not(.is-inner) {
     padding-top: 30px;
     margin-bottom: 44px;
   }
 
   .hero-section.is-inner {
-    padding-top: 30px;
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 56px;
+    padding: 0;
   }
 
   .hero-section.is-inner .hero-banner {
     padding-top: 0;
   }
 
+  .hero-section.is-inner .hero-banner-frame {
+    width: 100%;
+    filter: drop-shadow(0 10px 20px rgb(0 0 0 / 0.15));
+  }
+
+  .hero-section.is-inner .hero-banner-media {
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .hero-section.is-inner .hero-banner-img {
+    -webkit-mask-image: url('/images/banner-curve-mask.webp');
+    mask-image: url('/images/banner-curve-mask.webp');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  .hero-section.is-inner .hero-banner-steps {
+    display: none;
+  }
+
+  .hero-section.is-inner .hero-banner-step {
+    animation: none;
+  }
+
   .hero-motif-wrapper {
     bottom: -48px;
+  }
+
+  .hero-section.is-inner .hero-motif-wrapper {
+    bottom: -36px;
   }
 
   .hero-motif-img {
@@ -165,21 +207,22 @@
 }
 
 @media (max-width: 991px) {
-  .hero-section {
+  .hero-section:not(.is-inner) {
     padding-top: 24px;
     margin-bottom: 36px;
   }
 
   .hero-section.is-inner {
-    padding-top: 24px;
-  }
-
-  .hero-section.is-inner .hero-banner {
-    padding-top: 0;
+    padding: 0;
+    margin-bottom: 44px;
   }
 
   .hero-motif-wrapper {
     bottom: -36px;
+  }
+
+  .hero-section.is-inner .hero-motif-wrapper {
+    bottom: -32px;
   }
 
   .hero-motif-img {
@@ -188,18 +231,16 @@
 }
 
 @media (max-width: 767px) {
-  .hero-section {
+  .hero-section:not(.is-inner) {
     width: 100%;
     padding: 20px 0 0;
     margin-bottom: 28px;
   }
 
   .hero-section.is-inner {
-    padding: 20px 0 0;
-  }
-
-  .hero-section.is-inner .hero-banner {
-    padding-top: 0;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 36px;
   }
 
   .hero-section.is-inner .hero-banner-img {
@@ -222,7 +263,7 @@
 }
 
 @media (max-width: 575px) {
-  .hero-banner-media {
+  .hero-section:not(.is-inner) .hero-banner-media {
     border-radius: 16px;
   }
 
@@ -232,22 +273,28 @@
     object-position: 40% center;
   }
 
+  .hero-section.is-inner .hero-banner-media {
+    border-radius: 0;
+  }
+
+  .hero-section.is-inner .hero-banner-img {
+    min-height: 200px;
+    object-fit: cover;
+    object-position: center top;
+  }
+
   .hero-banner-step {
     height: 28px;
   }
 }
 
 @media (max-width: 480px) {
-  .hero-section {
+  .hero-section:not(.is-inner) {
     padding-top: 28px;
   }
 
   .hero-section.is-inner {
-    padding-top: 28px;
-  }
-
-  .hero-section.is-inner .hero-banner {
-    padding-top: 0;
+    padding: 0;
   }
 
   .hero-motif-wrapper {
@@ -260,16 +307,12 @@
 }
 
 @media (max-width: 360px) {
-  .hero-section {
+  .hero-section:not(.is-inner) {
     padding-top: 12px;
   }
 
   .hero-section.is-inner {
-    padding-top: 12px;
-  }
-
-  .hero-section.is-inner .hero-banner {
-    padding-top: 0;
+    padding: 0;
   }
 
   .hero-section.is-inner .hero-banner-img {

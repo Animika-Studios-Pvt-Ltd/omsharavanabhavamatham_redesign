@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrollReveal from './ScrollReveal';
 import './HowToGetHereSection.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const TRANSPORT_OPTIONS = [
   {
@@ -18,13 +22,44 @@ const TRANSPORT_OPTIONS = [
     image: '/images/Bus.webp',
     lines: [
       'From Bengaluru - 413 km',
-      'From Chennai - 575.3 km',
-      'From Coimbatore - 53.7 km',
+      'From Chennai - 575 km',
+      'From Coimbatore - 54 km',
     ],
   },
 ];
 
 export default function HowToGetHereSection() {
+  const mapSceneRef = useRef(null);
+  const mapImgRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const scene = mapSceneRef.current;
+    const mapImg = mapImgRef.current;
+    if (!scene || !mapImg) return undefined;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(mapImg, { filter: 'grayscale(0)' });
+      return undefined;
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.set(mapImg, { filter: 'grayscale(1)' });
+
+      gsap.to(mapImg, {
+        filter: 'grayscale(0)',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: scene,
+          start: 'top 78%',
+          end: 'center 38%',
+          scrub: 0.7,
+        },
+      });
+    }, scene);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section className="container how-to-get-section" aria-label="How To Get Here">
       <ScrollReveal>
@@ -59,7 +94,9 @@ export default function HowToGetHereSection() {
                 </div>
                 <div className="how-to-get-lines">
                   {item.lines.map((line) => (
-                    <p key={line} className="how-to-get-desc">{line}</p>
+                    <p key={line} className="how-to-get-desc">
+                      {line}
+                    </p>
                   ))}
                 </div>
               </div>
@@ -77,11 +114,14 @@ export default function HowToGetHereSection() {
           className="how-to-get-map-wrapper reveal-item"
           style={{ '--reveal-delay': '700ms' }}
         >
-          <img
-            src="/images/map copy.webp"
-            alt="Palakkad Ashram Location Map"
-            className="how-to-get-map-img"
-          />
+          <div className="how-to-get-map-scene" ref={mapSceneRef}>
+            <img
+              ref={mapImgRef}
+              src="/images/map copy.webp"
+              alt="Palakkad Ashram Location Map"
+              className="how-to-get-map-img"
+            />
+          </div>
         </div>
       </ScrollReveal>
     </section>

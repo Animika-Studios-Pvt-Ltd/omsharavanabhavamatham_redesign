@@ -148,7 +148,10 @@
 
 .social-impact-motif {
   display: block;
-  margin-bottom: 12px;
+  width: 130px;
+  height: auto;
+  margin-bottom: 6px;
+  object-fit: contain;
 }
 
 .social-impact-subheading {

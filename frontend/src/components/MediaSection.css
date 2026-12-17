@@ -1,25 +1,45 @@
 .media-section {
-  margin: 0 auto 64px;
+  margin: 0 auto 24px;
+}
+
+/* Home + inner pages: equal-height Videos / Divine Voice columns */
+.media-section .row,
+.matham-media-section .row:has(> .media-col),
+.row:has(> .media-col) {
+  align-items: stretch;
 }
 
 .media-col {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   margin-bottom: 28px;
+}
+
+.media-col > .media-motif,
+.media-col > .media-heading {
+  align-self: center;
 }
 
 .media-motif {
   display: block;
-  margin-bottom: 8px;
+  width: 130px;
+  height: auto;
+  margin-bottom: 4px;
+  object-fit: contain;
 }
 
 .media-heading {
   margin: 0 0 18px;
+  min-height: 2.4em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   font-family: 'Cinzel', serif;
   font-size: 30px;
   font-weight: 400;
   letter-spacing: 2.5px;
+  line-height: 1.2;
   color: #890315;
   text-align: center;
 }
@@ -28,7 +48,7 @@
 .media-video-card {
   position: relative;
   width: 100%;
-  flex: 1;
+  flex: 1 1 auto;
   border-radius: 20px;
   overflow: hidden;
   background-color: #b5b874;
@@ -40,6 +60,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 
 .media-video-play-btn {
@@ -80,10 +101,10 @@
   color: #0f7f84;
 }
 
-/* Babaji's Divine Voice Card */
+/* Babaji's Divine Voice Card — stretches to match Videos card height */
 .media-voice-card {
   width: 100%;
-  flex: 1;
+  flex: 1 1 auto;
   border-radius: 20px;
   background-image: url("/images/Babaji's Divine Voice bg.webp");
   background-size: 100% 100%;
@@ -91,22 +112,47 @@
   padding: 4px 18px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: space-evenly;
   gap: 8px;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+}
+
+@media (min-width: 768px) {
+  .media-video-card,
+  .media-voice-card {
+    min-height: 340px;
+  }
+
+  .media-video-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
 }
 
 .media-audio-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 10px;
+  padding: 6px 8px 12px;
+  margin: 0 -8px;
+  border-radius: 12px;
   border-bottom: 2px solid #ffffff;
+  cursor: pointer;
+  transition:
+    background-color 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .media-audio-row:last-child {
-  padding-bottom: 0;
+  padding-bottom: 6px;
   border-bottom: none;
+}
+
+.media-audio-row:hover {
+  background-color: rgb(255 255 255 / 0.35);
+  transform: translateX(6px);
 }
 
 .media-audio-left {
@@ -117,6 +163,11 @@
 
 .media-audio-thumb {
   display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.media-audio-row:hover .media-audio-thumb {
+  transform: scale(1.06);
 }
 
 .media-audio-info {
@@ -129,6 +180,7 @@
   font-size: 20px;
   font-weight: 300;
   color: #212529;
+  transition: color 0.55s ease;
 }
 
 .media-audio-meta {
@@ -136,6 +188,12 @@
   font-size: 20px;
   font-weight: 300;
   color: #212529;
+  transition: color 0.55s ease;
+}
+
+.media-audio-row:hover .media-audio-title,
+.media-audio-row:hover .media-audio-meta {
+  color: #0e7490;
 }
 
 .media-audio-play-btn {
@@ -150,18 +208,49 @@
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 150ms ease, color 150ms ease;
+  transition:
+    background-color 0.55s ease,
+    color 0.55s ease,
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s ease;
 }
 
+.media-audio-row:hover .media-audio-play-btn,
 .media-audio-play-btn:hover {
   background-color: #0e7490;
   color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgb(14 116 144 / 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-audio-row,
+  .media-audio-thumb,
+  .media-audio-title,
+  .media-audio-meta,
+  .media-audio-play-btn {
+    transition: none;
+  }
+
+  .media-audio-row:hover {
+    transform: none;
+  }
+
+  .media-audio-row:hover .media-audio-thumb,
+  .media-audio-row:hover .media-audio-play-btn,
+  .media-audio-play-btn:hover {
+    transform: none;
+  }
 }
 
 /* Bottom Banners */
 .media-banner-col {
   display: flex;
-  margin-bottom: 16px;
+  margin-bottom: 0;
+}
+
+.media-section .row:last-child {
+  margin-bottom: 0;
 }
 
 /* Overlay text is sized in cqw so it stays proportional to the banner artwork. */
@@ -319,7 +408,7 @@
 
 @media (max-width: 991px) {
   .media-section {
-    margin-bottom: 48px;
+    margin-bottom: 16px;
   }
 
   .media-heading {
@@ -387,7 +476,11 @@
   }
 
   .media-banner-col {
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+  }
+
+  .media-section .row:last-child .media-banner-col {
+    margin-bottom: 0;
   }
 
   .media-banner-download {

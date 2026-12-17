@@ -1,12 +1,15 @@
 .how-to-get-section {
   margin: 0 auto;
-  padding-top: 40px;
+  padding-top: 12px;
   text-align: center;
 }
 
 .how-to-get-motif {
   display: block;
-  margin: 0 auto 8px;
+  width: 130px;
+  height: auto;
+  margin: 0 auto 4px;
+  object-fit: contain;
 }
 
 .how-to-get-heading {
@@ -116,10 +119,17 @@
   margin-top: -178px;
 }
 
+.how-to-get-map-scene {
+  position: relative;
+  overflow: visible;
+}
+
 .how-to-get-map-img {
   display: block;
   width: 100%;
   height: auto;
+  filter: grayscale(1);
+  will-change: filter;
 }
 
 @media (max-width: 1199px) {
@@ -193,7 +203,7 @@
 
 @media (max-width: 767px) {
   .how-to-get-section {
-    padding-top: 24px;
+    padding-top: 8px;
   }
 
   .how-to-get-card {

@@ -11,7 +11,10 @@
 
 .news-calendar-motif {
   display: block;
-  margin-bottom: 8px;
+  width: 130px;
+  height: auto;
+  margin-bottom: 4px;
+  object-fit: contain;
 }
 
 .news-calendar-heading {

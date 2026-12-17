@@ -2,32 +2,12 @@ import React, { useState } from 'react';
 import { Play, Plus, Minus } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import ActionCardsSection from '../components/ActionCardsSection';
 import { DEVOTEE_EXPERIENCES } from '../data/devoteeExperiencesData';
+import { BABAJI_PAGES } from '../data/babajiData';
+import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
 import './DevoteeExperiencePage.css';
-
-const ACTION_CARDS = [
-  {
-    title: 'Book a Pooja',
-    image: '/images/Book a Pooja.webp',
-    href: '/pooja',
-  },
-  {
-    title: 'Donate for a Cause',
-    image: '/images/Donate for a Cause.webp',
-    href: '/social-impact',
-  },
-  {
-    title: 'Become a Volunteer',
-    image: '/images/Become a Volunteer.webp',
-    href: '#',
-  },
-  {
-    title: 'Youth Wing',
-    image: '/images/Youth Wing.webp',
-    href: '#',
-  },
-];
 
 const AUDIO_ITEMS = [
   {
@@ -47,25 +27,16 @@ const AUDIO_ITEMS = [
   },
 ];
 
-const RELATED_CARDS = [
-  {
-    title: "Babaji's Education",
-    image: '/images/education.webp',
-    description:
-      'Babaji studied in a local village school. Babaji attended only basic schooling and was a favourite student of the ...',
-    href: '/education',
-  },
-  {
-    title: 'Life of Babaji',
-    image: '/images/life-of-babaji.webp',
-    description:
-      'Babaji studied in a local village school. Babaji attended only basic schooling and was a favourite student of the ...',
-    href: '/life-of-babaji',
-  },
-];
-
 export default function DevoteeExperiencePage() {
   const [openIndex, setOpenIndex] = useState(0);
+
+  const relatedPages = BABAJI_PAGES.filter(
+    (page) => page.slug === '/babajis-birth' || page.slug === '/babaji-mission',
+  ).map((page) =>
+    page.slug === '/babaji-mission'
+      ? { ...page, slug: '/babajis-birth#babaji-mission' }
+      : page,
+  );
 
   const toggle = (idx) => {
     setOpenIndex((cur) => (cur === idx ? -1 : idx));
@@ -75,7 +46,7 @@ export default function DevoteeExperiencePage() {
     <div className="app-container">
       <main>
         <HeroSection
-          bannerSrc="/images/inner-page-banner-1.webp?v=2"
+          bannerSrc="/images/inner-page-banner-1.webp?v=3"
           bannerAlt="Devotee Experience"
           useCurveMask
         />
@@ -106,7 +77,10 @@ export default function DevoteeExperiencePage() {
               {DEVOTEE_EXPERIENCES.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (
-                  <div key={item.title} className="devotee-accordion-item">
+                  <div
+                    key={item.title}
+                    className={`devotee-accordion-item${isOpen ? ' is-open' : ''}`}
+                  >
                     <button
                       type="button"
                       className="devotee-accordion-header"
@@ -118,87 +92,100 @@ export default function DevoteeExperiencePage() {
                         {isOpen ? <Minus size={18} /> : <Plus size={18} />}
                       </span>
                     </button>
-                    {isOpen && (
-                      <div className="devotee-accordion-body">
-                        {item.paragraphs.map((p, pIdx) => (
-                          <p key={pIdx}>{p}</p>
-                        ))}
+                    <div className="devotee-accordion-panel">
+                      <div className="devotee-accordion-panel-inner">
+                        <div className="devotee-accordion-body">
+                          {item.paragraphs.map((paragraph, pIdx) => (
+                            <p key={pIdx}>{paragraph}</p>
+                          ))}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
             </div>
           </section>
 
-          {/* 4-Card Teal Action Banner */}
-          <section className="matham-actions-section" aria-label="Quick Actions">
-            <div className="matham-actions-box">
-              <div className="row">
-                {ACTION_CARDS.map((card) => (
-                  <div key={card.title} className="col-12 col-sm-6 col-md-3">
-                    <div className="matham-action-item">
-                      <div className="matham-action-teardrop">
-                        <img src={card.image} alt={card.title} className="matham-action-img" />
-                      </div>
-                      <h2 className="matham-action-title">{card.title}</h2>
-                      <a href={card.href} className="matham-action-btn">
-                        Read More
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          <ActionCardsSection />
 
-          {/* Babaji's Divine Voice & Babaji's Videos */}
           <section className="matham-media-section" aria-label="Babaji's Divine Voice and Videos">
             <div className="row">
-              <div className="col-12 col-md-6">
-                <h2 className="matham-mantapam-title font-serif-heading">
-                  Babaji&apos;s Divine Voice
-                </h2>
-                <div className="devotee-voice-box">
+              <div className="col-12 col-md-6 media-col">
+                <img
+                  src="/images/motif-1.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="media-motif"
+                />
+                <h2 className="media-heading">BABAJI&apos;S DIVINE VOICE</h2>
+                <div className="media-voice-card">
                   {AUDIO_ITEMS.map((audio) => (
-                    <div key={audio.title} className="matham-audio-row">
-                      <img src={audio.image} alt={audio.title} className="matham-audio-thumb" />
-                      <div className="matham-audio-meta">
-                        <div className="matham-audio-title">{audio.title}</div>
-                        <div className="matham-audio-sub">{audio.subtitle}</div>
+                    <div key={audio.title} className="media-audio-row">
+                      <div className="media-audio-left">
+                        <img
+                          src={audio.image}
+                          alt={audio.title}
+                          className="media-audio-thumb"
+                        />
+                        <div className="media-audio-info">
+                          <span className="media-audio-title">{audio.title}</span>
+                          <span className="media-audio-meta">{audio.subtitle}</span>
+                        </div>
                       </div>
-                      <a href="#" className="matham-audio-play" aria-label={`Play ${audio.title}`}>
-                        <Play size={14} />
-                      </a>
+                      <button
+                        type="button"
+                        className="media-audio-play-btn"
+                        aria-label={`Play ${audio.title}`}
+                      >
+                        <Play size={16} fill="currentColor" />
+                      </button>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="col-12 col-md-6">
-                <h2 className="matham-mantapam-title font-serif-heading">Babaji&apos;s Videos</h2>
-                <a href="#" className="matham-media-card">
+
+              <div className="col-12 col-md-6 media-col">
+                <img
+                  src="/images/motif-1.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="media-motif"
+                />
+                <h2 className="media-heading">BABAJI&apos;S VIDEOS</h2>
+                <div className="media-video-card">
                   <img
                     src="/images/Babaji's Videos.webp"
                     alt="Babaji's Videos"
-                    className="matham-media-img"
+                    className="media-video-img"
                   />
-                </a>
+                  <button
+                    type="button"
+                    className="media-video-play-btn"
+                    aria-label="Play Babaji's Video"
+                  >
+                    <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
+                  </button>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Babaji's Education & Life of Babaji */}
           <section className="matham-mantapam-section" aria-label="Related Pages">
             <div className="row">
-              {RELATED_CARDS.map((item) => (
-                <div key={item.title} className="col-12 col-md-6">
+              {relatedPages.map((item) => (
+                <div key={item.slug} className="col-12 col-lg-6">
                   <article className="matham-mantapam-card">
-                    <h2 className="matham-mantapam-title font-serif-heading">{item.title}</h2>
+                    <h2 className="matham-mantapam-title">{item.title}</h2>
                     <div className="matham-mantapam-img-wrap">
-                      <img src={item.image} alt={item.title} className="matham-mantapam-img" />
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="matham-mantapam-img"
+                      />
                     </div>
-                    <p className="matham-mantapam-desc">{item.description}</p>
-                    <a href={item.href} className="matham-mantapam-btn">
+                    <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
+                    <a href={item.slug} className="matham-mantapam-btn">
                       Read More
                     </a>
                   </article>

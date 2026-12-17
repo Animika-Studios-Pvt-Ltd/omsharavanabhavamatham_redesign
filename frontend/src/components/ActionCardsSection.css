@@ -13,6 +13,11 @@
 .action-cards-grid {
   position: relative;
   z-index: 1;
+  align-items: stretch;
+}
+
+.action-cards-grid > [class*='col-'] {
+  display: flex;
 }
 
 .action-cards-item {

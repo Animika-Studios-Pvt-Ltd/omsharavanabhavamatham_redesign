@@ -39,7 +39,6 @@ const INITIAL_FORM = {
 
 export default function ContactUsPage() {
   const [form, setForm] = useState(INITIAL_FORM);
-  const [verified, setVerified] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const updateField = (field) => (event) => {
@@ -47,7 +46,6 @@ export default function ContactUsPage() {
   };
 
   const canSubmit =
-    verified &&
     form.name.trim() &&
     form.email.trim() &&
     form.phone.trim() &&
@@ -58,7 +56,6 @@ export default function ContactUsPage() {
     if (!canSubmit) return;
     setSubmitted(true);
     setForm(INITIAL_FORM);
-    setVerified(false);
   };
 
   return (
@@ -121,11 +118,6 @@ export default function ContactUsPage() {
               <div className="col-12 col-md-6">
                 <div className="enquire-form-wrap">
                   <h2 className="enquire-title">ENQUIRE NOW</h2>
-                  <p className="enquire-intro">
-                    We appreciate your interest to avail our services. Please provide the
-                    information about your business needs to help us serve you better. You
-                    should receive a response within 24 hours.
-                  </p>
 
                   {submitted ? (
                     <p className="enquire-success" role="status">
@@ -204,16 +196,6 @@ export default function ContactUsPage() {
                         onChange={updateField('message')}
                         rows={4}
                       />
-                    </label>
-
-                    <label className="enquire-captcha">
-                      <input
-                        type="checkbox"
-                        checked={verified}
-                        onChange={(event) => setVerified(event.target.checked)}
-                      />
-                      <span className="enquire-captcha-box" aria-hidden="true" />
-                      <span className="enquire-captcha-label">I&apos;m not a robot</span>
                     </label>
 
                     <button
