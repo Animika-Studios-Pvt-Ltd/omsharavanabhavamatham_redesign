@@ -9,6 +9,7 @@ import HowToGetHereSection from './components/HowToGetHereSection';
 import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import BabajiBirthPage from './pages/BabajiBirthPage';
+import DevoteeExperiencePage from './pages/DevoteeExperiencePage';
 import TemplePage from './pages/TemplePage';
 import SriSiddarsPage from './pages/SriSiddarsPage';
 import PoojaPage from './pages/PoojaPage';
@@ -32,6 +33,10 @@ export default function App() {
 
   if (MATHAM_PAGES.some((page) => page.slug === pathname)) {
     return <OmSharvanabhavaMathamPage slug={pathname} />;
+  }
+
+  if (pathname === '/devotees-experience') {
+    return <DevoteeExperiencePage />;
   }
 
   if (BABAJI_PAGES.some((page) => page.slug === pathname)) {
