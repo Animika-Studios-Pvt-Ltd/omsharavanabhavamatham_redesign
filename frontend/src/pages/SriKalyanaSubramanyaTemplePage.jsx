@@ -1,7 +1,12 @@
 import React from 'react';
+import { Play, Download } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import { TEMPLES_LIST } from '../data/templesData';
+import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
+
+const SLUG = '/sri-kalyana-subramanya-temple';
 
 const ACTION_CARDS = [
   {
@@ -26,35 +31,25 @@ const ACTION_CARDS = [
   },
 ];
 
-const RELATED_TEMPLES = [
-  {
-    title: 'Sri Shirdi Sai Baba Temple',
-    image: '/images/sri-shirdi-sai-baba-temple.webp',
-    description:
-      'Sri Shirdi Sai Baba idol of 4.5" in height placed on a pedestal of about 1.5" in height majestically graces the devotees ...',
-    href: '#',
-  },
-  {
-    title: 'Sri Siddars',
-    image: '/images/palani-siddars.webp',
-    description:
-      'Sacred shrine dedicated to the Siddars at Om Sharavanabhava Matham, Sreekrishnapuram, Palakkad ...',
-    href: '#',
-  },
-];
-
 export default function SriKalyanaSubramanyaTemplePage() {
+  const index = TEMPLES_LIST.findIndex((t) => t.slug === SLUG);
+  const currentIndex = index >= 0 ? index : 0;
+  const temple = TEMPLES_LIST[currentIndex];
+  const nextTemples = [
+    TEMPLES_LIST[(currentIndex + 1) % TEMPLES_LIST.length],
+    TEMPLES_LIST[(currentIndex + 2) % TEMPLES_LIST.length],
+  ];
+
   return (
     <div className="app-container">
       <main>
-        {/* Section 1: Floating Navbar & Inner Page Banner */}
         <HeroSection
-          bannerSrc="/images/inner-page-banner-1.webp"
-          bannerAlt="Sri Kalyana Subramanya Temple"
+          bannerSrc="/images/inner-page-banner-1.webp?v=2"
+          bannerAlt={temple.title}
+          useCurveMask
         />
 
-        <div className="matham-page-content">
-          {/* Breadcrumb */}
+        <div className="container matham-page-content">
           <nav className="matham-breadcrumb" aria-label="Breadcrumb">
             <a href="/" className="matham-breadcrumb-link">
               Home
@@ -62,10 +57,9 @@ export default function SriKalyanaSubramanyaTemplePage() {
             <span className="matham-breadcrumb-sep">&gt;</span>
             <span>Temples</span>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span className="matham-breadcrumb-current">Sri Kalyana Subramanya Temple</span>
+            <span className="matham-breadcrumb-current">{temple.title}</span>
           </nav>
 
-          {/* Main Intro Section */}
           <section className="matham-intro-section">
             <div className="matham-heading-wrap">
               <img
@@ -74,85 +68,54 @@ export default function SriKalyanaSubramanyaTemplePage() {
                 aria-hidden="true"
                 className="matham-heading-motif"
               />
-              <h1 className="matham-page-title font-serif-heading">
-                SRI KALYANA SUBRAMANYA TEMPLE
-              </h1>
-              <p className="matham-intro-text">
-                As Per Sri Babaji&apos;s Sankalpa, the first temple for Sri Subrahmanya (Lord
-                Murugan) was constructed at the ashram premises in Sreekrishnapuram, Palakkad
-                district on 29th January 2011.
-              </p>
-              <a href="#" className="matham-mantapam-btn">
+              <h1 className="matham-page-title">{temple.title.toUpperCase()}</h1>
+              {temple.subtitle ? (
+                <p className="matham-intro-text matham-intro-subtitle">{temple.subtitle}</p>
+              ) : null}
+              <a href="/pooja" className="matham-mantapam-btn">
                 Book a pooja online
               </a>
             </div>
 
-            <div className="row">
-              <div className="col-12 col-md-6">
+            <div className="row align-items-start">
+              <div className="col-12 col-lg-6">
                 <div className="matham-intro-image-wrap">
                   <img
-                    src="/images/sri-kalyana-subramanya-temple.webp"
-                    alt="Sri Kalyana Subramanya Temple"
+                    src={temple.image}
+                    alt={temple.title}
                     className="matham-intro-image"
                   />
                 </div>
               </div>
-              <div className="col-12 col-md-6">
+              <div className="col-12 col-lg-6">
                 <div className="matham-intro-text">
-                  <p>
-                    From the rear end of Saraswathi Mantapam, the staircase leads to the Sri
-                    Kalyana Subrahmanya Temple. There are 18 special steps adorned with brass
-                    plates, akin to Sri Shabarimalai Ayyappan Temple.
-                  </p>
-                  <p>
-                    Despite the definite signs of divinity (always absorbed in prayers and helping
-                    others, snakes would frequent His cradle), he displayed after his birth, he was
-                    often the cruel victim of ignorance of people who failed to understand,
-                    appreciate or acknowledge his real identity. He was born self-realized: fully
-                    aware of his divinity.
-                  </p>
+                  {temple.paragraphs.map((text, idx) => (
+                    <p key={idx}>{text}</p>
+                  ))}
                 </div>
               </div>
             </div>
 
-            <div className="matham-intro-text">
-              <p>
-                The presiding deity Sri Kalyana Subrahmanya is the replica of Sri Tiruparakundram
-                Subramanya, which is Lord Subrahmanya being married to Sri Devasena by Sri Narada
-                Maharishi, witnessed by Sri Aditya (Sun) and Sri Soma (Moon). A 3 Dimensional mural
-                depicts the scene of the marriage behind the idols in the sanctum sanctorum.
-              </p>
-              <p>
-                The sanctum sanctorum houses Sri Shanmugha Subrahmanya (six-faced) mounted on a
-                peacock, flanked on either side His consorts Sri Valli and Sri Devasena. An idol of
-                Lord Ganapathi and Sri Bhuvaneshwari is consecrated in the same sanctum sanctorum to
-                the right and left of Sri Subramanya idol, respectively.
-              </p>
-              <p>
-                This temple is very unique in architecture, as it is a cylindrical shape with a
-                pyramid-shaped dome supported on a circular base. The 3-dimensional relief work on
-                the dome emulates a thousand-petaled lotus. On the cylindrical wall, each temple of
-                Lord Murugan is depicted starting with Tiruchendur, Palani, Swami Malai,
-                Thiruthani, and Pazhamudhircholai.
-              </p>
-              <p>
-                It is very special to place your horoscope at the feet of Lord Subrahmanya in this
-                temple on a full moon day and come back after 40 days to collect your horoscope. A
-                lot of auspicious incidents will occur in your life after this Pooja.
-              </p>
-            </div>
+            {temple.closingParagraphs?.length > 0 && (
+              <div className="matham-intro-text matham-intro-closing">
+                {temple.closingParagraphs.map((text, idx) => (
+                  <p key={idx}>{text}</p>
+                ))}
+              </div>
+            )}
           </section>
 
-          {/* 4-Card Teal Action Banner */}
           <section className="matham-actions-section" aria-label="Quick Actions">
             <div className="matham-actions-box">
               <div className="row">
                 {ACTION_CARDS.map((card) => (
-                  <div key={card.title} className="col-12 col-sm-6 col-md-3">
+                  <div key={card.title} className="col-12 col-sm-6 col-lg-3">
                     <div className="matham-action-item">
-                      <div className="matham-action-teardrop">
-                        <img src={card.image} alt={card.title} className="matham-action-img" />
-                      </div>
+                      <img
+                        src={card.image}
+                        alt={card.title}
+                        className="matham-action-img"
+                      />
                       <h2 className="matham-action-title">{card.title}</h2>
                       <a href={card.href} className="matham-action-btn">
                         Read More
@@ -164,42 +127,73 @@ export default function SriKalyanaSubramanyaTemplePage() {
             </div>
           </section>
 
-          {/* Chanting & Download Banner Row */}
           <section className="matham-media-section" aria-label="Chanting and Downloads">
             <div className="row">
-              <div className="col-12 col-md-8">
-                <a href="#" className="matham-media-card">
+              <div className="col-12 col-md-8 media-banner-col">
+                <a href="#chanting" className="media-banner-link">
                   <img
                     src="/images/Sri Babaji chanting  Sri Subrahmanya  Ashtothara.webp"
                     alt="Sri Babaji Chanting Sri Subrahmanya Ashtothara"
-                    className="matham-media-img"
+                    className="media-banner-img"
                   />
+                  <div className="media-chanting-overlay">
+                    <img
+                      src="/images/motif-4.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className="media-chanting-motif"
+                    />
+                    <h3 className="media-chanting-title">
+                      SRI BABAJI CHANTING
+                      <br />
+                      SRI SUBRAHMANYA
+                      <br />
+                      ASHTOTHARA
+                    </h3>
+                  </div>
+                  <span className="media-banner-play-btn" aria-hidden="true">
+                    <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
+                  </span>
                 </a>
               </div>
-              <div className="col-12 col-md-4">
-                <a href="#" className="matham-media-card">
+              <div className="col-12 col-md-4 media-banner-col">
+                <a href="#download-ashtothram" className="media-banner-link media-banner-download">
                   <img
                     src="/images/download Sri Sharavana Baba Ashtothram.webp"
                     alt="Download Sri Sharavana Baba Ashtothram"
-                    className="matham-media-img"
+                    className="media-banner-img"
                   />
+                  <div className="media-download-overlay">
+                    <div className="media-download-label">
+                      <Download size={46} />
+                      <span>Download</span>
+                    </div>
+                    <p className="media-download-title">
+                      Sri Sharavana Baba
+                      <br />
+                      Ashtothram
+                    </p>
+                  </div>
                 </a>
               </div>
             </div>
           </section>
 
-          {/* Related Temples 2-Column Section */}
           <section className="matham-mantapam-section" aria-label="Related Temples">
             <div className="row">
-              {RELATED_TEMPLES.map((item) => (
-                <div key={item.title} className="col-12 col-md-6">
+              {nextTemples.map((item) => (
+                <div key={item.slug} className="col-12 col-lg-6">
                   <article className="matham-mantapam-card">
-                    <h2 className="matham-mantapam-title font-serif-heading">{item.title}</h2>
+                    <h2 className="matham-mantapam-title">{item.title}</h2>
                     <div className="matham-mantapam-img-wrap">
-                      <img src={item.image} alt={item.title} className="matham-mantapam-img" />
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="matham-mantapam-img"
+                      />
                     </div>
-                    <p className="matham-mantapam-desc">{item.description}</p>
-                    <a href={item.href} className="matham-mantapam-btn">
+                    <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
+                    <a href={item.slug} className="matham-mantapam-btn">
                       Read More
                     </a>
                   </article>
