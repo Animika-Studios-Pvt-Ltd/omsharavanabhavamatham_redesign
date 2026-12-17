@@ -80,6 +80,29 @@
   object-fit: cover;
 }
 
+/* Image floats; body copy wraps underneath so no empty gap under the photo */
+.matham-intro-flow {
+  width: 100%;
+}
+
+.matham-intro-flow::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+.matham-intro-flow .matham-intro-image-wrap {
+  float: left;
+  width: min(48%, 540px);
+  margin: 0 28px 18px 0;
+}
+
+.matham-intro-flow .matham-intro-text {
+  margin: 0;
+  max-width: none;
+  width: auto;
+}
+
 .matham-intro-text {
   margin: 18px auto 0;
   max-width: 640px;
@@ -103,9 +126,9 @@
 }
 
 .matham-intro-closing {
-  margin-top: 28px;
+  margin-top: 0;
   max-width: none;
-  width: 100%;
+  width: auto;
 }
 
 .matham-intro-text p {
@@ -114,6 +137,38 @@
 
 .matham-intro-text p:last-child {
   margin-bottom: 0;
+}
+
+@media (max-width: 1199px) {
+  .matham-intro-flow .matham-intro-image-wrap {
+    float: none;
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto 16px;
+  }
+
+  .matham-intro-flow .matham-intro-text {
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+
+  .matham-heading-wrap .matham-intro-subtitle {
+    padding-left: 16px;
+    padding-right: 16px;
+    box-sizing: border-box;
+  }
+
+  /* Related temples / mantapam cards stack until xl */
+  .matham-mantapam-section .row > [class*='col-'] {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .matham-mantapam-section .row > [class*='col-']:last-child {
+    margin-bottom: 0;
+  }
 }
 
 /* 4-Card Teal Action Banner — same teardrop assets + notched button as home Services */
@@ -419,15 +474,16 @@
 
   .matham-media-section .media-banner-play-btn,
   .matham-media-section .media-video-play-btn {
-    width: 56px;
-    height: 54px;
+    width: 48px;
+    height: 48px;
     right: 10px;
+    border-radius: 50%;
   }
 
   .matham-media-section .media-banner-play-btn svg,
   .matham-media-section .media-video-play-btn svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
   }
 
   .matham-media-section .media-chanting-title {
@@ -631,8 +687,9 @@
 
   .matham-media-section .media-banner-play-btn,
   .matham-media-section .media-video-play-btn {
-    width: 52px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
   }
 
   .matham-media-section .media-download-label {
@@ -734,13 +791,16 @@
     height: 36px;
   }
 
-  .matham-media-section .media-video-play-btn {
+  .matham-media-section .media-video-play-btn,
+  .matham-media-section .media-banner-play-btn {
     right: 8px;
-    width: 46px;
+    width: 44px;
     height: 44px;
+    border-radius: 50%;
   }
 
-  .matham-media-section .media-video-play-btn svg {
+  .matham-media-section .media-video-play-btn svg,
+  .matham-media-section .media-banner-play-btn svg {
     width: 22px;
     height: 22px;
   }

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
+import { TEMPLES_LIST } from '../data/templesData';
 import './Navbar.css';
 
+/* Same menu on home + temples: logo is the home control (no HOME link). */
 const NAV_LINKS = [
-  { label: 'HOME', href: '/' },
   {
     label: 'SRI SHARAVANA BABA',
     href: '#',
@@ -55,11 +56,16 @@ const NAV_LINKS = [
   { label: 'CONTACT US', href: '#' },
 ];
 
+const HOME_LINK = { label: 'HOME', href: '/' };
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState(null);
-  const onHome = window.location.pathname === '/';
-  const links = onHome ? NAV_LINKS.filter((link) => link.label !== 'HOME') : NAV_LINKS;
+  const pathname = window.location.pathname;
+  const onHome = pathname === '/';
+  const onTemplePage = TEMPLES_LIST.some((temple) => temple.slug === pathname);
+  /* Temples match homepage navbar; other inner pages keep HOME for navigation */
+  const links = onHome || onTemplePage ? NAV_LINKS : [HOME_LINK, ...NAV_LINKS];
 
   const closeMobile = () => {
     setMobileOpen(false);

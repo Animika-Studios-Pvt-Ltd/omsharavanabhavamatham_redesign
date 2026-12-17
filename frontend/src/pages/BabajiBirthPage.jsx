@@ -87,22 +87,18 @@ export default function BabajiBirthPage({ slug = '/babajis-birth' }) {
               <h1 className="matham-page-title">{page.heading}</h1>
             </div>
 
-            <div className="row align-items-start">
-              <div className="col-12 col-lg-6">
-                <div className="matham-intro-image-wrap">
-                  <img
-                    src={page.image}
-                    alt={page.title}
-                    className="matham-intro-image"
-                  />
-                </div>
+            <div className="matham-intro-flow">
+              <div className="matham-intro-image-wrap">
+                <img
+                  src={page.image}
+                  alt={page.title}
+                  className="matham-intro-image"
+                />
               </div>
-              <div className="col-12 col-lg-6">
-                <div className="matham-intro-text">
-                  {page.paragraphs.map((text, idx) => (
-                    <p key={idx}>{text}</p>
-                  ))}
-                </div>
+              <div className="matham-intro-text">
+                {page.paragraphs.map((text, idx) => (
+                  <p key={idx}>{text}</p>
+                ))}
               </div>
             </div>
           </section>

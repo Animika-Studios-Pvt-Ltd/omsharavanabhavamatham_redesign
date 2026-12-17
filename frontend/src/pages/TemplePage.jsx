@@ -70,37 +70,28 @@ export default function TemplePage({ slug }) {
               {temple.subtitle ? (
                 <p className="matham-intro-text matham-intro-subtitle">{temple.subtitle}</p>
               ) : null}
-              <a href="#" className="matham-mantapam-btn">
+              <a href="/pooja" className="matham-mantapam-btn">
                 Book a pooja online
               </a>
             </div>
 
-            <div className="row align-items-start">
-              <div className="col-12 col-lg-6">
-                <div className="matham-intro-image-wrap">
-                  <img
-                    src={temple.image}
-                    alt={temple.title}
-                    className="matham-intro-image"
-                  />
-                </div>
+            <div className="matham-intro-flow">
+              <div className="matham-intro-image-wrap">
+                <img
+                  src={temple.image}
+                  alt={temple.title}
+                  className="matham-intro-image"
+                />
               </div>
-              <div className="col-12 col-lg-6">
-                <div className="matham-intro-text">
-                  {temple.paragraphs.map((text, idx) => (
-                    <p key={idx}>{text}</p>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {temple.closingParagraphs?.length > 0 && (
-              <div className="matham-intro-text matham-intro-closing">
-                {temple.closingParagraphs.map((text, idx) => (
+              <div className="matham-intro-text">
+                {temple.paragraphs.map((text, idx) => (
                   <p key={idx}>{text}</p>
                 ))}
+                {temple.closingParagraphs?.map((text, idx) => (
+                  <p key={`closing-${idx}`}>{text}</p>
+                ))}
               </div>
-            )}
+            </div>
           </section>
 
           <section className="matham-actions-section" aria-label="Quick Actions">
@@ -180,7 +171,7 @@ export default function TemplePage({ slug }) {
           <section className="matham-mantapam-section" aria-label="Related Temples">
             <div className="row">
               {nextTemples.map((item) => (
-                <div key={item.slug} className="col-12 col-lg-6">
+                <div key={item.slug} className="col-12 col-xl-6">
                   <article className="matham-mantapam-card">
                     <h2 className="matham-mantapam-title">{item.title}</h2>
                     <div className="matham-mantapam-img-wrap">

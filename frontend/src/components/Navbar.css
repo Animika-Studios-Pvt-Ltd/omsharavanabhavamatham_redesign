@@ -421,8 +421,17 @@
 }
 
 @media (max-width: 767px) {
+  .navbar-header {
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .navbar-bar {
-    width: calc(100% - 28px);
+    width: calc(100% - 16px);
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
     padding: 6px 14px;
     border-bottom-left-radius: 16px;
     border-bottom-right-radius: 16px;
@@ -444,7 +453,7 @@
 
 @media (max-width: 480px) {
   .navbar-bar {
-    width: calc(100% - 20px);
+    width: calc(100% - 12px);
   }
 
   .navbar-logo-link {
@@ -463,5 +472,18 @@
   .navbar-mobile-icon {
     width: 22px;
     height: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navbar-bar {
+    width: calc(100% - 8px);
+    padding: 6px 10px;
+    border-bottom-left-radius: 14px;
+    border-bottom-right-radius: 14px;
+  }
+
+  .navbar-logo-img {
+    width: 64px;
   }
 }

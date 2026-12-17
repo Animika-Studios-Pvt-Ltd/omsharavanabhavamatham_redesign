@@ -22,18 +22,15 @@
 }
 
 /*
-  Design 2 — full peacock banner + user curve mask.
-  No forced tall aspect-ratio (that was cropping the side peacocks).
-  Short inner banners must clear the absolute navbar (home hero is tall enough).
-  Use padding (not margin) so it does not collapse and drag the absolute nav down.
+  Inner pages use the same header treatment as home:
+  white nav bar overlays the banner; logo hangs into the cyan field.
 */
 .hero-section.is-inner {
-  padding-top: 12px;
+  padding-top: 44px;
 }
 
 .hero-section.is-inner .hero-banner {
-  /* Clears the white nav bar; logo may still hang into the banner */
-  padding-top: 88px;
+  padding-top: 0;
 }
 
 .hero-banner-frame.is-curved {
@@ -75,11 +72,11 @@
   }
 
   .hero-section.is-inner {
-    padding-top: 10px;
+    padding-top: 30px;
   }
 
   .hero-section.is-inner .hero-banner {
-    padding-top: 80px;
+    padding-top: 0;
   }
 
   .hero-motif-wrapper {
@@ -98,11 +95,11 @@
   }
 
   .hero-section.is-inner {
-    padding-top: 8px;
+    padding-top: 24px;
   }
 
   .hero-section.is-inner .hero-banner {
-    padding-top: 60px;
+    padding-top: 0;
   }
 
   .hero-motif-wrapper {
@@ -117,16 +114,22 @@
 @media (max-width: 767px) {
   .hero-section {
     width: 100%;
-    padding: 20px 8px 0;
+    padding: 20px 0 0;
     margin-bottom: 28px;
   }
 
   .hero-section.is-inner {
-    padding: 8px 8px 0;
+    padding: 20px 0 0;
   }
 
   .hero-section.is-inner .hero-banner {
-    padding-top: 54px;
+    padding-top: 0;
+  }
+
+  .hero-section.is-inner .hero-banner-img.is-curved {
+    min-height: 168px;
+    object-fit: cover;
+    object-position: center top;
   }
 
   .hero-motif-wrapper {
@@ -153,11 +156,11 @@
   }
 
   .hero-section.is-inner {
-    padding-top: 6px;
+    padding-top: 28px;
   }
 
   .hero-section.is-inner .hero-banner {
-    padding-top: 54px;
+    padding-top: 0;
   }
 
   .hero-motif-wrapper {
@@ -171,15 +174,19 @@
 
 @media (max-width: 360px) {
   .hero-section {
-    padding-top: 36px;
+    padding-top: 12px;
   }
 
   .hero-section.is-inner {
-    padding-top: 6px;
+    padding-top: 12px;
   }
 
   .hero-section.is-inner .hero-banner {
-    padding-top: 52px;
+    padding-top: 0;
+  }
+
+  .hero-section.is-inner .hero-banner-img.is-curved {
+    min-height: 140px;
   }
 
   .hero-motif-wrapper {

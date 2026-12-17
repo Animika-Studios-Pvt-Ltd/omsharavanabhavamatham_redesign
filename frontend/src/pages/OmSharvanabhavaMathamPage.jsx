@@ -80,32 +80,28 @@ export default function OmSharvanabhavaMathamPage() {
               <h1 className="matham-page-title">OM SHARAVANABHAVA MATHAM</h1>
             </div>
 
-            <div className="row align-items-start">
-              <div className="col-12 col-lg-6">
-                <div className="matham-intro-image-wrap">
-                  <img
-                    src="/images/matham-page1.webp"
-                    alt="Om Sharavanabhava Matham Temple"
-                    className="matham-intro-image"
-                  />
-                </div>
+            <div className="matham-intro-flow">
+              <div className="matham-intro-image-wrap">
+                <img
+                  src="/images/matham-page1.webp"
+                  alt="Om Sharavanabhava Matham Temple"
+                  className="matham-intro-image"
+                />
               </div>
-              <div className="col-12 col-lg-6">
-                <div className="matham-intro-text">
-                  <p>
-                    Sadhguru Sri Sharavana Baba established Om Sharavanabhava Matham, a charitable
-                    organization to augur peace, harmony and welfare to the under-privileged sections
-                    of the society. Through the organization, many individuals and families have
-                    improved their living conditions.
-                  </p>
-                  <p>
-                    The institution constantly engages in charitable activities like donation of food
-                    and clothing to the needy, distribution of educational materials in the rural
-                    schools, healthcare programs for the rural folks, distribution of sewing machines
-                    for women, crutches and artificial limbs for the handicapped, spectacles for
-                    senior citizens and learning aids for the blind, orphanages and old-age homes.
-                  </p>
-                </div>
+              <div className="matham-intro-text">
+                <p>
+                  Sadhguru Sri Sharavana Baba established Om Sharavanabhava Matham, a charitable
+                  organization to augur peace, harmony and welfare to the under-privileged sections
+                  of the society. Through the organization, many individuals and families have
+                  improved their living conditions.
+                </p>
+                <p>
+                  The institution constantly engages in charitable activities like donation of food
+                  and clothing to the needy, distribution of educational materials in the rural
+                  schools, healthcare programs for the rural folks, distribution of sewing machines
+                  for women, crutches and artificial limbs for the handicapped, spectacles for
+                  senior citizens and learning aids for the blind, orphanages and old-age homes.
+                </p>
               </div>
             </div>
           </section>
