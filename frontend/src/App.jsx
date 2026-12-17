@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import BabajiBirthPage from './pages/BabajiBirthPage';
 import TemplePage from './pages/TemplePage';
+import SriSiddarsPage from './pages/SriSiddarsPage';
 import PoojaPage from './pages/PoojaPage';
 import SocialImpactPage from './pages/SocialImpactPage';
 import SocialImpactDetailPage from './pages/SocialImpactDetailPage';
@@ -46,6 +47,10 @@ export default function App() {
   }
 
   /* All Temples menu pages share one responsive TemplePage template */
+  if (pathname === '/sri-siddars') {
+    return <SriSiddarsPage />;
+  }
+
   if (TEMPLES_LIST.some((temple) => temple.slug === pathname)) {
     return <TemplePage slug={pathname} />;
   }

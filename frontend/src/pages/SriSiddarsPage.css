@@ -1,0 +1,147 @@
+.siddars-emblem-wrap {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.siddars-teardrop {
+  width: 140px;
+  height: 140px;
+  border-radius: 0 50% 50% 50%;
+  transform: rotate(45deg);
+  overflow: hidden;
+  border: 3px solid #f5c542;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.14);
+  margin: 18px auto 28px;
+  background: #fff;
+}
+
+.siddars-teardrop-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: rotate(-45deg) scale(1.22);
+}
+
+.siddars-lead {
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3a3a3a;
+}
+
+.siddars-intro-body {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #3a3a3a;
+}
+
+.siddars-intro-body p {
+  margin: 0 0 14px;
+}
+
+/* Full-width Light Teal 18 Siddhas Slider Band */
+.siddars-slider-band {
+  background-color: #d7f6f7;
+  padding: 44px 0;
+  margin-bottom: 44px;
+}
+
+.siddars-portrait-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 0.14);
+  background: #fff;
+}
+
+.siddars-portrait-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.siddars-name-heading {
+  margin: 0;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: #7b2d1f;
+  text-transform: uppercase;
+}
+
+.siddars-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: 1.5px solid #9e3d2b;
+  background: #fdf6e9;
+}
+
+.siddars-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 13px;
+  color: #7b2d1f;
+}
+
+.siddars-table th,
+.siddars-table td {
+  padding: 10px 10px;
+  border-right: 1px solid #9e3d2b;
+  vertical-align: middle;
+}
+
+.siddars-table th:last-child,
+.siddars-table td:last-child {
+  border-right: none;
+}
+
+.siddars-table thead th {
+  background-color: #f7dfb5;
+  font-weight: 600;
+  border-bottom: 1px solid #9e3d2b;
+}
+
+.siddars-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #2b2b2b;
+  margin: 0 0 18px;
+}
+
+.siddars-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.siddars-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #2b2b2b;
+  background: transparent;
+  color: #2b2b2b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.siddars-nav-btn:hover {
+  background-color: #7b2d1f;
+  border-color: #7b2d1f;
+  color: #fff;
+}
+
+.siddars-counter {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #2b2b2b;
+  margin-left: 4px;
+}
