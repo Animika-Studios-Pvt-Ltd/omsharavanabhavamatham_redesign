@@ -27,7 +27,7 @@ export const BABAJI_PAGES = [
     slug: '/growing-years',
     title: 'Growing Years',
     heading: 'GROWING YEARS',
-    image: '/images/babaji.webp',
+    image: '/images/education.webp',
     paragraphs: [
       "Babaji was born to a humble family in the village of Sreekrishnapuram, Kerala. Swami Murali Krishna is the eighth child of Smt Lakshmi Ammal and the late Sri Krishnankutty Gupthan.",
       "Despite the definite signs of divinity (always absorbed in prayers and helping others, snakes would frequent His cradle), he displayed after his birth, he was often the cruel victim of ignorance of people who failed to understand, appreciate or acknowledge his real identity. He was born self-realized: fully aware of his divinity."
@@ -39,7 +39,7 @@ export const BABAJI_PAGES = [
     slug: '/babaji-mission',
     title: "Babaji's Mission",
     heading: "BABAJI'S MISSION",
-    image: '/images/babaji.webp',
+    image: '/images/babajis-mission.webp',
     paragraphs: [
       "All the Ashrams of Om Saravanabhava Matham (ashram) are engaged in four essential tasks that are critical to the pursuit of Sadhguru Sri Sharavana Baba’s mission. These include,",
       "Protecting, nurturing and uplifting the human race through righteous deeds, resulting in universal peace and brotherhood is central to Sadhguru Sri Sharavana Baba’s mission.",
@@ -72,7 +72,7 @@ export const BABAJI_PAGES = [
     slug: '/devotees-experience',
     title: 'Devotee Experiences',
     heading: 'DEVOTEE EXPERIENCES',
-    image: '/images/Devotee Experiences.webp',
+    image: '/images/book-a-pooja.webp',
     paragraphs: [
       "Bhagavan always travels with us. 5th September 2019.",
       "From the day I met Bhagavan, I began to have such divine experiences. Last Thursday night due to my job, I came across three drunken men who were travelling with me. They were consistently hassling me and were very dangerous. At this point, I recalled the image of Swami carrying out the Arthmatha pooja in the morning. I prayed thinking of Bhagavan to somehow save me from his dangerous situation. Surprisingly, just as they were going to attack me, a flower fell from nowhere and landed on the dashboard. The three men went silent and were shocked and asked me repeatedly \"How did the flower get there?\"and \"Where did it even come from?\" and soon somehow they fell asleep suddenly.",
