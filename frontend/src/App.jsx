@@ -12,6 +12,9 @@ import BabajiBirthPage from './pages/BabajiBirthPage';
 import TemplePage from './pages/TemplePage';
 import SriKalyanaSubramanyaTemplePage from './pages/SriKalyanaSubramanyaTemplePage';
 import PoojaPage from './pages/PoojaPage';
+import SocialImpactPage from './pages/SocialImpactPage';
+import SocialImpactDetailPage from './pages/SocialImpactDetailPage';
+import { SOCIAL_IMPACT_PAGES } from './data/socialImpactData';
 import { TEMPLES_LIST } from './data/templesData';
 import { BABAJI_PAGES } from './data/babajiData';
 import { MATHAM_PAGES } from './data/mathamData';
@@ -53,6 +56,14 @@ export default function App() {
 
   if (pathname === '/pooja') {
     return <PoojaPage />;
+  }
+
+  if (pathname === '/social-impact') {
+    return <SocialImpactPage />;
+  }
+
+  if (SOCIAL_IMPACT_PAGES.some((page) => page.slug === pathname)) {
+    return <SocialImpactDetailPage slug={pathname} />;
   }
 
   return (

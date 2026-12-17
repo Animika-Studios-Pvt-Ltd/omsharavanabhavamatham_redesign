@@ -1,0 +1,79 @@
+import React from 'react';
+import HeroSection from '../components/HeroSection';
+import Footer from '../components/Footer';
+import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
+import './OmSharvanabhavaMathamPage.css';
+import './PoojaPage.css';
+
+export default function SocialImpactPage() {
+  return (
+    <div className="app-container">
+      <main>
+        <HeroSection
+          bannerSrc="/images/inner-page-banner-1.webp?v=2"
+          bannerAlt="Social Impact"
+          useCurveMask
+        />
+
+        <div className="container matham-page-content pooja-page-content">
+          <nav className="matham-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" className="matham-breadcrumb-link">
+              Home
+            </a>
+            <span className="matham-breadcrumb-sep">&gt;</span>
+            <span className="matham-breadcrumb-current">Social Impact</span>
+          </nav>
+
+          <section className="pooja-section" aria-label="Social Impact initiatives">
+            <div className="matham-heading-wrap">
+              <img
+                src="/images/motif-1.webp"
+                alt=""
+                aria-hidden="true"
+                className="matham-heading-motif"
+              />
+              <h1 className="matham-page-title">SOCIAL IMPACT</h1>
+              <p className="matham-intro-text">
+                Sri Babaji&apos;s global mission is founded on four pillars of charity, which
+                include providing Food, Clothes, Medicines, Education to the underprivileged,
+                especially in rural and tribal areas. Also, many more social service initiatives
+                have been initiated and carried out regularly in India and Srilanka. Further, each
+                ashram/centre overseas also performs similar charitable activities in the respective
+                countries/regions.
+              </p>
+            </div>
+
+            <div className="row pooja-grid">
+              {SOCIAL_IMPACT_PAGES.map((card) => (
+                <div key={card.slug} className="col-12 col-sm-6 col-lg-4">
+                  <article className="pooja-card">
+                    <div className="pooja-card-img-wrap">
+                      <img src={card.image} alt={card.title} className="pooja-card-img" />
+                    </div>
+                    <h2 className="pooja-card-title">{card.title}</h2>
+                    <div className="pooja-card-actions">
+                      <a href={card.slug} className="pooja-btn pooja-btn-primary">
+                        Donate
+                      </a>
+                      <a href={card.slug} className="pooja-btn pooja-btn-outline">
+                        Read More
+                      </a>
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+
+            <p className="matham-intro-text">
+              Devotees can send in their contributions through, Account payee cheque in favour of
+              &apos;Om Sharavana Baba Seva Foundation&apos; You can also directly credit into the
+              bank account or do an online transfer.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
