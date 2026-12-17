@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { TEMPLES_LIST } from '../data/templesData';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
+import { MATHAM_PAGES } from '../data/mathamData';
 import './Navbar.css';
 
 /* Same menu on home + temples: logo is the home control (no HOME link). */
@@ -54,7 +55,7 @@ const NAV_LINKS = [
   { label: 'POOJA', href: '/pooja' },
   { label: 'SOCIAL IMPACT', href: '/social-impact' },
   { label: 'ASHRAMS & CENTRES', href: '#' },
-  { label: 'CONTACT US', href: '#' },
+  { label: 'CONTACT US', href: '/contact-us' },
 ];
 
 const HOME_LINK = { label: 'HOME', href: '/' };
@@ -65,12 +66,16 @@ export default function Navbar() {
   const pathname = window.location.pathname;
   const onHome = pathname === '/';
   const onTemplePage = TEMPLES_LIST.some((temple) => temple.slug === pathname);
+  const onMathamPage = MATHAM_PAGES.some((page) => page.slug === pathname);
   const onSocialImpactPage =
     pathname === '/social-impact' ||
     SOCIAL_IMPACT_PAGES.some((page) => page.slug === pathname);
-  /* Home / temples / social impact match homepage navbar; other inner pages keep HOME */
+  const onContactPage = pathname === '/contact-us';
+  /* Home / matham / temples / social impact / contact match homepage navbar; other pages keep HOME */
   const links =
-    onHome || onTemplePage || onSocialImpactPage ? NAV_LINKS : [HOME_LINK, ...NAV_LINKS];
+    onHome || onMathamPage || onTemplePage || onSocialImpactPage || onContactPage
+      ? NAV_LINKS
+      : [HOME_LINK, ...NAV_LINKS];
 
   const closeMobile = () => {
     setMobileOpen(false);

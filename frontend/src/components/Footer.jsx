@@ -42,7 +42,7 @@ export default function Footer() {
             {/* Column 2 */}
             <div className="col-12 col-md-6 col-lg-5 footer-col">
               <div className="footer-inline-links">
-                <a href="#contact" className="footer-link">Contact Us</a>
+                <a href="/contact-us" className="footer-link">Contact Us</a>
                 <span className="footer-sep">|</span>
                 <a href="/pooja" className="footer-link">Book a Pooja online</a>
                 <span className="footer-sep">|</span>

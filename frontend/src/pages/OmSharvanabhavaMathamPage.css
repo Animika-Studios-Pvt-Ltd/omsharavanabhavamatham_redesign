@@ -139,6 +139,19 @@
   margin-bottom: 0;
 }
 
+.matham-intro-list ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.matham-intro-list li {
+  margin: 0 0 12px;
+}
+
+.matham-intro-list li:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 1199px) {
   .matham-intro-flow .matham-intro-image-wrap {
     float: none;

@@ -51,10 +51,13 @@ export default function BabajiBirthPage({ slug = '/babajis-birth' }) {
   const index = BABAJI_PAGES.findIndex((p) => p.slug === slug);
   const currentIndex = index >= 0 ? index : 0;
   const page = BABAJI_PAGES[currentIndex];
+  const lifeOfBabaji = BABAJI_PAGES.find((p) => p.slug === '/life-of-babaji');
   const nextPages = [
     BABAJI_PAGES[(currentIndex + 1) % BABAJI_PAGES.length],
     BABAJI_PAGES[(currentIndex + 2) % BABAJI_PAGES.length],
-  ];
+  ].map((item) =>
+    item.slug === '/growing-years' && lifeOfBabaji ? lifeOfBabaji : item
+  );
 
   return (
     <div className="app-container">

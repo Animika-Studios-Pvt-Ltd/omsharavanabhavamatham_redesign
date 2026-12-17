@@ -2,6 +2,7 @@ import React from 'react';
 import { Play, Download } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import { MATHAM_PAGES } from '../data/mathamData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
 
@@ -9,12 +10,12 @@ const ACTION_CARDS = [
   {
     title: 'Book a Pooja',
     image: '/images/Book a Pooja.webp',
-    href: '#',
+    href: '/pooja',
   },
   {
     title: 'Donate for a Cause',
     image: '/images/Donate for a Cause.webp',
-    href: '#',
+    href: '/social-impact',
   },
   {
     title: 'Become a Volunteer',
@@ -28,36 +29,25 @@ const ACTION_CARDS = [
   },
 ];
 
-const MANTAPAM_CARDS = [
-  {
-    title: 'Sri Saraswathi Mantapam',
-    image: '/images/sri-saraswathi-mantapam.webp',
-    description:
-      'Sri Saraswathi Mantapam is located on the ground floor, exactly opposite to the temple entrance in the ashram at ...',
-    href: '#',
-  },
-  {
-    title: 'Sri Lakshmi Mantapam',
-    image: '/images/sri-lakshmi-mantapam.webp',
-    description:
-      'A beautiful temple of Sri Lakshmi Mantapam has been built at Palakkad adopting designs from traditional temple ...',
-    href: '#',
-  },
-];
+export default function OmSharvanabhavaMathamPage({ slug }) {
+  const index = MATHAM_PAGES.findIndex((page) => page.slug === slug);
+  const currentIndex = index >= 0 ? index : 0;
+  const page = MATHAM_PAGES[currentIndex];
+  const nextPages = [
+    MATHAM_PAGES[(currentIndex + 1) % MATHAM_PAGES.length],
+    MATHAM_PAGES[(currentIndex + 2) % MATHAM_PAGES.length],
+  ];
 
-export default function OmSharvanabhavaMathamPage() {
   return (
     <div className="app-container">
       <main>
-        {/* Section 1: Floating Navbar & Temple Hero (same banner length as Home) */}
         <HeroSection
           bannerSrc="/images/inner-page-banner-1.webp?v=2"
-          bannerAlt="Om Sharavanabhava Matham"
+          bannerAlt={page.title}
           useCurveMask
         />
 
         <div className="container matham-page-content">
-          {/* Breadcrumb */}
           <nav className="matham-breadcrumb" aria-label="Breadcrumb">
             <a href="/" className="matham-breadcrumb-link">
               Home
@@ -65,10 +55,9 @@ export default function OmSharvanabhavaMathamPage() {
             <span className="matham-breadcrumb-sep">&gt;</span>
             <span>Matham</span>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span className="matham-breadcrumb-current">Om Sharavanabhava Matham</span>
+            <span className="matham-breadcrumb-current">{page.title}</span>
           </nav>
 
-          {/* Main Intro Section */}
           <section className="matham-intro-section">
             <div className="matham-heading-wrap">
               <img
@@ -77,36 +66,31 @@ export default function OmSharvanabhavaMathamPage() {
                 aria-hidden="true"
                 className="matham-heading-motif"
               />
-              <h1 className="matham-page-title">OM SHARAVANABHAVA MATHAM</h1>
+              <h1 className="matham-page-title">{page.heading}</h1>
             </div>
 
             <div className="matham-intro-flow">
               <div className="matham-intro-image-wrap">
                 <img
-                  src="/images/matham-page1.webp"
-                  alt="Om Sharavanabhava Matham Temple"
+                  src={page.image}
+                  alt={page.title}
                   className="matham-intro-image"
                 />
               </div>
-              <div className="matham-intro-text">
-                <p>
-                  Sadhguru Sri Sharavana Baba established Om Sharavanabhava Matham, a charitable
-                  organization to augur peace, harmony and welfare to the under-privileged sections
-                  of the society. Through the organization, many individuals and families have
-                  improved their living conditions.
-                </p>
-                <p>
-                  The institution constantly engages in charitable activities like donation of food
-                  and clothing to the needy, distribution of educational materials in the rural
-                  schools, healthcare programs for the rural folks, distribution of sewing machines
-                  for women, crutches and artificial limbs for the handicapped, spectacles for
-                  senior citizens and learning aids for the blind, orphanages and old-age homes.
-                </p>
+              <div className={`matham-intro-text${page.listStyle ? ' matham-intro-list' : ''}`}>
+                {page.listStyle ? (
+                  <ul>
+                    {page.paragraphs.map((text, idx) => (
+                      <li key={idx}>{text}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  page.paragraphs.map((text, idx) => <p key={idx}>{text}</p>)
+                )}
               </div>
             </div>
           </section>
 
-          {/* 4-Card Teal Action Banner */}
           <section className="matham-actions-section" aria-label="Quick Actions">
             <div className="matham-actions-box">
               <div className="row">
@@ -129,7 +113,6 @@ export default function OmSharvanabhavaMathamPage() {
             </div>
           </section>
 
-          {/* Chanting & Download Banner Row — same layout/width as home MediaSection */}
           <section className="matham-media-section" aria-label="Chanting and Downloads">
             <div className="row">
               <div className="col-12 col-md-8 media-banner-col">
@@ -182,11 +165,10 @@ export default function OmSharvanabhavaMathamPage() {
             </div>
           </section>
 
-          {/* Mantapam 2-Column Section */}
-          <section className="matham-mantapam-section" aria-label="Mantapams">
+          <section className="matham-mantapam-section" aria-label="Related Matham pages">
             <div className="row">
-              {MANTAPAM_CARDS.map((item) => (
-                <div key={item.title} className="col-12 col-lg-6">
+              {nextPages.map((item) => (
+                <div key={item.slug} className="col-12 col-xl-6">
                   <article className="matham-mantapam-card">
                     <h2 className="matham-mantapam-title">{item.title}</h2>
                     <div className="matham-mantapam-img-wrap">
@@ -196,8 +178,8 @@ export default function OmSharvanabhavaMathamPage() {
                         className="matham-mantapam-img"
                       />
                     </div>
-                    <p className="matham-mantapam-desc">{item.description}</p>
-                    <a href={item.href} className="matham-mantapam-btn">
+                    <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
+                    <a href={item.slug} className="matham-mantapam-btn">
                       Read More
                     </a>
                   </article>

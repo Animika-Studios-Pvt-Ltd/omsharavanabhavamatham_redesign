@@ -1,12 +1,14 @@
 .services-section {
   position: relative;
   margin: 24px auto 64px;
+  padding: 0;
+}
 
-  background-image: url('/images/Book a Pooja bg.webp');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  background-position: center;
-  padding: 70px 28px 100px;
+.services-panel {
+  position: relative;
+  overflow: hidden;
+  background-color: #2abdc1;
+  padding: 100px 28px 100px;
 }
 
 .services-motif-wrapper {
@@ -22,6 +24,8 @@
 }
 
 .services-grid {
+  position: relative;
+  z-index: 1;
   align-items: flex-start;
   text-align: center;
 }
@@ -96,8 +100,113 @@
   transform: translateY(-1px);
 }
 
+/* Nuevio stepped edges (top + bottom) */
+.services-steps {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.services-steps.is-top {
+  top: 0;
+  align-items: flex-start;
+}
+
+.services-steps.is-bottom {
+  bottom: 0;
+  align-items: flex-end;
+}
+
+.services-steps-side {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+
+.services-steps-side.is-left {
+  align-items: flex-start;
+}
+
+.services-steps-side.is-right {
+  align-items: flex-end;
+}
+
+.services-step {
+  display: block;
+  height: 40px;
+  background-color: #ffffff;
+  animation-duration: 2s;
+  animation-fill-mode: both;
+  animation-timing-function: ease;
+}
+
+.services-step.is-short {
+  width: 25%;
+}
+
+.services-step.is-long {
+  width: 40%;
+}
+
+/* Parked off-screen until the section scrolls into view */
+.services-step.is-from-left {
+  transform: translate3d(-100%, 0, 0);
+}
+
+.services-step.is-from-right {
+  transform: translate3d(100%, 0, 0);
+}
+
+.services-section.is-in-view .services-step.is-short {
+  animation-delay: 100ms;
+}
+
+.services-section.is-in-view .services-step.is-from-left {
+  animation-name: services-step-slide-in-left;
+}
+
+.services-section.is-in-view .services-step.is-from-right {
+  animation-name: services-step-slide-in-right;
+}
+
+@keyframes services-step-slide-in-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes services-step-slide-in-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-step.is-from-left,
+  .services-step.is-from-right,
+  .services-section.is-in-view .services-step.is-from-left,
+  .services-section.is-in-view .services-step.is-from-right {
+    animation: none;
+    transform: none;
+  }
+}
+
 @media (max-width: 991px) {
-  .services-section {
+  .services-panel {
     padding: 64px 16px 90px;
   }
 
@@ -124,15 +233,18 @@
   }
 }
 
-/* Stacked cards would stretch the stepped background art, so fall back to a plain gradient panel. */
 @media (max-width: 767px) {
   .services-section {
     width: calc(100% - 24px);
     margin: 56px auto 48px;
-    padding: 56px 16px 40px;
-    border-radius: 24px;
-    background-image: linear-gradient(180deg, #4fd4dc 0%, #17a8a4 100%);
-    background-size: auto;
+  }
+
+  .services-panel {
+    padding: 72px 16px 56px;
+  }
+
+  .services-step {
+    height: 28px;
   }
 
   .services-card {
@@ -168,5 +280,9 @@
 
   .services-card-title {
     font-size: 24px;
+  }
+
+  .services-step {
+    height: 24px;
   }
 }

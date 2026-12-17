@@ -15,40 +15,46 @@ export const MATHAM_PAGES = [
     slug: '/history',
     title: 'History',
     heading: 'HISTORY',
-    image: '/images/matham-page1.webp',
+    image: '/images/matham-history.webp',
     paragraphs: [
-      "Babaji was steadfast in his desire to provide love, relief and compassion to a world that was badly in need of succor and protection. Overtime, a group of faithful devotees began to gather around him, and Babaji began to deliver spiritual discourses on a daily basis.",
-      "Unable to restrict his compassion to a domestic context, Babaji began to counsel devotees who gathered around him in increasing numbers.",
-      "The first Ashram was established in Kozhikode and was soon followed by the establishment of yet another spiritual retreat in the village of his birth at Srikrishnapuram in Pallakad.",
-      "From a few sheds ten years ago, Sadhguru Sharavana Baba’s mission has grown exponentially. In addition to Kozhikode and Palakkad, various spiritual retreats have been established in Bangalore, Pollachi, Coonoor, Mumbai, Delhi, Chennai, Palani, Coimbatore,Kanchipuram, Sharjah, London, and many more will be established in other parts of the world in the coming years."
+      'Babaji was steadfast in his desire to provide love, relief and compassion to a world that was badly in need of succor and protection. Overtime, a group of faithful devotees began to gather around him, and Babaji began to deliver spiritual discourses on a daily basis.',
+      'Unable to restrict his compassion to a domestic context, Babaji began to counsel devotees who gathered around him in increasing numbers.',
+      'The first Ashram was established in Kozhikode and was soon followed by the establishment of yet another spiritual retreat in the village of his birth at Srikrishnapuram in Pallakad.',
+      "From a few sheds ten years ago, Sadhguru Sharavana Baba's mission has grown exponentially. In addition to Kozhikode and Palakkad, various spiritual retreats have been established in Bangalore, Pollachi, Coonoor, Mumbai, Delhi, Chennai, Palani, Coimbatore,Kanchipuram, Sharjah, London, and many more will be established in other parts of the world in the coming years.",
     ],
     cardExcerpt:
-      'Om Sharavanabhava Matham was founded with the blessings and vision of Sadhguru Sri Sharavana Baba in Sreekrishnapuram ...',
+      'Babaji was steadfast in his desire to provide love, relief and compassion to a world that was badly in need of succor ...',
   },
   {
     slug: '/founder',
     title: 'Founder',
     heading: 'FOUNDER',
-    image: '/images/babaji.webp',
+    image: '/images/matham-founder.webp',
     paragraphs: [
-      "Om Sharavanabhava Matham was founded by Sri Sadhguru Sri Sharavana Baba, the divine incarnation of Lord Subrahmanya. Babaji was born to humble parents on 11th October 1979 in the village of Sreekrishnapuram in Palakkad district of Kerala, India.",
-      "The first ashram was established in Kozhikode (Calicut) by devotees who benefitted from the grace of Babaji. Soon after that devotees established Om Sharavanabhava Dharma Trust, a charitable trust in the birthplace of Sreekrishnapuram, in Palakkad district of Kerala, India, to render charitable services to the needy.",
-      "Over a period of time, devotees from all walks to life, from all over the world visited Babaji and started centres / ashrams in their respective places, to serve humankind. Today, Babaji's mission has touched millions of lives all over the world."
+      'Om Sharavanabhava Matham was founded by Sri Sadhguru Sri Sharavana Baba, the divine incarnation of Lord Subrahmanya. Babaji was born to humble parents on 11th October 1979 in the village of Sreekrishnapuram in Palakkad district of Kerala, India.',
+      'The first ashram was established in Kozhikode (Calicut) by devotees who benefitted from the grace of Babaji. Soon after that devotees established Om Sharavanabhava Dharma Trust, a charitable trust in the birthplace of Sreekrishnapuram, in Palakkad district of Kerala, India, to render charitable services to the needy.',
+      "Over a period of time, devotees from all walks to life, from all over the world visited Babaji and started centres / ashrams in their respective places, to serve humankind. Today, Babaji's mission has touched millions of lives all over the world.",
     ],
     cardExcerpt:
-      'Sadhguru Sri Sharavana Baba is the founder of Om Sharavanabhava Matham and Shree Sharavana Baba Foundation ...',
+      'Om Sharavanabhava Matham was founded by Sri Sadhguru Sri Sharavana Baba, the divine incarnation of Lord Subrahmanya ...',
   },
   {
     slug: '/vision',
     title: 'Vision',
     heading: 'VISION',
-    image: '/images/matham-page1.webp',
+    image: '/images/matham-vision.webp',
     paragraphs: [
-      'Our vision is to foster universal peace, spiritual upliftment, and holistic welfare for all sections of society.',
-      'We strive to bridge spiritual practice with meaningful social impact through education, healthcare, and community support.',
+      'To spread global peace and harmony.',
+      'Eradicate hunger among underprivileged class.',
+      'To provide free quality education to deprived children.',
+      'Provide free healthcare services in semi-urban and rural areas.',
+      'Empower and rehabilitate destitute women.',
+      'Respect and conserving Kamadhenu.',
+      'Create awareness with emphasis on nurturing and safeguarding nature.',
     ],
+    listStyle: true,
     cardExcerpt:
-      'Our vision is to foster universal peace, spiritual upliftment, and holistic welfare for all sections of society ...',
+      'To spread global peace and harmony. Eradicate hunger among underprivileged class ...',
   },
   {
     slug: '/sri-saraswathi-mantapam',
@@ -79,70 +85,70 @@ export const MATHAM_PAGES = [
   {
     slug: '/satchitanandam-hall',
     title: 'Satchitanandam Hall',
-    heading: 'SATCHITANANDAM HALL',
-    image: '/images/hero-temple.webp',
+    heading: 'SATCHIDANANDAM HALL',
+    image: '/images/satchitanandam-hall.webp',
     paragraphs: [
-      "The Satchidanandam Hall, a new multipurpose auditorium has been constructed at the Ashram in Srikrishnapuram, Palakkad. Located in front of the Shirdi Sai Temple, it can accommodate 5000 people. The hall will be primarily used for the performance of Yagnams, Ashram functions and for celebrations during auspicious days/events. The increasing number of devotees who have begun to flock the Ashram necessitated the building of a large multipurpose arena."
+      'The Satchidanandam Hall, a new multipurpose auditorium has been constructed at the Ashram in Srikrishnapuram, Palakkad. Located in front of the Shirdi Sai Temple, it can accommodate 5000 people. The hall will be primarily used for the performance of Yagnams, Ashram functions and for celebrations during auspicious days/events. The increasing number of devotees who have begun to flock the Ashram necessitated the building of a large multipurpose arena.',
     ],
     cardExcerpt:
-      'Satchitanandam Hall is a spacious gathering hall at the ashram used for meditation, bhajans, and spiritual programs ...',
+      'The Satchidanandam Hall, a new multipurpose auditorium has been constructed at the Ashram in Srikrishnapuram ...',
   },
   {
     slug: '/guest-houses',
     title: 'Guest Houses',
     heading: 'GUEST HOUSES',
-    image: '/images/hero-temple.webp',
+    image: '/images/guest-houses.webp',
     paragraphs: [
-      "Sri Kailasam is a residential complex constructed to cater to the needs of increasing number of devotees at Srikrishnapuram, the birth place of Sadhguru Sri Sharavana Baba. The guest house has a total capacity of forty rooms, with plans to build another twenty rooms in the near future. The residential complex has been officially in operation since November 2010. The complex is aesthetically designed adopting the ethnic Kerala architecture, accommodating all the basic amenities for the convenience of devotees.",
-      "For accommodation booking at Sreekrishnapuram, Palakkad, Kerala, India. Kindly email to bookings@omsharavanabhava.net Phone : 0091 7025144759"
+      'Sri Kailasam is a residential complex constructed to cater to the needs of increasing number of devotees at Srikrishnapuram, the birth place of Sadhguru Sri Sharavana Baba. The guest house has a total capacity of forty rooms, with plans to build another twenty rooms in the near future. The residential complex has been officially in operation since November 2010. The complex is aesthetically designed adopting the ethnic Kerala architecture, accommodating all the basic amenities for the convenience of devotees.',
+      'For accommodation booking at Sreekrishnapuram, Palakkad, Kerala, India. Kindly email to bookings@omsharavanabhava.net Phone : 0091 7025144759',
     ],
     cardExcerpt:
-      'The ashram provides clean and peaceful guest house facilities for visiting devotees and pilgrims ...',
+      'Sri Kailasam is a residential complex constructed to cater to the needs of increasing number of devotees ...',
   },
   {
     slug: '/kitchen-dining-hall',
     title: 'Kitchen & Dining Hall',
     heading: 'KITCHEN & DINING HALL',
-    image: '/images/hero-temple.webp',
+    image: '/images/kitchen-dining-hall.webp',
     paragraphs: [
-      "A separate kitchen and dining hall complex has been constructed for the convenience of devotees. This is meant to cater to the needs of Ashram residents and devotees who come to visit Babaji from other parts of India and abroad. Pure vegetarian food, cooked using fresh vegetables and quality ingredients will be served at the Ashram.",
-      "As Babaji strongly recommends, only satvic food will be served at the Ashram for all devotees and visitors. Annadhaanam has been the most important service and Babaji has blessed the Ashram with this project to enable the sevarthis to render their selfless service through this kitchen and dining hall."
+      'A separate kitchen and dining hall complex has been constructed for the convenience of devotees. This is meant to cater to the needs of Ashram residents and devotees who come to visit Babaji from other parts of India and abroad. Pure vegetarian food, cooked using fresh vegetables and quality ingredients will be served at the Ashram.',
+      'As Babaji strongly recommends, only satvic food will be served at the Ashram for all devotees and visitors. Annadhaanam has been the most important service and Babaji has blessed the Ashram with this project to enable the sevarthis to render their selfless service through this kitchen and dining hall.',
     ],
     cardExcerpt:
-      'The ashram Kitchen & Dining Hall prepares and serves wholesome Annadanam (sacred food) to devotees and visitors ...',
+      'A separate kitchen and dining hall complex has been constructed for the convenience of devotees ...',
   },
   {
     slug: '/admin-block',
     title: 'Admin Block',
     heading: 'ADMIN BLOCK',
-    image: '/images/hero-temple.webp',
+    image: '/images/admin-block.webp',
     paragraphs: [
-      "A well-equipped office complex has been constructed that houses the administration, PRO and accounts department that will manage the Ashram on a day-to-day basis. A reception, a lounge where guests can conduct discussions, an internet center for browsing and photocopying facilities has been constructed next to the Sri Kailasam complex.",
-      "It will be administered by a trained and professional manager and will cater to the needs of devotees staying in the Ashram. Separate stalls selling a wide variety of Ashram products, along with a canteen that serves soft drinks and light refreshments is also being constructed within the office complex."
+      'A well-equipped office complex has been constructed that houses the administration, PRO and accounts department that will manage the Ashram on a day-to-day basis. A reception, a lounge where guests can conduct discussions, an internet center for browsing and photocopying facilities has been constructed next to the Sri Kailasam complex.',
+      'It will be administered by a trained and professional manager and will cater to the needs of devotees staying in the Ashram. Separate stalls selling a wide variety of Ashram products, along with a canteen that serves soft drinks and light refreshments is also being constructed within the office complex.',
     ],
     cardExcerpt:
-      'The Admin Block coordinates ashram activities, pooja bookings, charitable programs, and devotee inquiries ...',
+      'A well-equipped office complex has been constructed that houses the administration, PRO and accounts department ...',
   },
   {
     slug: '/cloak-room',
     title: 'Cloak Room',
     heading: 'CLOAK ROOM',
-    image: '/images/hero-temple.webp',
+    image: '/images/cloak-room.webp',
     paragraphs: [
-      "As part of amenities constructed for public convenience, the Ashram has constructed a secure cloak room where devotees can deposit their belongings. Apart from the cloack room, the Ashram also houses a modern bath and toilet complex, independently for ladies and gents, along with bathrooms and changing rooms. These facilities have been planned for the convenience of devotees who visit the Ashram during events / festivities."
+      'As part of amenities constructed for public convenience, the Ashram has constructed a secure cloak room where devotees can deposit their belongings. Apart from the cloack room, the Ashram also houses a modern bath and toilet complex, independently for ladies and gents, along with bathrooms and changing rooms. These facilities have been planned for the convenience of devotees who visit the Ashram during events / festivities.',
     ],
     cardExcerpt:
-      'A dedicated Cloak Room facility is available at the ashram for devotees to safely store their belongings ...',
+      'As part of amenities constructed for public convenience, the Ashram has constructed a secure cloak room ...',
   },
   {
     slug: '/parking',
     title: 'Parking',
     heading: 'PARKING',
-    image: '/images/hero-temple.webp',
+    image: '/images/parking.webp',
     paragraphs: [
-      "Om Sharavanabhava Matham has sufficient parking space available, which can accommodate a sizable amount of devotee vehicles.The parking space has been created with easy access to the temple and the guest house."
+      'Om Sharavanabhava Matham has sufficient parking space available, which can accommodate a sizable amount of devotee vehicles.The parking space has been created with easy access to the temple and the guest house.',
     ],
     cardExcerpt:
-      'Ample and well-organized parking space is available near the ashram entrance for cars, two-wheelers, and buses ...',
+      'Om Sharavanabhava Matham has sufficient parking space available, which can accommodate a sizable amount of devotee vehicles ...',
   },
 ];

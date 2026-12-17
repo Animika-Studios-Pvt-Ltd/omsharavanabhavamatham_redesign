@@ -1,12 +1,124 @@
 .social-impact-section {
   width: 100%;
+  margin-bottom: 64px;
+  padding: 0;
+}
+
+.social-impact-panel {
+  position: relative;
+  overflow: hidden;
   background-color: #f5dc99;
   padding: 100px 0;
-  margin-bottom: 64px;
 }
 
 .social-impact-inner {
+  position: relative;
+  z-index: 1;
   margin: 0 auto;
+}
+
+/* Nuevio stepped edges (top + bottom), scroll-triggered */
+.social-impact-steps {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+}
+
+.social-impact-steps.is-top {
+  top: 0;
+  align-items: flex-start;
+}
+
+.social-impact-steps.is-bottom {
+  bottom: 0;
+  align-items: flex-end;
+}
+
+.social-impact-steps-side {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+}
+
+.social-impact-steps-side.is-left {
+  align-items: flex-start;
+}
+
+.social-impact-steps-side.is-right {
+  align-items: flex-end;
+}
+
+.social-impact-step {
+  display: block;
+  height: 40px;
+  background-color: #ffffff;
+  animation-duration: 2s;
+  animation-fill-mode: both;
+  animation-timing-function: ease;
+}
+
+.social-impact-step.is-short {
+  width: 25%;
+}
+
+.social-impact-step.is-long {
+  width: 40%;
+}
+
+.social-impact-step.is-from-left {
+  transform: translate3d(-100%, 0, 0);
+}
+
+.social-impact-step.is-from-right {
+  transform: translate3d(100%, 0, 0);
+}
+
+.social-impact-section.is-in-view .social-impact-step.is-short {
+  animation-delay: 100ms;
+}
+
+.social-impact-section.is-in-view .social-impact-step.is-from-left {
+  animation-name: social-impact-step-slide-in-left;
+}
+
+.social-impact-section.is-in-view .social-impact-step.is-from-right {
+  animation-name: social-impact-step-slide-in-right;
+}
+
+@keyframes social-impact-step-slide-in-left {
+  from {
+    transform: translate3d(-100%, 0, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes social-impact-step-slide-in-right {
+  from {
+    transform: translate3d(100%, 0, 0);
+    visibility: visible;
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-impact-step.is-from-left,
+  .social-impact-step.is-from-right,
+  .social-impact-section.is-in-view .social-impact-step.is-from-left,
+  .social-impact-section.is-in-view .social-impact-step.is-from-right {
+    animation: none;
+    transform: none;
+  }
 }
 
 .social-impact-row {
@@ -107,7 +219,7 @@
 }
 
 @media (max-width: 1199px) {
-  .social-impact-section {
+  .social-impact-panel {
     padding: 72px 0;
   }
 
@@ -122,8 +234,15 @@
 
 @media (max-width: 991px) {
   .social-impact-section {
-    padding: 56px 0;
     margin-bottom: 48px;
+  }
+
+  .social-impact-panel {
+    padding: 56px 0;
+  }
+
+  .social-impact-step {
+    height: 32px;
   }
 
   .social-impact-heading {
@@ -151,8 +270,12 @@
 }
 
 @media (max-width: 767px) {
-  .social-impact-section {
+  .social-impact-panel {
     padding: 44px 0;
+  }
+
+  .social-impact-step {
+    height: 28px;
   }
 
   .social-impact-img {
@@ -166,8 +289,12 @@
 }
 
 @media (max-width: 480px) {
-  .social-impact-section {
+  .social-impact-panel {
     padding: 36px 0;
+  }
+
+  .social-impact-step {
+    height: 24px;
   }
 
   .social-impact-heading {
