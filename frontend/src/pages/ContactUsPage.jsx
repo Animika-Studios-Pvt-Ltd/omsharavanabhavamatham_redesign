@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Mail, Phone, Briefcase, MessageSquare, ChevronDown } from 'lucide-react';
+import { User, Mail, Phone, MessageSquare } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import './OmSharvanabhavaMathamPage.css';
@@ -19,21 +19,10 @@ const PHONES = [
   { label: '+91-8078488405', href: 'tel:+918078488405' },
 ];
 
-const SERVICE_OPTIONS = [
-  'General Enquiry',
-  'Pooja / Seva',
-  'Visit / Darshan',
-  'Guest House',
-  'Donation',
-  'Volunteer',
-  'Other',
-];
-
 const INITIAL_FORM = {
   name: '',
   email: '',
   phone: '',
-  service: '',
   message: '',
 };
 
@@ -45,11 +34,7 @@ export default function ContactUsPage() {
     setForm((prev) => ({ ...prev, [field]: event.target.value }));
   };
 
-  const canSubmit =
-    form.name.trim() &&
-    form.email.trim() &&
-    form.phone.trim() &&
-    form.service;
+  const canSubmit = form.name.trim() && form.email.trim() && form.phone.trim();
 
   const handleSubmit = (event) => {
     event.preventDefault();
@@ -163,28 +148,6 @@ export default function ContactUsPage() {
                         required
                         autoComplete="tel"
                       />
-                    </label>
-
-                    <label className="enquire-field enquire-field-select">
-                      <Briefcase className="enquire-icon" aria-hidden="true" />
-                      <select
-                        name="service"
-                        value={form.service}
-                        onChange={updateField('service')}
-                        required
-                        aria-label="Select Services"
-                        className={form.service ? 'is-selected' : ''}
-                      >
-                        <option value="" disabled>
-                          Select Services*
-                        </option>
-                        {SERVICE_OPTIONS.map((option) => (
-                          <option key={option} value={option}>
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="enquire-select-caret" aria-hidden="true" />
                     </label>
 
                     <label className="enquire-field enquire-field-message">

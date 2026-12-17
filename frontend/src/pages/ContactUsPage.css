@@ -114,7 +114,6 @@
 }
 
 .enquire-field input,
-.enquire-field select,
 .enquire-field textarea {
   flex: 1;
   min-width: 0;
@@ -139,42 +138,9 @@
   opacity: 1;
 }
 
-.enquire-field select {
-  cursor: pointer;
-  color: #888;
-}
-
-.enquire-field select.is-selected {
-  color: #2a2a2a;
-}
-
-.enquire-field select option {
-  color: #2a2a2a;
-  font-weight: 400;
-}
-
 .enquire-field textarea {
   resize: vertical;
   min-height: 88px;
-}
-
-.enquire-field-select {
-  position: relative;
-}
-
-.enquire-select-caret {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 16px;
-  height: 16px;
-  color: #890315;
-  pointer-events: none;
-}
-
-.enquire-field-select select {
-  padding-right: 22px;
 }
 
 .enquire-submit {
