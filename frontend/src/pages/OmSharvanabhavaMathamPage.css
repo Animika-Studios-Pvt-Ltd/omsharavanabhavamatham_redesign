@@ -151,11 +151,19 @@
 
 .matham-intro-list ul {
   margin: 0;
-  padding-left: 1.25em;
+  padding-left: 1.35em;
+  list-style: disc;
+  list-style-position: outside;
 }
 
 .matham-intro-list li {
   margin: 0 0 12px;
+  padding-left: 0.2em;
+  list-style: disc;
+}
+
+.matham-intro-list li::marker {
+  color: #890315;
 }
 
 .matham-intro-list li:last-child {
@@ -286,15 +294,10 @@
   margin-bottom: 44px;
 }
 
-.matham-media-section .row:has(> .media-col) {
-  align-items: stretch;
-}
-
 .matham-media-section .media-col {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  height: 100%;
 }
 
 .matham-media-section .media-col > .media-motif,
@@ -305,13 +308,18 @@
 .matham-media-section .media-video-card,
 .matham-media-section .media-voice-card {
   width: 100%;
-  flex: 1 1 auto;
 }
 
 @media (min-width: 768px) {
-  .matham-media-section .media-video-card,
-  .matham-media-section .media-voice-card {
+  .matham-media-section .media-col > .media-video-card,
+  .matham-media-section .media-col > .media-voice-card {
+    flex: 1 1 auto;
     min-height: 340px;
+  }
+
+  .matham-media-section .media-video-card {
+    position: relative;
+    aspect-ratio: auto;
   }
 
   .matham-media-section .media-video-img {
@@ -552,7 +560,7 @@
   }
 
   .matham-media-section .media-chanting-title {
-    font-size: clamp(14px, 3.8cqw, 22px);
+    font-size: clamp(13px, 3.2cqw, 19px);
   }
 
   .matham-media-section .media-chanting-motif {
@@ -560,16 +568,16 @@
   }
 
   .matham-media-section .media-download-label {
-    font-size: clamp(18px, 8cqw, 36px);
+    font-size: clamp(16px, 7cqw, 30px);
   }
 
   .matham-media-section .media-download-label svg {
-    width: clamp(22px, 10cqw, 40px);
-    height: clamp(22px, 10cqw, 40px);
+    width: clamp(20px, 8.5cqw, 34px);
+    height: clamp(20px, 8.5cqw, 34px);
   }
 
   .matham-media-section .media-download-title {
-    font-size: clamp(16px, 9cqw, 34px);
+    font-size: clamp(14px, 7.5cqw, 28px);
   }
 
   .matham-media-section .media-audio-left {
@@ -743,7 +751,7 @@
   }
 
   .matham-media-section .media-chanting-title {
-    font-size: clamp(16px, 4.5vw, 24px);
+    font-size: clamp(14px, 4vw, 20px);
   }
 
   .matham-media-section .media-chanting-motif {
@@ -758,7 +766,7 @@
   }
 
   .matham-media-section .media-download-label {
-    font-size: clamp(22px, 6vw, 32px);
+    font-size: clamp(18px, 5.2vw, 26px);
   }
 
   .matham-media-section .media-download-label svg {
@@ -767,7 +775,7 @@
   }
 
   .matham-media-section .media-download-title {
-    font-size: clamp(20px, 5.5vw, 30px);
+    font-size: clamp(16px, 4.8vw, 24px);
   }
 
   /* Margin on columns — each card is :last-child of its col, so card:last-child was clearing all gaps */

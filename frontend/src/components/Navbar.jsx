@@ -12,9 +12,6 @@ const NAV_LINKS = [
     href: '#',
     children: [
       { label: "Babaji's Birth", href: '/babajis-birth' },
-      { label: 'Education', href: '/babajis-birth#education' },
-      { label: 'Growing Years', href: '/babajis-birth#growing-years' },
-      { label: "Babaji's Mission", href: '/babajis-birth#babaji-mission' },
       { label: 'Devotee Experiences', href: '/devotees-experience' },
     ],
   },
@@ -23,9 +20,6 @@ const NAV_LINKS = [
     href: '#',
     children: [
       { label: 'Om Sharvanababa Matham', href: '/om-sharvanababa-matham' },
-      { label: 'History', href: '/history' },
-      { label: 'Founder', href: '/founder' },
-      { label: 'Vision', href: '/vision' },
       { label: 'Sri Saraswathi Mantapam', href: '/sri-saraswathi-mantapam' },
       { label: 'Sri Lakshmi Mantapam', href: '/sri-lakshmi-mantapam' },
       { label: 'Satchitanandam Hall', href: '/satchitanandam-hall' },

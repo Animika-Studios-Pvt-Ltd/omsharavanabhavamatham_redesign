@@ -31,6 +31,8 @@ export default function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
+  /* Matham overview + History / Founder / Vision share one merged page;
+     other Matham facility pages keep their own slug */
   if (MATHAM_PAGES.some((page) => page.slug === pathname)) {
     return <OmSharvanabhavaMathamPage slug={pathname} />;
   }

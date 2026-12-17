@@ -1,3 +1,11 @@
+/** Overview sections merged onto the Om Sharvanababa Matham page */
+export const MATHAM_OVERVIEW_SLUGS = [
+  '/om-sharvanababa-matham',
+  '/history',
+  '/founder',
+  '/vision',
+];
+
 export const MATHAM_PAGES = [
   {
     slug: '/om-sharvanababa-matham',

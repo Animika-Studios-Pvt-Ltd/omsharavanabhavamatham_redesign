@@ -1,10 +1,8 @@
 import React from 'react';
-import { Play, Download } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
 import { TEMPLES_LIST } from '../data/templesData';
-import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
 
 export default function TemplePage({ slug }) {
@@ -73,58 +71,6 @@ export default function TemplePage({ slug }) {
           </section>
 
           <ActionCardsSection />
-
-          <section className="matham-media-section" aria-label="Chanting and Downloads">
-            <div className="row">
-              <div className="col-12 col-md-8 media-banner-col">
-                <a href="#chanting" className="media-banner-link">
-                  <img
-                    src="/images/Sri Babaji chanting  Sri Subrahmanya  Ashtothara.webp"
-                    alt="Sri Babaji Chanting Sri Subrahmanya Ashtothara"
-                    className="media-banner-img"
-                  />
-                  <div className="media-chanting-overlay">
-                    <img
-                      src="/images/motif-4.webp"
-                      alt=""
-                      aria-hidden="true"
-                      className="media-chanting-motif"
-                    />
-                    <h3 className="media-chanting-title">
-                      SRI BABAJI CHANTING
-                      <br />
-                      SRI SUBRAHMANYA
-                      <br />
-                      ASHTOTHARA
-                    </h3>
-                  </div>
-                  <span className="media-banner-play-btn" aria-hidden="true">
-                    <Play size={34} fill="currentColor" strokeWidth={2.5} strokeLinejoin="round" />
-                  </span>
-                </a>
-              </div>
-              <div className="col-12 col-md-4 media-banner-col">
-                <a href="#download-ashtothram" className="media-banner-link media-banner-download">
-                  <img
-                    src="/images/download Sri Sharavana Baba Ashtothram.webp"
-                    alt="Download Sri Sharavana Baba Ashtothram"
-                    className="media-banner-img"
-                  />
-                  <div className="media-download-overlay">
-                    <div className="media-download-label">
-                      <Download size={46} />
-                      <span>Download</span>
-                    </div>
-                    <p className="media-download-title">
-                      Sri Sharavana Baba
-                      <br />
-                      Ashtothram
-                    </p>
-                  </div>
-                </a>
-              </div>
-            </div>
-          </section>
 
           <section className="matham-mantapam-section" aria-label="Related Temples">
             <div className="row">

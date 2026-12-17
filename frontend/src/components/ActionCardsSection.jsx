@@ -73,7 +73,7 @@ export default function ActionCardsSection({ cards = DEFAULT_ACTION_CARDS }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.2, rootMargin: '0px 0px -5% 0px' },
+      { threshold: 0.25, rootMargin: '0px 0px -10% 0px' },
     );
 
     observer.observe(el);
@@ -90,8 +90,12 @@ export default function ActionCardsSection({ cards = DEFAULT_ACTION_CARDS }) {
         <Steps position="top" />
 
         <div className="row action-cards-grid">
-          {cards.map((card) => (
-            <div key={card.title} className="col-12 col-sm-6 col-lg-3">
+          {cards.map((card, index) => (
+            <div
+              key={card.title}
+              className="col-12 col-sm-6 col-lg-3"
+              style={{ '--card-index': index }}
+            >
               <div className="action-cards-item">
                 <img src={card.image} alt={card.title} className="action-cards-img" />
                 <h2 className="action-cards-title">{card.title}</h2>
