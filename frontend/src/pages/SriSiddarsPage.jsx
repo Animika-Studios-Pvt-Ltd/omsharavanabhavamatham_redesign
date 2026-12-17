@@ -2,32 +2,10 @@ import React, { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import ActionCardsSection from '../components/ActionCardsSection';
 import { SIDDARS_LIST } from '../data/siddarsData';
 import './OmSharvanabhavaMathamPage.css';
 import './SriSiddarsPage.css';
-
-const ACTION_CARDS = [
-  {
-    title: 'Book a Pooja',
-    image: '/images/Book a Pooja.webp',
-    href: '/pooja',
-  },
-  {
-    title: 'Donate for a Cause',
-    image: '/images/Donate for a Cause.webp',
-    href: '/social-impact',
-  },
-  {
-    title: 'Become a Volunteer',
-    image: '/images/Become a Volunteer.webp',
-    href: '#',
-  },
-  {
-    title: 'Youth Wing',
-    image: '/images/Youth Wing.webp',
-    href: '#',
-  },
-];
 
 export default function SriSiddarsPage() {
   const [index, setIndex] = useState(0);
@@ -178,25 +156,7 @@ export default function SriSiddarsPage() {
 
         <div className="container matham-page-content">
           {/* 4-Card Teal Action Banner */}
-          <section className="matham-actions-section" aria-label="Quick Actions">
-            <div className="matham-actions-box">
-              <div className="row">
-                {ACTION_CARDS.map((card) => (
-                  <div key={card.title} className="col-12 col-sm-6 col-md-3">
-                    <div className="matham-action-item">
-                      <div className="matham-action-teardrop">
-                        <img src={card.image} alt={card.title} className="matham-action-img" />
-                      </div>
-                      <h2 className="matham-action-title">{card.title}</h2>
-                      <a href={card.href} className="matham-action-btn">
-                        Read More
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          <ActionCardsSection />
         </div>
       </main>
 
