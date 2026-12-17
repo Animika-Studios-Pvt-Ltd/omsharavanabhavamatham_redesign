@@ -107,69 +107,65 @@ export const TEMPLES_LIST = [
   {
     slug: '/sri-dakshinamoorthy-temple',
     title: 'Sri Dakshinamoorthy Temple',
-    image: '/images/hero-temple.webp',
+    image: '/images/sri-dakshinamoorthy-temple.webp',
     subtitle:
-      'Temple dedicated to Lord Sri Dakshinamoorthy, the supreme Guru and embodiment of wisdom, at Sreekrishnapuram, Palakkad.',
-    paragraphs: [
       "Sri Babaji's Sankalpa to consecrate a Guru Peedam at Sreekrishnapuram manifested on the 2nd March 2013, with the construction and Maha Kumbabhishekam of Sri Dakshinamoorthy Temple.",
+    paragraphs: [
       'Kaladi Sri Sankaran Unni Namboodiri from Sukapuram Sri Dakshinamoorthy Kshethram performed all the rituals in the tantric traditions for the consecration of the temple at Sreekrishnapuram, Palakkad.',
       'The Mukha Mantapam of the temple is a large hall with wall-to-wall carpet, the capacity to accommodate over 300 devotees. Daily Poojas are performed in the tantric tradition in the most disciplined, ritualistic manner by experienced priests from Sukhapuram.',
     ],
     closingParagraphs: [
       'Sri Dakshinamoorthy is the Adi Guru, the union of Shaiva and Vaishnava energies, worshipped for Wisdom, and to attain dispassionate detachment. It is very good to meditate inside the Mukha Mantapam and perform spiritual practices, as the energy would help to accelerate spiritual development.',
       'Those who visit the temple or meditate on the premises receive abundant energy and also can transcend their mind faster to attain higher levels in mediation.',
-      "If you wish to perform a Pooja to Sri Dakshinamoorthy on your birthday, wedding anniversary, your parent's birthday, children's birthday, kindly click on this link to book the Pooja online.",
+      "If you wish to perform a Poojas to Sri Dakshinamoorthy on your birthday, wedding anniversary, your parent's birthday, children's birthday, kindly click on this link to book the Pooja online.",
     ],
     cardExcerpt:
-      'Temple dedicated to Lord Sri Dakshinamoorthy, the supreme Guru and embodiment of wisdom, at Sreekrishnapuram ...',
+      "Sri Babaji's Sankalpa to consecrate a Guru Peedam at Sreekrishnapuram manifested on the 2nd March 2013 ...",
   },
   {
     slug: '/sri-kala-bhairava-temple',
-    title: 'Sri Kala Bhairava Temple',
-    image: '/images/hero-temple.webp',
+    title: 'Sri Kaala Bhairava Temple',
+    image: '/images/sri-kala-bhairava-temple.webp',
     subtitle:
-      'Sacred temple of Sri Kala Bhairava at Om Sharavanabhava Matham, Sreekrishnapuram, Palakkad.',
-    paragraphs: [
       'Sri Kaala Bhairava Temple is consecrated inside the Sri Ganapathi Mantapam (Hall) at the ashram in Sreekrishnapuram, Palakkad district. The temple faces eastward looking towards the lush green paddy fields and plantain plantations.',
+    paragraphs: [
       'This temple is at the entrance of the Saraswathi Mantapam and Lakshmi Mantapam on the right side.',
       'Sri Kaala Bhairava is the Kshethra Rakshaka - the protector of the premises, the devotees who visit the place, and the resources. Hence, it is imperative to offer respect and express gratitude to the Lord who protects and enables devotees to perform prayers without any unpleasant incidents.',
     ],
     closingParagraphs: [
-      "If you wish to perform a Pooja to Sri Kaala Bhairava on your birthday, wedding anniversary, your parent's birthday, children's birthday, on auspicious days, kindly click on this link to book the Pooja online.",
+      "If you wish to perform a Poojas to Sri Kaala Bhairava on your birthday, wedding anniversary, your parent's birthday, children's birthday, on auspicious days, kindly click on this link to book the Pooja online.",
     ],
     cardExcerpt:
-      'Sacred temple of Sri Kala Bhairava at Om Sharavanabhava Matham, Sreekrishnapuram, Palakkad ...',
+      'Sri Kaala Bhairava Temple is consecrated inside the Sri Ganapathi Mantapam (Hall) at the ashram in Sreekrishnapuram ...',
   },
   {
     slug: '/sri-naga-kshethra',
-    title: 'Sri Naga Kshethra',
-    image: '/images/hero-temple.webp',
+    title: 'Sri Naaga Kshethra',
+    image: '/images/sri-naga-kshethra.webp',
     subtitle:
-      'The sacred Sri Naga Kshethra at the ashram premises in Sreekrishnapuram, Palakkad.',
-    paragraphs: [
       'On the far eastern side of the ashram is a beautiful temple dedicated to the snake Gods- Sri Rahu and Sri Kethu. The temple is located on an elevated plane, open-to-sky, and is situated in a very tranquil area of the ashram.',
+    paragraphs: [
       'This shrine is the most sacred and powerful aspect of the ashram. Every Tuesday, a special Pooja is performed to Sri Rahu and Sri Kethu, with elaborate chanting and drum beats. Special, elaborate Poojas are performed by the revered Namboodaris of Kerala on auspicious occasions, which is an experience to cherish!',
       'Since times immemorial, Indians have offered respects to Snake Gods and worshipped them to attain all the goals in life. The snake Gods are the protectors of planet earth. They are responsible for Health, Wisdom, family development, and spiritual evolution.',
     ],
     closingParagraphs: [
       'The snake Gods, Sri Rahu and Sri Ketu are the two planets in the solar system, renowned for energy and wisdom. Most temples in South India have a special place for the snake Gods and revered with utmost devotion.',
       'Special Worship is offered on Tuesdays, Sundays and auspicious days in the month.',
-      "If you wish to perform a Pooja to the Snake Gods at Sri Naaga Kshethra on your birthday, wedding anniversary, your parent's birthday, children's birthday, on auspicious days, kindly click on this link to book the Pooja online.",
+      "If you wish to perform a Poojas to the Snake Gods at Sri Naaga Kshethra on your birthday, wedding anniversary, your parent's birthday, children's birthday, on auspicious days, kindly click on this link to book the Pooja online.",
     ],
     cardExcerpt:
-      'The sacred Sri Naga Kshethra at the ashram premises in Sreekrishnapuram, Palakkad ...',
+      'On the far eastern side of the ashram is a beautiful temple dedicated to the snake Gods- Sri Rahu and Sri Kethu ...',
   },
   {
     slug: '/sri-shanishwara-temple',
-    title: 'Sri Shanishwara Kshethra',
-    image: '/images/hero-temple.webp',
-    subtitle:
-      'The sacred Sri Shanishwara Kshethra at Om Sharavanabhava Matham, Sreekrishnapuram, Palakkad.',
+    title: 'Sri Shanishwara Temple',
+    image: '/images/sri-shanishwara-temple.webp',
+    subtitle: null,
     paragraphs: [
       'Along the driveway as we approach the admin block onto the left is located the Lord Shaneswara Temple. Unlike other temples, the significance of this place is a Palough tree that is dedicated to Lord Shaneshwara. This very old tree stands a testimonial to Saturn. Special prayers and poojas are offered to Lord Shani regularly, especially on Saturdays.',
     ],
     closingParagraphs: [],
     cardExcerpt:
-      'The sacred Sri Shanishwara Kshethra at Om Sharavanabhava Matham, Sreekrishnapuram, Palakkad ...',
+      'Along the driveway as we approach the admin block onto the left is located the Lord Shaneswara Temple ...',
   },
 ];
