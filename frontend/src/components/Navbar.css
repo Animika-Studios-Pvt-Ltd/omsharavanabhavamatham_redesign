@@ -281,8 +281,11 @@
 
 .navbar-mobile-sublink {
   display: block;
-  padding: 3px 0;
-  font-size: 13px;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  line-height: 1.35;
   color: #6b2121;
   text-decoration: none;
 }
