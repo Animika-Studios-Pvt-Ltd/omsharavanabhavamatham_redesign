@@ -37,3 +37,8 @@ coverage/
 # Misc
 *.local
 .turbo/
+
+# Wrangler
+.wrangler/
+.dev.vars
+.wrangler/state/

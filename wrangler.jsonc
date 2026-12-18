@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "omsharavanabhavamatham-redesign",
+  "compatibility_date": "2026-12-18",
+  "observability": {
+    "enabled": true
+  },
+  // Deploy only the Vite build output — never the whole frontend/ folder
+  // (that would include node_modules and blow the Free plan 20k asset limit).
+  "assets": {
+    "directory": "./frontend/dist",
+    "not_found_handling": "single-page-application"
+  }
+}
