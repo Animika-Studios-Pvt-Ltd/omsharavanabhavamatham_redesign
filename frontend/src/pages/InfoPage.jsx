@@ -7,22 +7,22 @@ import './OmSharvanabhavaMathamPage.css';
 const ACTION_CARDS = [
   {
     title: 'Book a Pooja',
-    image: '/images/book-a-pooja.webp',
+    image: '/images/Book a Pooja.webp',
     href: '/pooja',
   },
   {
     title: 'Donate for a Cause',
-    image: '/images/donate.webp',
+    image: '/images/Donate for a Cause.webp',
     href: '/social-impact',
   },
   {
     title: 'Become a Volunteer',
-    image: '/images/volunteer.webp',
+    image: '/images/Become a Volunteer.webp',
     href: '/become-a-volunteer',
   },
   {
     title: 'Youth Wing',
-    image: '/images/youth-wing.webp',
+    image: '/images/Youth Wing.webp',
     href: '/youth-wing',
   },
 ];

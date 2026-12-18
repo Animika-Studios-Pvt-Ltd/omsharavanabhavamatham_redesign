@@ -1,15 +1,10 @@
 import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
+import { getUpcomingEvents } from '../data/eventsData';
 import './NewsCalendarSection.css';
 
-const NEWS_EVENTS = [
-  { day: '11', month: 'OCT', title: 'Sri Sharavana Baba Jayanthi Mahotsavam 2026' },
-  { day: '16', month: 'OCT', title: 'Skanda Shashti Special Pooja & Abhishekam' },
-  { day: '21', month: 'OCT', title: 'Annadhanam & Vidya Dhaanam Seva Day' },
-  { day: '28', month: 'OCT', title: 'Pournami Special Satsang & Bhajans' },
-  { day: '07', month: 'NOV', title: 'Karthigai Deepam Celebration at Palakkad Ashram' },
-];
+const NEWS_EVENTS = getUpcomingEvents(5);
 
 const WEEKDAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
@@ -58,7 +53,7 @@ export default function NewsCalendarSection() {
           <div className="news-card">
             <ul className="news-list">
               {NEWS_EVENTS.map((item) => (
-                <li key={`${item.day}-${item.month}`} className="news-item">
+                <li key={`${item.date}-${item.title}`} className="news-item">
                   <div className="news-item-left">
                     <div className="news-date-badge">
                       <span className="news-date-day">{item.day}</span>
