@@ -38,12 +38,6 @@ export default function SocialImpactDetailPage({ slug }) {
 
           <section className="matham-intro-section">
             <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
               <h1 className="matham-page-title">{page.heading}</h1>
               <a href="/social-impact" className="matham-mantapam-btn">
                 Donate online

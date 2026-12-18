@@ -28,17 +28,44 @@ const INITIAL_FORM = {
 
 export default function ContactUsPage() {
   const [form, setForm] = useState(INITIAL_FORM);
+  const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
 
   const updateField = (field) => (event) => {
-    setForm((prev) => ({ ...prev, [field]: event.target.value }));
+    const raw = event.target.value;
+    const value = field === 'phone' ? raw.replace(/\D/g, '').slice(0, 10) : raw;
+    setForm((prev) => ({ ...prev, [field]: value }));
+    setErrors((prev) => ({ ...prev, [field]: '' }));
+    if (submitted) setSubmitted(false);
   };
 
   const canSubmit = form.name.trim() && form.email.trim() && form.phone.trim();
 
+  const validateForm = () => {
+    const nextErrors = {};
+    const nameParts = form.name.trim().split(/\s+/).filter(Boolean);
+    if (nameParts.length < 2) {
+      nextErrors.name = 'Please enter both first name and last name (last name is required).';
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (!/^\d{10}$/.test(form.phone.trim())) {
+      nextErrors.phone = 'Phone number must be exactly 10 digits.';
+    }
+    return nextErrors;
+  };
+
   const handleSubmit = (event) => {
     event.preventDefault();
     if (!canSubmit) return;
+    const nextErrors = validateForm();
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      setSubmitted(false);
+      return;
+    }
+    setErrors({});
     setSubmitted(true);
     setForm(INITIAL_FORM);
   };
@@ -116,13 +143,18 @@ export default function ContactUsPage() {
                       <input
                         type="text"
                         name="name"
-                        placeholder="Name*"
+                        placeholder="Name* (First & Last Name)"
                         value={form.name}
                         onChange={updateField('name')}
                         required
                         autoComplete="name"
                       />
                     </label>
+                    {errors.name && (
+                      <p className="enquire-error" role="alert" style={{ color: '#b91c1c', fontSize: '12.5px', margin: '-6px 0 8px' }}>
+                        {errors.name}
+                      </p>
+                    )}
 
                     <label className="enquire-field">
                       <Mail className="enquire-icon" aria-hidden="true" />
@@ -136,19 +168,31 @@ export default function ContactUsPage() {
                         autoComplete="email"
                       />
                     </label>
+                    {errors.email && (
+                      <p className="enquire-error" role="alert" style={{ color: '#b91c1c', fontSize: '12.5px', margin: '-6px 0 8px' }}>
+                        {errors.email}
+                      </p>
+                    )}
 
                     <label className="enquire-field">
                       <Phone className="enquire-icon" aria-hidden="true" />
                       <input
                         type="tel"
                         name="phone"
-                        placeholder="Phone Number*"
+                        placeholder="Phone Number* (10 digits)"
                         value={form.phone}
                         onChange={updateField('phone')}
+                        inputMode="numeric"
+                        maxLength={10}
                         required
                         autoComplete="tel"
                       />
                     </label>
+                    {errors.phone && (
+                      <p className="enquire-error" role="alert" style={{ color: '#b91c1c', fontSize: '12.5px', margin: '-6px 0 8px' }}>
+                        {errors.phone}
+                      </p>
+                    )}
 
                     <label className="enquire-field enquire-field-message">
                       <MessageSquare className="enquire-icon" aria-hidden="true" />
