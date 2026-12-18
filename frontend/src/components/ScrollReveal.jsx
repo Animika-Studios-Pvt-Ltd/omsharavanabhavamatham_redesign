@@ -12,6 +12,7 @@ export default function ScrollReveal({
   threshold = 0.2,
   rootMargin = '0px 0px -8% 0px',
   once = true,
+  ...rest
 }) {
   const ref = useRef(null);
   const [inView, setInView] = useState(false);
@@ -45,6 +46,7 @@ export default function ScrollReveal({
     <Tag
       ref={ref}
       className={`scroll-reveal${inView ? ' is-in-view' : ''}${className ? ` ${className}` : ''}`}
+      {...rest}
     >
       {children}
     </Tag>

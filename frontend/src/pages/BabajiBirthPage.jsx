@@ -4,6 +4,7 @@ import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
 import MediaAudioPlay from '../components/MediaAudioPlay';
+import ScrollReveal from '../components/ScrollReveal';
 import { BABAJI_PAGES } from '../data/babajiData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
@@ -100,14 +101,23 @@ export default function BabajiBirthPage() {
           {lifeSections.map((section, sectionIndex) => {
             const sectionId = sectionIdFromSlug(section.slug);
             const HeadingTag = sectionIndex === 0 ? 'h1' : 'h2';
+            const imageOnRight = sectionIndex % 2 === 1;
+            const imageFrom = imageOnRight ? 'is-from-right' : 'is-from-left';
+            const textFrom = imageOnRight ? 'is-from-left' : 'is-from-right';
+
             return (
-              <section
+              <ScrollReveal
                 key={section.slug}
+                as="section"
                 id={sectionId}
                 className="matham-intro-section babaji-life-section"
                 aria-labelledby={`${sectionId}-heading`}
+                threshold={0.18}
               >
-                <div className="matham-heading-wrap">
+                <div
+                  className="matham-heading-wrap reveal-item"
+                  style={{ '--reveal-delay': '0ms' }}
+                >
                   <img
                     src="/images/motif-1.webp"
                     alt=""
@@ -123,33 +133,44 @@ export default function BabajiBirthPage() {
                 </div>
 
                 <div
-                  className={`matham-intro-flow${sectionIndex % 2 === 1 ? ' is-image-right' : ''}`}
+                  className={`matham-intro-flow${imageOnRight ? ' is-image-right' : ''}`}
                 >
-                  <div className="matham-intro-image-wrap">
+                  <div
+                    className={`matham-intro-image-wrap reveal-item ${imageFrom}`}
+                    style={{ '--reveal-delay': '120ms' }}
+                  >
                     <img
                       src={section.image}
                       alt={section.title}
                       className="matham-intro-image"
                     />
                   </div>
-                  <div className="matham-intro-text">
+                  <div
+                    className={`matham-intro-text reveal-item ${textFrom}`}
+                    style={{ '--reveal-delay': '280ms' }}
+                  >
                     {section.paragraphs.map((text, idx) => (
                       <p key={idx}>{text}</p>
                     ))}
                   </div>
                 </div>
-              </section>
+              </ScrollReveal>
             );
           })}
 
           <ActionCardsSection />
 
-          <section
+          <ScrollReveal
+            as="section"
             className="matham-media-section"
             aria-label="Babaji's Divine Voice and Videos"
+            threshold={0.15}
           >
             <div className="row">
-              <div className="col-12 col-md-6 media-col">
+              <div
+                className="col-12 col-md-6 media-col reveal-item is-from-left"
+                style={{ '--reveal-delay': '0ms' }}
+              >
                 <h2 className="media-heading">BABAJI&apos;S DIVINE VOICE</h2>
                 <div className="media-voice-card">
                   {AUDIO_ITEMS.map((audio) => (
@@ -171,7 +192,10 @@ export default function BabajiBirthPage() {
                 </div>
               </div>
 
-              <div className="col-12 col-md-6 media-col">
+              <div
+                className="col-12 col-md-6 media-col reveal-item is-from-right"
+                style={{ '--reveal-delay': '220ms' }}
+              >
                 <h2 className="media-heading">BABAJI&apos;S VIDEOS</h2>
                 <a
                   href="https://www.youtube.com/@sharavanababa/videos"
@@ -196,7 +220,7 @@ export default function BabajiBirthPage() {
                 </a>
               </div>
             </div>
-          </section>
+          </ScrollReveal>
 
         </div>
       </main>

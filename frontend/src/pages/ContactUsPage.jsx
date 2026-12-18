@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { User, Mail, Phone, MessageSquare } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { User, Mail, Phone, MessageSquare, X } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import './OmSharvanabhavaMathamPage.css';
@@ -36,12 +36,27 @@ export default function ContactUsPage() {
   const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
+  const closeSuccessPopup = () => setSubmitted(false);
+
+  useEffect(() => {
+    if (!submitted) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') closeSuccessPopup();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [submitted]);
+
   const updateField = (field) => (event) => {
     const raw = event.target.value;
     const value = field === 'phone' ? raw.replace(/\D/g, '').slice(0, 10) : raw;
     setForm((prev) => ({ ...prev, [field]: value }));
     setErrors((prev) => ({ ...prev, [field]: '' }));
-    if (submitted) setSubmitted(false);
   };
 
   const canSubmit = form.name.trim() && form.email.trim() && form.phone.trim();
@@ -155,12 +170,6 @@ export default function ContactUsPage() {
                 <div className="enquire-form-wrap">
                   <h2 className="enquire-title">ENQUIRE NOW</h2>
 
-                  {submitted ? (
-                    <p className="enquire-success" role="status">
-                      Thank you. Your enquiry has been received. We will respond within 24 hours.
-                    </p>
-                  ) : null}
-
                   <form className="enquire-form" onSubmit={handleSubmit} noValidate>
                     <label className="enquire-field">
                       <User className="enquire-icon" aria-hidden="true" />
@@ -251,6 +260,46 @@ export default function ContactUsPage() {
       </main>
 
       <Footer />
+
+      {submitted ? (
+        <div
+          className="enquire-popup-backdrop"
+          role="presentation"
+          onClick={closeSuccessPopup}
+        >
+          <div
+            className="enquire-popup"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="enquire-success-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="enquire-popup-close"
+              aria-label="Close"
+              onClick={closeSuccessPopup}
+            >
+              <X size={20} />
+            </button>
+            <h2 id="enquire-success-title" className="enquire-popup-title">
+              Enquiry Received
+            </h2>
+            <p className="enquire-popup-message">
+              Thank you. Your enquiry has been received. We will respond within 24 hours.
+            </p>
+            <div className="enquire-popup-actions">
+              <button
+                type="button"
+                className="enquire-popup-ok"
+                onClick={closeSuccessPopup}
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

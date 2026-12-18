@@ -3,7 +3,14 @@ import { Play, Download } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
-import { MATHAM_PAGES, MATHAM_OVERVIEW_SLUGS } from '../data/mathamData';
+import ScrollReveal from '../components/ScrollReveal';
+import {
+  MATHAM_PAGES,
+  MATHAM_OVERVIEW_SLUGS,
+  MATHAM_FACILITIES_SLUGS,
+  FACILITIES_CANONICAL,
+  FACILITIES_PAGE_META,
+} from '../data/mathamData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
 
@@ -13,78 +20,137 @@ const sectionIdFromSlug = (slug) => slug.replace(/^\//, '');
 
 export default function OmSharvanabhavaMathamPage({ slug }) {
   const isOverviewPage = MATHAM_OVERVIEW_SLUGS.includes(slug);
-  const facilityPages = MATHAM_PAGES.filter(
-    (page) => !MATHAM_OVERVIEW_SLUGS.includes(page.slug),
-  );
+  const isFacilitiesPage =
+    slug === FACILITIES_CANONICAL || MATHAM_FACILITIES_SLUGS.includes(slug);
 
   const overviewSections = MATHAM_OVERVIEW_SLUGS.map((overviewSlug) =>
     MATHAM_PAGES.find((page) => page.slug === overviewSlug),
   ).filter(Boolean);
 
+  const facilitiesSections = MATHAM_FACILITIES_SLUGS.map((facilitySlug) =>
+    MATHAM_PAGES.find((page) => page.slug === facilitySlug),
+  ).filter(Boolean);
+
+  const standalonePages = MATHAM_PAGES.filter(
+    (page) =>
+      !MATHAM_OVERVIEW_SLUGS.includes(page.slug) &&
+      !MATHAM_FACILITIES_SLUGS.includes(page.slug),
+  );
+
   const index = MATHAM_PAGES.findIndex((page) => page.slug === slug);
   const currentIndex = index >= 0 ? index : 0;
-  const page = MATHAM_PAGES[currentIndex];
+  const page = isFacilitiesPage
+    ? FACILITIES_PAGE_META
+    : MATHAM_PAGES[currentIndex];
 
-  const relatedSource = facilityPages;
+  const relatedSource = [...standalonePages, FACILITIES_PAGE_META];
   const relatedIndex = Math.max(
     0,
-    relatedSource.findIndex((item) => item.slug === slug),
+    relatedSource.findIndex((item) => item.slug === (isFacilitiesPage ? FACILITIES_CANONICAL : slug)),
   );
-  const nextPages = isOverviewPage
-    ? relatedSource.slice(0, 2)
-    : [
-        relatedSource[(relatedIndex + 1) % relatedSource.length],
-        relatedSource[(relatedIndex + 2) % relatedSource.length],
-      ];
+  const nextPages =
+    isOverviewPage || isFacilitiesPage
+      ? relatedSource
+          .filter((item) => item.slug !== (isFacilitiesPage ? FACILITIES_CANONICAL : OVERVIEW_CANONICAL))
+          .slice(0, 2)
+      : [
+          relatedSource[(relatedIndex + 1) % relatedSource.length],
+          relatedSource[(relatedIndex + 2) % relatedSource.length],
+        ];
 
   useEffect(() => {
-    if (!isOverviewPage) return undefined;
+    if (isOverviewPage) {
+      const fromPath = {
+        '/history': 'history',
+        '/founder': 'founder',
+        '/vision': 'vision',
+      };
+      const hash =
+        window.location.hash.replace(/^#/, '') ||
+        fromPath[window.location.pathname] ||
+        '';
 
-    const fromPath = {
-      '/history': 'history',
-      '/founder': 'founder',
-      '/vision': 'vision',
-    };
-    const hash =
-      window.location.hash.replace(/^#/, '') ||
-      fromPath[window.location.pathname] ||
-      '';
+      if (
+        fromPath[window.location.pathname] &&
+        window.location.pathname !== OVERVIEW_CANONICAL
+      ) {
+        window.history.replaceState(
+          {},
+          '',
+          `${OVERVIEW_CANONICAL}#${fromPath[window.location.pathname]}`,
+        );
+      }
 
-    if (
-      fromPath[window.location.pathname] &&
-      window.location.pathname !== OVERVIEW_CANONICAL
-    ) {
-      window.history.replaceState(
-        {},
-        '',
-        `${OVERVIEW_CANONICAL}#${fromPath[window.location.pathname]}`,
-      );
+      if (!hash) return undefined;
+
+      const timer = window.setTimeout(() => {
+        const target = document.getElementById(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
+
+      return () => window.clearTimeout(timer);
     }
 
-    if (!hash) return undefined;
+    if (isFacilitiesPage) {
+      const fromPath = Object.fromEntries(
+        MATHAM_FACILITIES_SLUGS.map((facilitySlug) => [
+          facilitySlug,
+          sectionIdFromSlug(facilitySlug),
+        ]),
+      );
+      const hash =
+        window.location.hash.replace(/^#/, '') ||
+        fromPath[window.location.pathname] ||
+        '';
 
-    const timer = window.setTimeout(() => {
-      const target = document.getElementById(hash);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (
+        MATHAM_FACILITIES_SLUGS.includes(window.location.pathname) &&
+        window.location.pathname !== FACILITIES_CANONICAL
+      ) {
+        window.history.replaceState(
+          {},
+          '',
+          `${FACILITIES_CANONICAL}#${fromPath[window.location.pathname]}`,
+        );
       }
-    }, 80);
 
-    return () => window.clearTimeout(timer);
-  }, [isOverviewPage, slug]);
+      if (!hash) return undefined;
 
-  const renderSection = (section, sectionIndex) => {
+      const timer = window.setTimeout(() => {
+        const target = document.getElementById(hash);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 80);
+
+      return () => window.clearTimeout(timer);
+    }
+
+    return undefined;
+  }, [isOverviewPage, isFacilitiesPage, slug]);
+
+  const renderSection = (section, sectionIndex, { forceH2 = false } = {}) => {
     const sectionId = sectionIdFromSlug(section.slug);
-    const HeadingTag = sectionIndex === 0 ? 'h1' : 'h2';
+    const HeadingTag = !forceH2 && sectionIndex === 0 ? 'h1' : 'h2';
+    const imageOnRight = sectionIndex % 2 === 1;
+    const imageFrom = imageOnRight ? 'is-from-right' : 'is-from-left';
+    const textFrom = imageOnRight ? 'is-from-left' : 'is-from-right';
 
     return (
-      <section
+      <ScrollReveal
         key={section.slug}
+        as="section"
         id={sectionId}
         className="matham-intro-section babaji-life-section"
         aria-labelledby={`${sectionId}-heading`}
+        threshold={0.18}
       >
-        <div className="matham-heading-wrap">
+        <div
+          className="matham-heading-wrap reveal-item"
+          style={{ '--reveal-delay': '0ms' }}
+        >
           <img
             src="/images/motif-1.webp"
             alt=""
@@ -97,9 +163,12 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
         </div>
 
         <div
-          className={`matham-intro-flow${sectionIndex % 2 === 1 ? ' is-image-right' : ''}`}
+          className={`matham-intro-flow${imageOnRight ? ' is-image-right' : ''}`}
         >
-          <div className="matham-intro-image-wrap">
+          <div
+            className={`matham-intro-image-wrap reveal-item ${imageFrom}`}
+            style={{ '--reveal-delay': '120ms' }}
+          >
             <img
               src={section.image}
               alt={section.title}
@@ -107,7 +176,8 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
             />
           </div>
           <div
-            className={`matham-intro-text${section.listStyle ? ' matham-intro-list' : ''}`}
+            className={`matham-intro-text reveal-item ${textFrom}${section.listStyle ? ' matham-intro-list' : ''}`}
+            style={{ '--reveal-delay': '280ms' }}
           >
             {section.listStyle ? (
               <ul>
@@ -120,16 +190,22 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
             )}
           </div>
         </div>
-      </section>
+      </ScrollReveal>
     );
   };
+
+  const pageTitle = isFacilitiesPage
+    ? FACILITIES_PAGE_META.title
+    : isOverviewPage
+      ? overviewSections[0]?.title
+      : page.title;
 
   return (
     <div className="app-container">
       <main>
         <HeroSection
           bannerSrc="/images/inner-page-banner-1.webp?v=3"
-          bannerAlt={isOverviewPage ? overviewSections[0]?.title : page.title}
+          bannerAlt={pageTitle}
           useCurveMask
         />
 
@@ -141,23 +217,45 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
             <span className="matham-breadcrumb-sep">&gt;</span>
             <span>Matham</span>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span className="matham-breadcrumb-current">
-              {isOverviewPage ? overviewSections[0]?.title : page.title}
-            </span>
+            <span className="matham-breadcrumb-current">{pageTitle}</span>
           </nav>
+
+          {isFacilitiesPage && (
+            <div className="matham-heading-wrap">
+              <img
+                src="/images/motif-1.webp"
+                alt=""
+                aria-hidden="true"
+                className="matham-heading-motif"
+              />
+              <h1 className="matham-page-title">{FACILITIES_PAGE_META.heading}</h1>
+            </div>
+          )}
 
           {isOverviewPage
             ? overviewSections.map((section, sectionIndex) =>
                 renderSection(section, sectionIndex),
               )
-            : renderSection(page, 0)}
+            : isFacilitiesPage
+              ? facilitiesSections.map((section, sectionIndex) =>
+                  renderSection(section, sectionIndex, { forceH2: true }),
+                )
+              : renderSection(page, 0)}
 
           <ActionCardsSection />
 
           {isOverviewPage && (
-            <section className="matham-media-section" aria-label="Chanting and Downloads">
+            <ScrollReveal
+              as="section"
+              className="matham-media-section"
+              aria-label="Chanting and Downloads"
+              threshold={0.15}
+            >
               <div className="row">
-                <div className="col-12 col-md-8 media-banner-col">
+                <div
+                  className="col-12 col-md-8 media-banner-col reveal-item is-from-left"
+                  style={{ '--reveal-delay': '80ms' }}
+                >
                   <a
                     href="https://www.youtube.com/watch?v=PdvxsNypr_w"
                     className="media-banner-link"
@@ -190,7 +288,10 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
                     </span>
                   </a>
                 </div>
-                <div className="col-12 col-md-4 media-banner-col">
+                <div
+                  className="col-12 col-md-4 media-banner-col reveal-item is-from-right"
+                  style={{ '--reveal-delay': '200ms' }}
+                >
                   <a
                     href="/downloads/sri-sharavana-baba-ashtothram.pdf"
                     className="media-banner-link media-banner-download"
@@ -216,13 +317,22 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
                   </a>
                 </div>
               </div>
-            </section>
+            </ScrollReveal>
           )}
 
-          <section className="matham-mantapam-section" aria-label="Related Matham pages">
+          <ScrollReveal
+            as="section"
+            className="matham-mantapam-section"
+            aria-label="Related Matham pages"
+            threshold={0.15}
+          >
             <div className="row">
-              {nextPages.map((item) => (
-                <div key={item.slug} className="col-12 col-xl-6">
+              {nextPages.map((item, cardIndex) => (
+                <div
+                  key={item.slug}
+                  className={`col-12 col-xl-6 reveal-item ${cardIndex % 2 === 0 ? 'is-from-left' : 'is-from-right'}`}
+                  style={{ '--reveal-delay': `${120 + cardIndex * 140}ms` }}
+                >
                   <article className="matham-mantapam-card">
                     <h2 className="matham-mantapam-title">{item.title}</h2>
                     <div className="matham-mantapam-img-wrap">
@@ -234,13 +344,14 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
                     </div>
                     <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
                     <a href={item.slug} className="matham-mantapam-btn">
-                      Read More
+                      <span className="matham-mantapam-btn-fill" aria-hidden="true" />
+                      <span className="matham-mantapam-btn-label">Read More</span>
                     </a>
                   </article>
                 </div>
               ))}
             </div>
-          </section>
+          </ScrollReveal>
         </div>
       </main>
 

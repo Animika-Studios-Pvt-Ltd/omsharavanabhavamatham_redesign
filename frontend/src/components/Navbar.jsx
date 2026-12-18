@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { TEMPLES_LIST } from '../data/templesData';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
-import { MATHAM_PAGES } from '../data/mathamData';
+import {
+  MATHAM_PAGES,
+  MATHAM_FACILITIES_SLUGS,
+  FACILITIES_CANONICAL,
+} from '../data/mathamData';
 import './Navbar.css';
 
 /* Same menu on home + temples: logo is the home control (no HOME link). */
@@ -23,11 +27,7 @@ const NAV_LINKS = [
       { label: 'Sri Saraswathi Mantapam', href: '/sri-saraswathi-mantapam' },
       { label: 'Sri Lakshmi Mantapam', href: '/sri-lakshmi-mantapam' },
       { label: 'Satchitanandam Hall', href: '/satchitanandam-hall' },
-      { label: 'Guest Houses', href: '/guest-houses' },
-      { label: 'Kitchen & Dining Hall', href: '/kitchen-dining-hall' },
-      { label: 'Admin Block', href: '/admin-block' },
-      { label: 'Cloak Room', href: '/cloak-room' },
-      { label: 'Parking', href: '/parking' },
+      { label: 'Facilities', href: FACILITIES_CANONICAL },
     ],
   },
   {
@@ -59,7 +59,10 @@ export default function Navbar() {
   const pathname = window.location.pathname;
   const onHome = pathname === '/';
   const onTemplePage = TEMPLES_LIST.some((temple) => temple.slug === pathname);
-  const onMathamPage = MATHAM_PAGES.some((page) => page.slug === pathname);
+  const onMathamPage =
+    pathname === FACILITIES_CANONICAL ||
+    MATHAM_FACILITIES_SLUGS.includes(pathname) ||
+    MATHAM_PAGES.some((page) => page.slug === pathname);
   const onSocialImpactPage =
     pathname === '/social-impact' ||
     SOCIAL_IMPACT_PAGES.some((page) => page.slug === pathname);

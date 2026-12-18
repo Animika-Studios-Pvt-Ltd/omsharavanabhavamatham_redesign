@@ -104,7 +104,7 @@ export default function HowToGetHereSection() {
           </div>
 
           <div className="how-to-get-btn-wrapper">
-            <a href="#directions" className="btn how-to-get-btn">
+            <a href="/contact-us" className="how-to-get-btn">
               Read More
             </a>
           </div>

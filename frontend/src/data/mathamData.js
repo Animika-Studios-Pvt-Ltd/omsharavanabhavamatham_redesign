@@ -6,6 +6,26 @@ export const MATHAM_OVERVIEW_SLUGS = [
   '/vision',
 ];
 
+/** Facility sections merged onto one Facilities page */
+export const MATHAM_FACILITIES_SLUGS = [
+  '/guest-houses',
+  '/kitchen-dining-hall',
+  '/admin-block',
+  '/cloak-room',
+  '/parking',
+];
+
+export const FACILITIES_CANONICAL = '/facilities';
+
+export const FACILITIES_PAGE_META = {
+  slug: FACILITIES_CANONICAL,
+  title: 'Facilities',
+  heading: 'FACILITIES',
+  image: '/images/guest-houses.webp',
+  cardExcerpt:
+    'Guest houses, kitchen & dining hall, admin block, cloak room and parking amenities at the Ashram ...',
+};
+
 export const MATHAM_PAGES = [
   {
     slug: '/om-sharvanababa-matham',

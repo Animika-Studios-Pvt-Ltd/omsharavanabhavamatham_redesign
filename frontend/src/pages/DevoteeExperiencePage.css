@@ -24,17 +24,16 @@
   border: none;
   text-align: left;
   cursor: pointer;
-  /* Closed rows stay B&W until opened */
-  color: #555555;
+  color: #6b2b1a;
   font-family: 'Roboto', sans-serif;
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 21px;
+  font-weight: 500;
   line-height: 1.45;
   transition: color 0.25s ease;
 }
 
 .devotee-accordion-header:hover {
-  color: #222222;
+  color: #8a3a24;
 }
 
 .devotee-accordion-item.is-open .devotee-accordion-header,
@@ -48,7 +47,7 @@
 
 .devotee-accordion-icon {
   flex-shrink: 0;
-  color: #777777;
+  color: #6b2b1a;
   display: inline-flex;
   align-items: center;
   transition: transform 0.35s ease, color 0.25s ease;
@@ -114,7 +113,8 @@
   }
 
   .devotee-accordion-header {
-    font-size: 13.5px;
+    font-size: 16px;
+    font-weight: 500;
     gap: 10px;
   }
 }

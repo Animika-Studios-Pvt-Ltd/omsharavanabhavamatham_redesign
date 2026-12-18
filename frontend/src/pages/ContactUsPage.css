@@ -85,6 +85,157 @@
   color: #0e7a7e;
 }
 
+.enquire-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(0 0 0 / 0.45);
+  animation: enquire-popup-fade 0.25s ease;
+}
+
+.enquire-popup {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 32px 28px 28px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #d8ecee;
+  box-shadow: 0 22px 56px rgb(0 0 0 / 0.24);
+  text-align: center;
+  animation: enquire-popup-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.enquire-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #0e7a7e;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.enquire-popup-close:hover {
+  background: #f0fafb;
+  color: #890315;
+}
+
+.enquire-popup-title {
+  margin: 0 0 14px;
+  padding: 0 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #890315;
+  line-height: 1.25;
+}
+
+.enquire-popup-message {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f0fafb;
+  border: 1px solid #b8e0e2;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #0e7a7e;
+  text-align: left;
+}
+
+.enquire-popup-actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* Solid maroon ticket ends — same shape as Babaji Read More */
+.enquire-popup-ok {
+  --btn-bg: #890315;
+  --btn-cap: 18px;
+  position: relative;
+  display: inline-block;
+  margin: 0 var(--btn-cap);
+  border: 0;
+  border-radius: 0;
+  padding: 10px 34px;
+  background-color: var(--btn-bg);
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.enquire-popup-ok::before,
+.enquire-popup-ok::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--btn-cap) + 1px);
+  background-color: inherit;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.enquire-popup-ok::before {
+  right: 100%;
+  margin-right: -1px;
+}
+
+.enquire-popup-ok::after {
+  left: 100%;
+  margin-left: -1px;
+  transform: scaleX(-1);
+}
+
+.enquire-popup-ok:hover {
+  --btn-bg: #6b0210;
+  background-color: var(--btn-bg);
+  color: #ffffff;
+}
+
+.enquire-popup-ok:focus-visible {
+  outline: 2px solid #890315;
+  outline-offset: 4px;
+}
+
+@keyframes enquire-popup-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes enquire-popup-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .enquire-form {
   display: flex;
   flex-direction: column;
@@ -143,33 +294,66 @@
   min-height: 88px;
 }
 
+/* Ticket ends — matches Babaji / popup OK button */
 .enquire-submit {
+  --btn-bg: #c8c8c8;
+  --btn-cap: 18px;
   align-self: flex-start;
-  margin-top: 6px;
+  position: relative;
+  display: inline-block;
+  margin: 6px var(--btn-cap) 0;
   border: 0;
-  border-radius: 999px;
-  padding: 12px 28px;
-  background: #c8c8c8;
-  color: #fff;
+  border-radius: 0;
+  padding: 11px 32px;
+  background-color: var(--btn-bg);
+  color: #ffffff;
   font-family: 'Roboto', sans-serif;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 400;
   letter-spacing: 0.02em;
+  line-height: 1.3;
   cursor: not-allowed;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 160ms ease;
+}
+
+.enquire-submit::before,
+.enquire-submit::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--btn-cap) + 1px);
+  background-color: inherit;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.enquire-submit::before {
+  right: 100%;
+  margin-right: -1px;
+}
+
+.enquire-submit::after {
+  left: 100%;
+  margin-left: -1px;
+  transform: scaleX(-1);
 }
 
 .enquire-submit:enabled {
-  background: #890315;
+  --btn-bg: #890315;
+  background-color: var(--btn-bg);
   cursor: pointer;
 }
 
 .enquire-submit:enabled:hover {
-  background: #6e0211;
+  --btn-bg: #6b0210;
+  background-color: var(--btn-bg);
+  color: #ffffff;
 }
 
-.enquire-submit:enabled:active {
-  transform: translateY(1px);
+.enquire-submit:enabled:focus-visible {
+  outline: 2px solid #890315;
+  outline-offset: 4px;
 }
 
 @media (max-width: 767.98px) {

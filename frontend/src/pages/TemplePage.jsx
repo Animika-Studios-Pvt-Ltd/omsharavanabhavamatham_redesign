@@ -47,7 +47,8 @@ export default function TemplePage({ slug }) {
                 <p className="matham-intro-text matham-intro-subtitle">{temple.subtitle}</p>
               ) : null}
               <a href="/pooja" className="matham-mantapam-btn">
-                Book a pooja online
+                <span className="matham-mantapam-btn-fill" aria-hidden="true" />
+                <span className="matham-mantapam-btn-label">Book a pooja online</span>
               </a>
             </div>
 
@@ -87,7 +88,8 @@ export default function TemplePage({ slug }) {
                     </div>
                     <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
                     <a href={item.slug} className="matham-mantapam-btn">
-                      Read More
+                      <span className="matham-mantapam-btn-fill" aria-hidden="true" />
+                      <span className="matham-mantapam-btn-label">Read More</span>
                     </a>
                   </article>
                 </div>

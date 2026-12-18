@@ -136,7 +136,7 @@
 
 .hero-motif-img {
   display: block;
-  width: min(280px, 32vw);
+  width: min(230px, 26vw);
   height: auto;
   filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
 }
@@ -202,7 +202,7 @@
   }
 
   .hero-motif-img {
-    width: min(200px, 26vw);
+    width: min(168px, 22vw);
   }
 }
 
@@ -226,7 +226,7 @@
   }
 
   .hero-motif-img {
-    width: min(150px, 22vw);
+    width: min(128px, 19vw);
   }
 }
 
@@ -258,7 +258,7 @@
   }
 
   .hero-motif-img {
-    width: min(120px, 28vw);
+    width: min(100px, 24vw);
   }
 }
 
@@ -302,7 +302,7 @@
   }
 
   .hero-motif-img {
-    width: min(100px, 30vw);
+    width: min(86px, 26vw);
   }
 }
 
@@ -324,6 +324,6 @@
   }
 
   .hero-motif-img {
-    width: min(88px, 32vw);
+    width: min(76px, 28vw);
   }
 }

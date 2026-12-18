@@ -22,7 +22,11 @@ import BecomeVolunteerPage from './pages/BecomeVolunteerPage';
 import { SOCIAL_IMPACT_PAGES } from './data/socialImpactData';
 import { TEMPLES_LIST } from './data/templesData';
 import { BABAJI_PAGES } from './data/babajiData';
-import { MATHAM_PAGES } from './data/mathamData';
+import {
+  MATHAM_PAGES,
+  MATHAM_FACILITIES_SLUGS,
+  FACILITIES_CANONICAL,
+} from './data/mathamData';
 import './App.css';
 
 export default function App() {
@@ -35,8 +39,12 @@ export default function App() {
   }, []);
 
   /* Matham overview + History / Founder / Vision share one merged page;
-     other Matham facility pages keep their own slug */
-  if (MATHAM_PAGES.some((page) => page.slug === pathname)) {
+     Guest Houses / Kitchen / Admin / Cloak / Parking share Facilities */
+  if (
+    pathname === FACILITIES_CANONICAL ||
+    MATHAM_FACILITIES_SLUGS.includes(pathname) ||
+    MATHAM_PAGES.some((page) => page.slug === pathname)
+  ) {
     return <OmSharvanabhavaMathamPage slug={pathname} />;
   }
 

@@ -40,7 +40,8 @@ export default function SocialImpactDetailPage({ slug }) {
             <div className="matham-heading-wrap">
               <h1 className="matham-page-title">{page.heading}</h1>
               <a href="/social-impact" className="matham-mantapam-btn">
-                Donate online
+                <span className="matham-mantapam-btn-fill" aria-hidden="true" />
+                <span className="matham-mantapam-btn-label">Donate online</span>
               </a>
             </div>
 
@@ -76,7 +77,8 @@ export default function SocialImpactDetailPage({ slug }) {
                       {item.paragraphs[0]?.length > 140 ? '...' : ''}
                     </p>
                     <a href={item.slug} className="matham-mantapam-btn">
-                      Read More
+                      <span className="matham-mantapam-btn-fill" aria-hidden="true" />
+                      <span className="matham-mantapam-btn-label">Read More</span>
                     </a>
                   </article>
                 </div>

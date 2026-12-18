@@ -428,24 +428,44 @@
   width: 100%;
 }
 
-/* Ticket / ribbon shape — concave side cutouts */
+/* Ticket / ribbon — yellow with maroon fill (matches home Read More) */
 .matham-mantapam-btn {
   --btn-cap: 18px;
+  --btn-bg: #f7c750;
+  --btn-fill: #890315;
+  --btn-text: #860615;
   position: relative;
+  z-index: 0;
   display: inline-block;
   margin: 10px var(--btn-cap) 0;
   border: none;
   border-radius: 0;
-  background-color: #9e622b;
+  background-color: var(--btn-bg);
   padding: 11px 32px;
   font-family: 'Roboto', sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.3;
-  color: #ffffff;
+  color: var(--btn-text);
   text-decoration: none;
   box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
-  transition: background-color 150ms ease, transform 150ms ease;
+  transition: color 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.matham-mantapam-btn-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--btn-fill);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.matham-mantapam-btn-label {
+  position: relative;
+  z-index: 1;
 }
 
 .matham-mantapam-btn::before,
@@ -454,8 +474,10 @@
   position: absolute;
   top: 0;
   bottom: 0;
+  z-index: 0;
   width: calc(var(--btn-cap) + 1px);
-  background-color: inherit;
+  background-color: var(--btn-bg);
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21 42' preserveAspectRatio='none'%3E%3Cpath d='M21 0H20C20 12 12 21 0 21C12 21 20 30 20 42H21Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
@@ -471,9 +493,23 @@
   transform: scaleX(-1);
 }
 
-.matham-mantapam-btn:hover {
-  background-color: #7b2d1f;
+.matham-mantapam-btn:hover,
+.matham-mantapam-btn:focus-visible {
+  color: #ffffff;
   transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(137 3 21 / 0.28);
+}
+
+.matham-mantapam-btn:hover .matham-mantapam-btn-fill,
+.matham-mantapam-btn:focus-visible .matham-mantapam-btn-fill {
+  transform: scaleY(1);
+}
+
+.matham-mantapam-btn:hover::before,
+.matham-mantapam-btn:hover::after,
+.matham-mantapam-btn:focus-visible::before,
+.matham-mantapam-btn:focus-visible::after {
+  background-color: var(--btn-fill);
 }
 
 /* —— Responsive (aligned with home: 991 / 767 / 480) —— */
@@ -905,13 +941,11 @@
   }
 }
 
-.matham-action-btn,
-.matham-mantapam-btn {
+.matham-action-btn {
   transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.matham-action-btn:hover,
-.matham-mantapam-btn:hover {
+.matham-action-btn:hover {
   background-color: #8b1307;
   color: #fff;
   box-shadow: 0 6px 16px rgb(139 19 7 / 0.28);
