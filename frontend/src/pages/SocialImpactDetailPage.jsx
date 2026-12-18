@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import PaymentModal from '../components/PaymentModal';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
 import './OmSharvanabhavaMathamPage.css';
 
@@ -13,6 +14,20 @@ export default function SocialImpactDetailPage({ slug }) {
     SOCIAL_IMPACT_PAGES[(currentIndex + 1) % SOCIAL_IMPACT_PAGES.length],
     SOCIAL_IMPACT_PAGES[(currentIndex + 2) % SOCIAL_IMPACT_PAGES.length],
   ];
+
+  const [donateItem, setDonateItem] = useState(null);
+
+  const openDonate = () => {
+    setDonateItem({
+      title: page.title,
+      subtitle: 'Social Impact',
+      amount: null,
+    });
+  };
+
+  const closeDonate = useCallback(() => {
+    setDonateItem(null);
+  }, []);
 
   return (
     <div className="app-container">
@@ -39,10 +54,10 @@ export default function SocialImpactDetailPage({ slug }) {
           <section className="matham-intro-section">
             <div className="matham-heading-wrap">
               <h1 className="matham-page-title">{page.heading}</h1>
-              <a href="/social-impact" className="matham-mantapam-btn">
+              <button type="button" className="matham-mantapam-btn" onClick={openDonate}>
                 <span className="matham-mantapam-btn-fill" aria-hidden="true" />
                 <span className="matham-mantapam-btn-label">Donate online</span>
-              </a>
+              </button>
             </div>
 
             <div className="matham-intro-flow">
@@ -89,6 +104,8 @@ export default function SocialImpactDetailPage({ slug }) {
       </main>
 
       <Footer />
+
+      <PaymentModal item={donateItem} mode="donate" onClose={closeDonate} />
     </div>
   );
 }

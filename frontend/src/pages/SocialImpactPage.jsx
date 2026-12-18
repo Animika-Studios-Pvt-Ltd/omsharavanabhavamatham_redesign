@@ -1,11 +1,26 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import PaymentModal from '../components/PaymentModal';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
 import './OmSharvanabhavaMathamPage.css';
 import './PoojaPage.css';
 
 export default function SocialImpactPage() {
+  const [donateItem, setDonateItem] = useState(null);
+
+  const openDonate = (card) => {
+    setDonateItem({
+      title: card.title,
+      subtitle: 'Social Impact',
+      amount: null,
+    });
+  };
+
+  const closeDonate = useCallback(() => {
+    setDonateItem(null);
+  }, []);
+
   return (
     <div className="app-container">
       <main>
@@ -54,9 +69,13 @@ export default function SocialImpactPage() {
                     </div>
                     <h2 className="pooja-card-title">{card.title}</h2>
                     <div className="pooja-card-actions">
-                      <a href={card.slug} className="pooja-btn pooja-btn-primary">
+                      <button
+                        type="button"
+                        className="pooja-btn pooja-btn-primary"
+                        onClick={() => openDonate(card)}
+                      >
                         Donate
-                      </a>
+                      </button>
                       <a href={card.slug} className="pooja-btn pooja-btn-outline">
                         Read More
                       </a>
@@ -70,6 +89,8 @@ export default function SocialImpactPage() {
       </main>
 
       <Footer />
+
+      <PaymentModal item={donateItem} mode="donate" onClose={closeDonate} />
     </div>
   );
 }

@@ -95,26 +95,9 @@
   transition: color 150ms ease;
 }
 
-.navbar-home-link {
-  padding: 6px;
-}
-
-.navbar-home-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  stroke-width: 2.1;
-}
-
 .navbar-item:hover > .navbar-link,
 .navbar-item:focus-within > .navbar-link {
   color: #1aa8b0;
-}
-
-.navbar-mobile-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
 }
 
 .navbar-caret {

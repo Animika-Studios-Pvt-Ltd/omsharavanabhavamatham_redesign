@@ -1,0 +1,351 @@
+/* Payment popup — fixed overlay, no layout shift */
+.pooja-pay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgb(28 12 8 / 0.52);
+  animation: pooja-pay-fade 0.22s ease;
+}
+
+.pooja-pay-modal {
+  --pay-maroon: #890315;
+  --pay-maroon-deep: #6e0211;
+  --pay-ink: #2a1a12;
+  --pay-muted: #6b5348;
+  --pay-border: #e6d7c8;
+  --pay-cream: #fbf6f0;
+  --pay-surface: #ffffff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 480px);
+  max-height: min(92vh, 740px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--pay-cream);
+  border: 1px solid rgb(137 3 21 / 0.12);
+  box-shadow: 0 24px 64px rgb(40 12 8 / 0.32);
+  animation: pooja-pay-rise 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.pooja-pay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 14px 14px 18px;
+  background:
+    linear-gradient(180deg, #f8d7b0 0%, #f0c69a 100%);
+  border-bottom: 1px solid rgb(137 3 21 / 0.1);
+}
+
+.pooja-pay-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pooja-pay-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pooja-pay-org {
+  margin: 0;
+  font-family: 'Forum', 'Cinzel', serif;
+  font-size: clamp(14px, 2.1vw, 18px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  color: var(--pay-maroon);
+}
+
+.pooja-pay-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--pay-maroon);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.pooja-pay-close:hover {
+  background: var(--pay-maroon-deep);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.pooja-pay-close:focus-visible {
+  outline: 2px solid var(--pay-maroon);
+  outline-offset: 2px;
+}
+
+.pooja-pay-body {
+  padding: 28px 28px 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.pooja-pay-intro {
+  margin: 0 0 22px;
+  text-align: center;
+}
+
+.pooja-pay-title {
+  margin: 0 0 8px;
+  font-family: 'Forum', 'Cinzel', serif;
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--pay-ink);
+}
+
+.pooja-pay-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--pay-muted);
+}
+
+.pooja-pay-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pooja-pay-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 0;
+}
+
+.pooja-pay-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--pay-ink);
+}
+
+.pooja-pay-field input,
+.pooja-pay-field textarea {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--pay-border);
+  border-radius: 10px;
+  background: var(--pay-surface);
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--pay-ink);
+  box-sizing: border-box;
+  resize: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pooja-pay-field input::placeholder,
+.pooja-pay-field textarea::placeholder {
+  color: #9b8a7e;
+}
+
+.pooja-pay-field input:hover,
+.pooja-pay-field textarea:hover {
+  border-color: #d4bfab;
+}
+
+.pooja-pay-field input:focus,
+.pooja-pay-field textarea:focus {
+  outline: none;
+  border-color: var(--pay-maroon);
+  box-shadow: 0 0 0 3px rgb(137 3 21 / 0.14);
+}
+
+.pooja-pay-field input[aria-invalid='true'],
+.pooja-pay-field textarea[aria-invalid='true'] {
+  border-color: #b91c1c;
+  box-shadow: 0 0 0 3px rgb(185 28 28 / 0.12);
+}
+
+.pooja-pay-field textarea {
+  min-height: 88px;
+}
+
+.pooja-pay-error {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #b91c1c;
+}
+
+.pooja-pay-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--pay-maroon);
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.16s ease, opacity 0.16s ease;
+}
+
+.pooja-pay-submit:hover:not(:disabled) {
+  background: var(--pay-maroon-deep);
+  transform: translateY(-1px);
+}
+
+.pooja-pay-submit:focus-visible {
+  outline: 2px solid var(--pay-maroon);
+  outline-offset: 3px;
+}
+
+.pooja-pay-submit:disabled {
+  opacity: 0.72;
+  cursor: wait;
+  transform: none;
+}
+
+.pooja-pay-success {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.pooja-pay-success .pooja-pay-title {
+  margin-bottom: 12px;
+  color: var(--pay-maroon);
+}
+
+.pooja-pay-success-text {
+  margin: 0 0 24px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--pay-muted);
+}
+
+.pooja-pay-success .pooja-pay-submit {
+  max-width: 220px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@keyframes pooja-pay-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pooja-pay-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 72px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pooja-pay-backdrop,
+  .pooja-pay-modal,
+  .pooja-pay-submit,
+  .pooja-pay-close,
+  .pooja-pay-field input,
+  .pooja-pay-field textarea {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .pooja-pay-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .pooja-pay-modal {
+    width: 100%;
+    max-height: 94vh;
+    border-radius: 18px 18px 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    animation-name: pooja-pay-rise-sheet;
+  }
+
+  @keyframes pooja-pay-rise-sheet {
+    from {
+      opacity: 0.96;
+      transform: translate3d(0, 100%, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .pooja-pay-header {
+    padding: 12px 12px 12px 14px;
+  }
+
+  .pooja-pay-logo {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pooja-pay-org {
+    font-size: 14px;
+  }
+
+  .pooja-pay-body {
+    padding: 22px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pooja-pay-intro {
+    margin-bottom: 18px;
+  }
+
+  .pooja-pay-title {
+    font-size: 24px;
+  }
+
+  .pooja-pay-meta {
+    font-size: 13px;
+  }
+}
+

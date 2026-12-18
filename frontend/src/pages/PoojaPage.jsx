@@ -1,14 +1,39 @@
-import React from 'react';
+import React, { useCallback, useState } from 'react';
 import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import MediaAudioPlay from '../components/MediaAudioPlay';
+import PaymentModal from '../components/PaymentModal';
 import { POOJA_CARDS, POOJA_AUDIO_ITEMS } from '../data/poojaData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
 import './PoojaPage.css';
 
+function formatPrice(price) {
+  return `₹${Number(price).toLocaleString('en-IN')}`;
+}
+
 export default function PoojaPage() {
+  const [openSevasId, setOpenSevasId] = useState(null);
+  const [selectedSeva, setSelectedSeva] = useState(null);
+
+  const toggleSevas = (id) => {
+    setOpenSevasId((current) => (current === id ? null : id));
+  };
+
+  const openPayment = (card, seva) => {
+    setSelectedSeva({
+      title: seva.name,
+      subtitle: card.title,
+      amount: seva.price,
+    });
+    setOpenSevasId(null);
+  };
+
+  const closePayment = useCallback(() => {
+    setSelectedSeva(null);
+  }, []);
+
   return (
     <div className="app-container">
       <main>
@@ -39,33 +64,63 @@ export default function PoojaPage() {
             </div>
 
             <div className="row pooja-grid">
-              {POOJA_CARDS.map((card) => (
-                <div key={card.id} className="col-12 col-sm-6 col-lg-4">
-                  <article className="pooja-card">
-                    <div className="pooja-card-img-wrap">
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        className="pooja-card-img"
-                      />
-                    </div>
-                    <h2 className="pooja-card-title">{card.title}</h2>
-                    <div className="pooja-card-actions">
-                      <button
-                        type="button"
-                        className="pooja-btn pooja-btn-primary is-disabled"
-                        disabled
-                        aria-disabled="true"
-                      >
-                        Book a Pooja
-                      </button>
-                      <a href={card.moreHref} className="pooja-btn pooja-btn-outline">
-                        More
-                      </a>
-                    </div>
-                  </article>
-                </div>
-              ))}
+              {POOJA_CARDS.map((card) => {
+                const isOpen = openSevasId === card.id;
+
+                return (
+                  <div key={card.id} className="col-12 col-sm-6 col-lg-4">
+                    <article className="pooja-card">
+                      <div className="pooja-card-img-wrap">
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className="pooja-card-img"
+                        />
+                      </div>
+                      <h2 className="pooja-card-title">{card.title}</h2>
+                      <div className="pooja-card-footer">
+                        <div className="pooja-card-actions">
+                          <button
+                            type="button"
+                            className={`pooja-btn pooja-btn-primary${isOpen ? ' is-open' : ''}`}
+                            aria-expanded={isOpen}
+                            aria-controls={`pooja-sevas-${card.id}`}
+                            onClick={() => toggleSevas(card.id)}
+                          >
+                            Book a Pooja
+                          </button>
+                          <a href={card.moreHref} className="pooja-btn pooja-btn-outline">
+                            More
+                          </a>
+                        </div>
+
+                        <div
+                          id={`pooja-sevas-${card.id}`}
+                          className={`pooja-sevas${isOpen ? ' is-open' : ''}`}
+                          hidden={!isOpen}
+                        >
+                          <ul className="pooja-sevas-list">
+                            {card.sevas.map((seva) => (
+                              <li key={`${card.id}-${seva.name}`} className="pooja-sevas-item">
+                                <button
+                                  type="button"
+                                  className="pooja-sevas-btn"
+                                  onClick={() => openPayment(card, seva)}
+                                >
+                                  <span className="pooja-sevas-name">{seva.name}</span>
+                                  <span className="pooja-sevas-price">
+                                    {formatPrice(seva.price)}
+                                  </span>
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                );
+              })}
             </div>
           </section>
 
@@ -118,6 +173,8 @@ export default function PoojaPage() {
       </main>
 
       <Footer />
+
+      <PaymentModal item={selectedSeva} mode="pay" onClose={closePayment} />
     </div>
   );
 }
