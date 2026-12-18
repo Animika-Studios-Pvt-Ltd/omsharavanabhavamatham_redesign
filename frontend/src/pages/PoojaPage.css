@@ -411,3 +411,13 @@
   margin-top: 8px;
   margin-bottom: 0;
 }
+
+.temple-pooja-dropdown-wrap {
+  position: relative;
+  display: inline-block;
+  z-index: 40;
+}
+
+.temple-pooja-dropdown-wrap .pooja-sevas {
+  width: min(90vw, 340px);
+}

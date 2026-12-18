@@ -1,9 +1,16 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import PaymentModal from '../components/PaymentModal';
 import { TEMPLES_LIST } from '../data/templesData';
+import { POOJA_CARDS } from '../data/poojaData';
 import './OmSharvanabhavaMathamPage.css';
+import './PoojaPage.css';
+
+function formatPrice(price) {
+  return `₹${Number(price).toLocaleString('en-IN')}`;
+}
 
 export default function TemplePage({ slug }) {
   const index = TEMPLES_LIST.findIndex((t) => t.slug === slug);
@@ -13,6 +20,54 @@ export default function TemplePage({ slug }) {
     TEMPLES_LIST[(currentIndex + 1) % TEMPLES_LIST.length],
     TEMPLES_LIST[(currentIndex + 2) % TEMPLES_LIST.length],
   ];
+
+  const poojaCard =
+    POOJA_CARDS.find((card) => card.moreHref === temple.slug) ||
+    POOJA_CARDS.find((card) => card.id === 'others');
+
+  const [isPoojaOpen, setIsPoojaOpen] = useState(false);
+  const [selectedSeva, setSelectedSeva] = useState(null);
+  const poojaWrapRef = useRef(null);
+
+  useEffect(() => {
+    setIsPoojaOpen(false);
+  }, [slug]);
+
+  useEffect(() => {
+    if (!isPoojaOpen) return;
+
+    const handleOutsideClick = (event) => {
+      if (poojaWrapRef.current && !poojaWrapRef.current.contains(event.target)) {
+        setIsPoojaOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsPoojaOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isPoojaOpen]);
+
+  const openPayment = (seva) => {
+    setSelectedSeva({
+      title: seva.name,
+      subtitle: poojaCard ? poojaCard.title : temple.title,
+      amount: seva.price,
+    });
+    setIsPoojaOpen(false);
+  };
+
+  const closePayment = useCallback(() => {
+    setSelectedSeva(null);
+  }, []);
 
   return (
     <div className="app-container">
@@ -46,10 +101,43 @@ export default function TemplePage({ slug }) {
               {temple.subtitle ? (
                 <p className="matham-intro-text matham-intro-subtitle">{temple.subtitle}</p>
               ) : null}
-              <a href="/pooja" className="matham-mantapam-btn">
-                <span className="matham-mantapam-btn-fill" aria-hidden="true" />
-                <span className="matham-mantapam-btn-label">Book a pooja online</span>
-              </a>
+              {poojaCard && (
+                <div className="temple-pooja-dropdown-wrap" ref={poojaWrapRef}>
+                  <button
+                    type="button"
+                    className="matham-mantapam-btn"
+                    aria-expanded={isPoojaOpen}
+                    aria-controls={`temple-pooja-sevas-${poojaCard.id}`}
+                    onClick={() => setIsPoojaOpen((open) => !open)}
+                  >
+                    <span className="matham-mantapam-btn-fill" aria-hidden="true" />
+                    <span className="matham-mantapam-btn-label">Book a pooja online</span>
+                  </button>
+
+                  <div
+                    id={`temple-pooja-sevas-${poojaCard.id}`}
+                    className={`pooja-sevas${isPoojaOpen ? ' is-open' : ''}`}
+                    hidden={!isPoojaOpen}
+                  >
+                    <ul className="pooja-sevas-list">
+                      {poojaCard.sevas.map((seva) => (
+                        <li key={`${poojaCard.id}-${seva.name}`} className="pooja-sevas-item">
+                          <button
+                            type="button"
+                            className="pooja-sevas-btn"
+                            onClick={() => openPayment(seva)}
+                          >
+                            <span className="pooja-sevas-name">{seva.name}</span>
+                            <span className="pooja-sevas-price">
+                              {formatPrice(seva.price)}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="matham-intro-flow">
@@ -100,6 +188,8 @@ export default function TemplePage({ slug }) {
       </main>
 
       <Footer />
+
+      <PaymentModal item={selectedSeva} mode="pay" onClose={closePayment} />
     </div>
   );
 }

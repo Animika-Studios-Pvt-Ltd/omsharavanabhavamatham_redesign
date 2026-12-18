@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
@@ -16,6 +16,30 @@ function formatPrice(price) {
 export default function PoojaPage() {
   const [openSevasId, setOpenSevasId] = useState(null);
   const [selectedSeva, setSelectedSeva] = useState(null);
+  const openFooterRef = useRef(null);
+
+  useEffect(() => {
+    if (!openSevasId) return;
+
+    const handleOutsideClick = (event) => {
+      if (openFooterRef.current && !openFooterRef.current.contains(event.target)) {
+        setOpenSevasId(null);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpenSevasId(null);
+      }
+    };
+
+    document.addEventListener('pointerdown', handleOutsideClick);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsideClick);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [openSevasId]);
 
   const toggleSevas = (id) => {
     setOpenSevasId((current) => (current === id ? null : id));
@@ -78,7 +102,10 @@ export default function PoojaPage() {
                         />
                       </div>
                       <h2 className="pooja-card-title">{card.title}</h2>
-                      <div className="pooja-card-footer">
+                      <div
+                        className="pooja-card-footer"
+                        ref={isOpen ? openFooterRef : null}
+                      >
                         <div className="pooja-card-actions">
                           <button
                             type="button"
