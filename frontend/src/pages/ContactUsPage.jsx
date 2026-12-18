@@ -26,9 +26,14 @@ const INITIAL_FORM = {
   message: '',
 };
 
+const CONTACT_SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbzYN-9u8xGuh6a-Pbz6yv-OTFK6XiG7dyvwJL9lBNiAnxiTIynf3wfRMCuaqAXmxa9dgw/exec';
+
 export default function ContactUsPage() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const updateField = (field) => (event) => {
@@ -56,9 +61,9 @@ export default function ContactUsPage() {
     return nextErrors;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit || submitting) return;
     const nextErrors = validateForm();
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -66,8 +71,27 @@ export default function ContactUsPage() {
       return;
     }
     setErrors({});
-    setSubmitted(true);
-    setForm(INITIAL_FORM);
+    setSubmitError('');
+    setSubmitting(true);
+    try {
+      await fetch(CONTACT_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          message: form.message.trim(),
+        }),
+      });
+      setSubmitted(true);
+      setForm(INITIAL_FORM);
+    } catch {
+      setSubmitError('Unable to send your enquiry right now. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -205,12 +229,18 @@ export default function ContactUsPage() {
                       />
                     </label>
 
+                    {submitError && (
+                      <p className="enquire-error" role="alert" style={{ color: '#b91c1c', fontSize: '13px', margin: '0 0 10px' }}>
+                        {submitError}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
                       className="enquire-submit"
-                      disabled={!canSubmit}
+                      disabled={!canSubmit || submitting}
                     >
-                      Send Message
+                      {submitting ? 'Sending...' : 'Send Message'}
                     </button>
                   </form>
                 </div>
