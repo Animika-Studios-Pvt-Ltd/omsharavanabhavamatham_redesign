@@ -151,6 +151,12 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
           className="matham-heading-wrap reveal-item"
           style={{ '--reveal-delay': '0ms' }}
         >
+          <img
+            src="/images/motif-1.webp"
+            alt=""
+            aria-hidden="true"
+            className="matham-heading-motif"
+          />
           <HeadingTag id={`${sectionId}-heading`} className="matham-page-title">
             {section.heading}
           </HeadingTag>

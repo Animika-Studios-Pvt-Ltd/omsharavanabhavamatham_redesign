@@ -136,6 +136,12 @@ export default function NewsCalendarSection() {
           className="col-md-6 news-calendar-col reveal-item is-from-left"
           style={{ '--reveal-delay': '0ms' }}
         >
+          <img
+            src="/images/motif-2.webp"
+            alt=""
+            aria-hidden="true"
+            className="news-calendar-motif"
+          />
           <h2 className="news-calendar-heading font-serif-heading">NEWS &amp; EVENTS</h2>
 
           <div className="news-card">
@@ -171,6 +177,12 @@ export default function NewsCalendarSection() {
           className="col-md-6 news-calendar-col reveal-item is-from-right"
           style={{ '--reveal-delay': '280ms' }}
         >
+          <img
+            src="/images/motif-1.webp"
+            alt=""
+            aria-hidden="true"
+            className="news-calendar-motif"
+          />
           <h2 className="news-calendar-heading font-serif-heading">CALENDAR</h2>
 
           <div className="calendar-card">

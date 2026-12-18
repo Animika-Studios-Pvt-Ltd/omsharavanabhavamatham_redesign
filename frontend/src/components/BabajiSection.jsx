@@ -78,17 +78,26 @@ export default function BabajiSection() {
       </div>
 
       <ScrollReveal className="babaji-copy-reveal">
-        <h2 id="babaji-heading" className="babaji-heading reveal-item" style={{ '--reveal-delay': '0ms' }}>
+        <div className="babaji-motif-wrapper reveal-item" style={{ '--reveal-delay': '0ms' }}>
+          <img
+            src="/images/motif-1.webp"
+            alt=""
+            aria-hidden="true"
+            className="babaji-motif-img"
+          />
+        </div>
+
+        <h2 id="babaji-heading" className="babaji-heading reveal-item" style={{ '--reveal-delay': '220ms' }}>
           SRI SHARAVANA BABA
         </h2>
 
-        <p className="babaji-bio reveal-item" style={{ '--reveal-delay': '220ms' }}>
+        <p className="babaji-bio reveal-item" style={{ '--reveal-delay': '450ms' }}>
           Babaji was born to a humble family in the village of Sreekrishnapuram, Kerala.
           Swami Murali Krishna is the eighth child of Smt. Lakshmi Ammal and the late
           Sri Krishnankutty Gupthan. Despite the definite signs of divinity
         </p>
 
-        <div className="babaji-btn-wrapper reveal-item" style={{ '--reveal-delay': '450ms' }}>
+        <div className="babaji-btn-wrapper reveal-item" style={{ '--reveal-delay': '700ms' }}>
           <a href="/babajis-birth" className="babaji-btn">
             Read More
           </a>

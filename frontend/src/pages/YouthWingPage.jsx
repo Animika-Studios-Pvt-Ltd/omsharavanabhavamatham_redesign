@@ -33,6 +33,12 @@ export default function YouthWingPage() {
 
           <section className="matham-intro-section" aria-labelledby="youth-wing-heading">
             <div className="matham-heading-wrap">
+              <img
+                src="/images/motif-1.webp"
+                alt=""
+                aria-hidden="true"
+                className="matham-heading-motif"
+              />
               <h1 id="youth-wing-heading" className="matham-page-title">
                 Youth Wing
               </h1>

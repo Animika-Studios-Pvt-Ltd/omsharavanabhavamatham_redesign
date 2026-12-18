@@ -95,6 +95,12 @@ export default function SriSiddarsPage() {
               <div className="col-12 col-md-8">
                 <div className="siddars-detail-panel">
                   <div className="matham-heading-wrap">
+                    <img
+                      src="/images/motif-1.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className="matham-heading-motif"
+                    />
                     <h2 className="siddars-name-heading font-serif-heading">{current.heading}</h2>
                   </div>
 

@@ -118,14 +118,12 @@ export default function BabajiBirthPage() {
                   className="matham-heading-wrap reveal-item"
                   style={{ '--reveal-delay': '0ms' }}
                 >
-                  {sectionIndex === 0 ? (
-                    <img
-                      src="/images/motif-1.webp"
-                      alt=""
-                      aria-hidden="true"
-                      className="matham-heading-motif"
-                    />
-                  ) : null}
+                  <img
+                    src="/images/motif-1.webp"
+                    alt=""
+                    aria-hidden="true"
+                    className="matham-heading-motif"
+                  />
                   <HeadingTag
                     id={`${sectionId}-heading`}
                     className="matham-page-title"
