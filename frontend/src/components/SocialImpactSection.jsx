@@ -1,12 +1,33 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
+import MorphSlider from './MorphSlider';
 import './SocialImpactSection.css';
 
+const TOTAL = SOCIAL_IMPACT_PAGES.length;
+
 export default function SocialImpactSection() {
-  const dailyIndex = Math.floor(Date.now() / 86400000) % SOCIAL_IMPACT_PAGES.length;
-  const dailyItem = SOCIAL_IMPACT_PAGES[dailyIndex];
   const sectionRef = useRef(null);
+  const sliderApiRef = useRef(null);
   const [inView, setInView] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [fadeKey, setFadeKey] = useState(0);
+
+  const item = SOCIAL_IMPACT_PAGES[index];
+
+  const morphItems = useMemo(
+    () =>
+      SOCIAL_IMPACT_PAGES.map((page) => ({
+        image: page.image,
+        caption: page.title,
+      })),
+    [],
+  );
+
+  const handleIndexChange = (nextIndex) => {
+    setIndex(nextIndex);
+    setFadeKey((k) => k + 1);
+  };
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -34,7 +55,6 @@ export default function SocialImpactSection() {
       aria-label="Social Impact"
     >
       <div className="social-impact-panel">
-        {/* Nuevio-style stepped top */}
         <div className="social-impact-steps is-top" aria-hidden="true">
           <div className="social-impact-steps-side is-left">
             <span className="social-impact-step is-long is-from-left" />
@@ -48,16 +68,37 @@ export default function SocialImpactSection() {
 
         <div className="container social-impact-inner">
           <div className="row social-impact-row">
-            {/* Left Column: Image */}
             <div className="col-md-6">
-              <img
-                src={dailyItem.image}
-                alt={`${dailyItem.title} - Social Impact`}
-                className="social-impact-img"
-              />
+              <div className="social-impact-media">
+                {inView ? (
+                  <MorphSlider
+                    items={morphItems}
+                    transition="melt"
+                    intensity={0.55}
+                    aberration={0.35}
+                    drift={0.4}
+                    autoplay
+                    autoplayDelay={4.5}
+                    loop
+                    radius={16}
+                    showCaptions={false}
+                    showControls={false}
+                    showIndicators
+                    onIndexChange={handleIndexChange}
+                    sliderApiRef={sliderApiRef}
+                  />
+                ) : (
+                  <img
+                    src={item.image}
+                    alt={`${item.title} - Social Impact`}
+                    className="social-impact-img"
+                    width={870}
+                    height={547}
+                  />
+                )}
+              </div>
             </div>
 
-            {/* Right Column: Content */}
             <div className="col-md-6 social-impact-content">
               <h2 className="social-impact-heading font-serif-heading">SOCIAL IMPACT</h2>
               <img
@@ -66,16 +107,49 @@ export default function SocialImpactSection() {
                 aria-hidden="true"
                 className="social-impact-motif"
               />
-              <h3 className="social-impact-subheading">{dailyItem.title}</h3>
-              <p className="social-impact-text">{dailyItem.paragraphs[0]}</p>
-              <a href={dailyItem.slug} className="btn social-impact-btn">
-                Read More
-              </a>
+
+              <div className="social-impact-body">
+                <div key={`copy-${fadeKey}`} className="social-impact-slide">
+                  <h3 className="social-impact-subheading social-impact-reveal is-title">
+                    {item.title}
+                  </h3>
+                  <p className="social-impact-text social-impact-reveal is-text">
+                    {item.paragraphs[0]}
+                  </p>
+                  <a
+                    href={item.slug}
+                    className="btn social-impact-btn social-impact-reveal is-btn"
+                  >
+                    Read More
+                  </a>
+                </div>
+              </div>
+
+              <div className="social-impact-controls">
+                <button
+                  type="button"
+                  className="social-impact-nav-btn"
+                  onClick={() => sliderApiRef.current?.prev()}
+                  aria-label="Previous social impact"
+                >
+                  <ChevronLeft size={20} strokeWidth={2.25} />
+                </button>
+                <span className="social-impact-counter" aria-live="polite">
+                  {index + 1} / {TOTAL}
+                </span>
+                <button
+                  type="button"
+                  className="social-impact-nav-btn"
+                  onClick={() => sliderApiRef.current?.next()}
+                  aria-label="Next social impact"
+                >
+                  <ChevronRight size={20} strokeWidth={2.25} />
+                </button>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Nuevio-style stepped bottom */}
         <div className="social-impact-steps is-bottom" aria-hidden="true">
           <div className="social-impact-steps-side is-left">
             <span className="social-impact-step is-short is-from-left" />

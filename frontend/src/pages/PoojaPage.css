@@ -138,6 +138,22 @@
   transform: translateY(-1px);
 }
 
+.pooja-btn-primary.is-disabled,
+.pooja-btn-primary:disabled {
+  background-color: #890315;
+  color: #ffffff;
+  cursor: not-allowed;
+  transform: none;
+  pointer-events: none;
+}
+
+.pooja-btn-primary.is-disabled:hover,
+.pooja-btn-primary:disabled:hover {
+  background-color: #890315;
+  color: #ffffff;
+  transform: none;
+}
+
 /* More — same ribbon as primary, white fill + thin maroon outline */
 .pooja-btn-outline {
   background-color: #ffffff;

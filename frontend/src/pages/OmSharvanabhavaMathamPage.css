@@ -384,7 +384,8 @@
   align-items: center;
   text-align: center;
   width: 100%;
-  max-width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
   height: 100%;
 }
 

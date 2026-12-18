@@ -1,15 +1,8 @@
 import React, { useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
-import { TEMPLES_LIST } from '../data/templesData';
-import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
-import {
-  MATHAM_PAGES,
-  MATHAM_FACILITIES_SLUGS,
-  FACILITIES_CANONICAL,
-} from '../data/mathamData';
+import { ChevronDown, Home, Menu, X } from 'lucide-react';
+import { FACILITIES_CANONICAL } from '../data/mathamData';
 import './Navbar.css';
 
-/* Same menu on home + temples: logo is the home control (no HOME link). */
 const NAV_LINKS = [
   {
     label: 'SRI SHARAVANA BABA',
@@ -51,27 +44,12 @@ const NAV_LINKS = [
   { label: 'CONTACT US', href: '/contact-us' },
 ];
 
-const HOME_LINK = { label: 'HOME', href: '/' };
-
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const pathname = window.location.pathname;
   const onHome = pathname === '/';
-  const onTemplePage = TEMPLES_LIST.some((temple) => temple.slug === pathname);
-  const onMathamPage =
-    pathname === FACILITIES_CANONICAL ||
-    MATHAM_FACILITIES_SLUGS.includes(pathname) ||
-    MATHAM_PAGES.some((page) => page.slug === pathname);
-  const onSocialImpactPage =
-    pathname === '/social-impact' ||
-    SOCIAL_IMPACT_PAGES.some((page) => page.slug === pathname);
-  const onContactPage = pathname === '/contact-us';
-  /* Home / matham / temples / social impact / contact match homepage navbar; other pages keep HOME */
-  const links =
-    onHome || onMathamPage || onTemplePage || onSocialImpactPage || onContactPage
-      ? NAV_LINKS
-      : [HOME_LINK, ...NAV_LINKS];
+  const links = NAV_LINKS;
 
   const closeMobile = () => {
     setMobileOpen(false);
@@ -97,6 +75,13 @@ export default function Navbar() {
         {/* Desktop Navigation */}
         <nav className="navbar-desktop-nav" aria-label="Main navigation">
           <ul className="navbar-menu">
+            {!onHome && (
+              <li className="navbar-item navbar-item-home">
+                <a href="/" className="navbar-link navbar-home-link" aria-label="Home">
+                  <Home className="navbar-home-icon" aria-hidden="true" />
+                </a>
+              </li>
+            )}
             {links.map((link) => (
               <li
                 key={link.label}
@@ -154,6 +139,14 @@ export default function Navbar() {
           <X />
         </button>
         <ul className="navbar-mobile-list">
+          {!onHome && (
+            <li>
+              <a href="/" onClick={closeMobile} className="navbar-mobile-link navbar-mobile-home">
+                <Home className="navbar-home-icon" aria-hidden="true" />
+                <span>Home</span>
+              </a>
+            </li>
+          )}
           {links.map((link) => (
             <li key={link.label}>
               {link.children ? (
