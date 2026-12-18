@@ -15,7 +15,10 @@ const SITEMAP_GROUPS = [
       { label: 'Youth Wing', href: '/youth-wing' },
       { label: 'Become a Volunteer', href: '/become-a-volunteer' },
       { label: 'Contact Us', href: '/contact-us' },
-      { label: "Babaji's Divine Voice", href: '/#media' },
+      { label: 'Special Instructions', href: '/special-instructions' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+      { label: 'Disclaimer', href: '/disclaimer' },
     ],
   },
   {

@@ -19,6 +19,8 @@ import ContactUsPage from './pages/ContactUsPage';
 import YouthWingPage from './pages/YouthWingPage';
 import BecomeVolunteerPage from './pages/BecomeVolunteerPage';
 import SitemapPage from './pages/SitemapPage';
+import InfoPage from './pages/InfoPage';
+import { LEGAL_PAGES } from './data/legalPagesData';
 import { SOCIAL_IMPACT_PAGES } from './data/socialImpactData';
 import { TEMPLES_LIST } from './data/templesData';
 import { BABAJI_PAGES } from './data/babajiData';
@@ -94,6 +96,10 @@ export default function App() {
 
   if (pathname === '/sitemap') {
     return <SitemapPage />;
+  }
+
+  if (LEGAL_PAGES.some((page) => page.slug === pathname)) {
+    return <InfoPage slug={pathname} />;
   }
 
   if (pathname === '/youth-wing') {
