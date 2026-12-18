@@ -26,12 +26,6 @@ export default function SocialImpactPage() {
 
           <section className="pooja-section" aria-label="Social Impact initiatives">
             <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
               <h1 className="matham-page-title">SOCIAL IMPACT</h1>
             </div>
 

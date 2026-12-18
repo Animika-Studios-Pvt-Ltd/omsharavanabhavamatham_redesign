@@ -48,7 +48,7 @@
   scroll-margin-top: 110px;
 }
 
-.babaji-life-section + .babaji-life-section {
+.babaji-life-section+.babaji-life-section {
   margin-top: 12px;
   padding-top: 28px;
   border-top: 1px solid rgb(137 3 21 / 0.12);
@@ -176,6 +176,7 @@
 }
 
 @media (max-width: 1199px) {
+
   .matham-intro-flow .matham-intro-image-wrap,
   .matham-intro-flow.is-image-right .matham-intro-image-wrap {
     float: none;
@@ -197,13 +198,13 @@
   }
 
   /* Related temples / mantapam cards stack until xl */
-  .matham-mantapam-section .row > [class*='col-'] {
+  .matham-mantapam-section .row>[class*='col-'] {
     flex: 0 0 100%;
     max-width: 100%;
     margin-bottom: 40px;
   }
 
-  .matham-mantapam-section .row > [class*='col-']:last-child {
+  .matham-mantapam-section .row>[class*='col-']:last-child {
     margin-bottom: 0;
   }
 }
@@ -306,8 +307,8 @@
   align-items: stretch;
 }
 
-.matham-media-section .media-col > .media-motif,
-.matham-media-section .media-col > .media-heading {
+.matham-media-section .media-col>.media-motif,
+.matham-media-section .media-col>.media-heading {
   align-self: center;
 }
 
@@ -317,8 +318,9 @@
 }
 
 @media (min-width: 768px) {
-  .matham-media-section .media-col > .media-video-card,
-  .matham-media-section .media-col > .media-voice-card {
+
+  .matham-media-section .media-col>.media-video-card,
+  .matham-media-section .media-col>.media-voice-card {
     flex: 1 1 auto;
     min-height: 340px;
   }
@@ -371,7 +373,7 @@
   align-items: stretch;
 }
 
-.matham-mantapam-section .row > [class*='col-'] {
+.matham-mantapam-section .row>[class*='col-'] {
   display: flex;
   min-width: 0;
 }
@@ -542,7 +544,7 @@
   }
 
   .matham-action-btn {
-    font-size: 13px;
+    font-size: 18px;
     padding: 6px 16px;
   }
 
@@ -614,11 +616,11 @@
   }
 
   /* Stacked below lg — space between History / Founder cards */
-  .matham-mantapam-section .row > [class*='col-'] {
+  .matham-mantapam-section .row>[class*='col-'] {
     margin-bottom: 44px;
   }
 
-  .matham-mantapam-section .row > [class*='col-']:last-child {
+  .matham-mantapam-section .row>[class*='col-']:last-child {
     margin-bottom: 0;
   }
 
@@ -643,7 +645,7 @@
   }
 
   .matham-breadcrumb {
-    font-size: 13px;
+    font-size: 15px;
     margin-top: 4px;
     margin-bottom: 20px;
   }
@@ -789,11 +791,11 @@
   }
 
   /* Margin on columns — each card is :last-child of its col, so card:last-child was clearing all gaps */
-  .matham-mantapam-section .row > [class*='col-'] {
+  .matham-mantapam-section .row>[class*='col-'] {
     margin-bottom: 48px;
   }
 
-  .matham-mantapam-section .row > [class*='col-']:last-child {
+  .matham-mantapam-section .row>[class*='col-']:last-child {
     margin-bottom: 0;
   }
 
@@ -856,7 +858,7 @@
   }
 
   .matham-action-btn {
-    font-size: 13px;
+    font-size: 15px;
     padding: 6px 14px;
   }
 
