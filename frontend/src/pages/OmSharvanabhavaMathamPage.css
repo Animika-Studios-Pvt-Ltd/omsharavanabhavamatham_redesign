@@ -162,7 +162,7 @@
 
 .matham-intro-text p {
   margin: 0 0 16px;
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .matham-intro-text p:last-child {
@@ -593,6 +593,10 @@
     line-height: 1.65;
   }
 
+  .matham-intro-text p {
+    font-size: 16px;
+  }
+
   .matham-intro-closing {
     padding-left: 16px;
     padding-right: 16px;
@@ -788,6 +792,7 @@
 
   .matham-intro-text p {
     margin-bottom: 12px;
+    font-size: 15px;
   }
 
   .matham-intro-list li {
@@ -979,6 +984,10 @@
     font-weight: 400;
     line-height: 1.5;
     text-align: left;
+  }
+
+  .matham-intro-text p {
+    font-size: 14px;
   }
 
   .matham-intro-closing {
