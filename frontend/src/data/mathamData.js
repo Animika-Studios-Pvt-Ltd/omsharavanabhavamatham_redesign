@@ -80,7 +80,6 @@ export const MATHAM_PAGES = [
       'Respect and conserving Kamadhenu.',
       'Create awareness with emphasis on nurturing and safeguarding nature.',
     ],
-    listStyle: true,
     cardExcerpt:
       'To spread global peace and harmony. Eradicate hunger among underprivileged class ...',
   },
