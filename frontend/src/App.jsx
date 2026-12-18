@@ -17,6 +17,8 @@ import PoojaPage from './pages/PoojaPage';
 import SocialImpactPage from './pages/SocialImpactPage';
 import SocialImpactDetailPage from './pages/SocialImpactDetailPage';
 import ContactUsPage from './pages/ContactUsPage';
+import YouthWingPage from './pages/YouthWingPage';
+import BecomeVolunteerPage from './pages/BecomeVolunteerPage';
 import { SOCIAL_IMPACT_PAGES } from './data/socialImpactData';
 import { TEMPLES_LIST } from './data/templesData';
 import { BABAJI_PAGES } from './data/babajiData';
@@ -84,6 +86,14 @@ export default function App() {
 
   if (pathname === '/contact-us') {
     return <ContactUsPage />;
+  }
+
+  if (pathname === '/youth-wing') {
+    return <YouthWingPage />;
+  }
+
+  if (pathname === '/become-a-volunteer') {
+    return <BecomeVolunteerPage />;
   }
 
   return (

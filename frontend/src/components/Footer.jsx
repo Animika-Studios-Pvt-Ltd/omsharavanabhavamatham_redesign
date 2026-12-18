@@ -53,7 +53,7 @@ export default function Footer() {
               <ul className="footer-links">
                 <li><a href="#social-impact" className="footer-link">Social Impact</a></li>
                 <li><a href="#activities" className="footer-link">Activities</a></li>
-                <li><a href="#youth-wing" className="footer-link">Youth Wing</a></li>
+                <li><a href="/youth-wing" className="footer-link">Youth Wing</a></li>
               </ul>
             </div>
 

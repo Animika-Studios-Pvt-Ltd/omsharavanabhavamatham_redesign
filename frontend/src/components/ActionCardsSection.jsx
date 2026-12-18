@@ -15,12 +15,12 @@ export const DEFAULT_ACTION_CARDS = [
   {
     title: 'Become a Volunteer',
     image: '/images/Become a Volunteer.webp',
-    href: '#',
+    href: '/become-a-volunteer',
   },
   {
     title: 'Youth Wing',
     image: '/images/Youth Wing.webp',
-    href: '#',
+    href: '/youth-wing',
   },
 ];
 

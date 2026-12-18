@@ -1,0 +1,91 @@
+.volunteer-section .volunteer-form-wrap {
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.volunteer-section .enquire-title {
+  font-size: clamp(16px, 2vw, 20px);
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+}
+
+.enquire-error {
+  color: #b91c1c;
+  font-size: 12.5px;
+  margin: -10px 0 0;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+}
+
+.volunteer-services {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.volunteer-services-legend {
+  margin: 0 0 12px;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #890315;
+}
+
+.volunteer-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.volunteer-service-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: #2a2a2a;
+}
+
+.volunteer-service-item input {
+  margin-top: 3px;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #890315;
+  cursor: pointer;
+}
+
+.volunteer-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.volunteer-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.volunteer-date-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #890315;
+}
+
+.volunteer-dates .enquire-field input[type='date'] {
+  color-scheme: light;
+  min-height: 28px;
+}
+
+@media (max-width: 575.98px) {
+  .volunteer-dates {
+    grid-template-columns: 1fr;
+  }
+}
