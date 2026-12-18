@@ -44,24 +44,12 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 6px;
-  text-align: left;
-}
-
-.footer-links li {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  text-align: left;
 }
 
 .footer-link {
-  display: block;
-  width: 100%;
   font-size: 19px;
   color: #ffffff;
-  text-align: left;
   text-decoration: none;
   transition: opacity 150ms ease;
 }
@@ -180,8 +168,7 @@
 @media (max-width: 767px) {
   /*
     footer.webp is a wide 1920 canvas; the arch only fills the center third.
-    Zoom the image (~2.4×) and give the wrapper matching height so the full
-    silhouette shows — a short wrapper was cropping it into a thin ornament strip.
+    Zoom (~2.4×) with matching wrapper height so the full silhouette shows on phones.
   */
   .footer-silhouette-wrapper {
     display: block;
@@ -207,9 +194,6 @@
   }
 
   .footer-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
     margin-bottom: 14px;
   }
 
@@ -217,19 +201,9 @@
     margin-bottom: 4px;
   }
 
-  /* Center the link block, but keep every line on one left edge */
   .footer-links {
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
-    width: max-content;
-    max-width: 100%;
-    margin-inline: auto;
-    text-align: left;
-  }
-
-  .footer-links li,
-  .footer-link {
-    text-align: left;
   }
 
   .footer-inline-links {
