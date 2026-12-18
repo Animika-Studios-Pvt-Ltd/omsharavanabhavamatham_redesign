@@ -98,7 +98,7 @@ export default function BabajiSection() {
         </p>
 
         <div className="babaji-btn-wrapper reveal-item" style={{ '--reveal-delay': '700ms' }}>
-          <a href="#babaji-details" className="babaji-btn">
+          <a href="/babajis-birth" className="babaji-btn">
             Read More
           </a>
         </div>

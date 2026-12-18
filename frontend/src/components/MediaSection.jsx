@@ -8,16 +8,19 @@ const AUDIO_TRACKS = [
     title: 'Audio-01',
     meta: '03/07/2019 | Bengaluru',
     thumb: '/images/Audio-01.webp',
+    mp3: '/audio-player?track=1',
   },
   {
     title: 'Audio-02',
     meta: '14/06/2019 | Bengaluru',
     thumb: '/images/Audio-02.webp',
+    mp3: '/audio-player?track=2',
   },
   {
     title: 'Audio-03',
     meta: '30/11/2019 | Bengaluru',
     thumb: '/images/Audio-03.webp',
+    mp3: '/audio-player?track=3',
   },
 ];
 
@@ -71,13 +74,13 @@ export default function MediaSection() {
                       <span className="media-audio-meta">{track.meta}</span>
                     </div>
                   </div>
-                  <button
-                    type="button"
+                  <a
+                    href={track.mp3}
                     className="media-audio-play-btn"
                     aria-label={`Play ${track.title}`}
                   >
                     <Play size={16} fill="currentColor" />
-                  </button>
+                  </a>
                 </div>
               ))}
             </div>

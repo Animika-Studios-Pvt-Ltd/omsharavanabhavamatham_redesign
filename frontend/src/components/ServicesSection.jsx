@@ -10,7 +10,7 @@ const SERVICES = [
   {
     title: 'Donate for a Cause',
     image: '/images/Donate for a Cause.webp',
-    href: '#donate',
+    href: '/social-impact',
   },
   {
     title: 'Devotee Experiences',

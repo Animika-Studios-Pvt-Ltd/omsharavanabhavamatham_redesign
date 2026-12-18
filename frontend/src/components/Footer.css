@@ -62,7 +62,7 @@
 }
 
 .footer-sep {
-  font-size: 13px;
+  font-size: 25px;
   color: rgb(255 255 255 / 0.7);
 }
 
@@ -82,6 +82,11 @@
   transition: opacity 150ms ease;
 }
 
+.footer-social-link svg {
+  width: 28px;
+  height: 28px;
+}
+
 .footer-social-link:hover {
   opacity: 0.8;
   color: #ffffff;
@@ -94,7 +99,7 @@
   font-family: Arial, sans-serif;
   font-weight: 700;
   line-height: 1;
-  font-size: 10px;
+  font-size: 15px;
 }
 
 .footer-yt-tube {
@@ -253,5 +258,3 @@
     line-height: 1.4;
   }
 }
-
-  

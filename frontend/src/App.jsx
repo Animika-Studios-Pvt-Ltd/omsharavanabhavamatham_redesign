@@ -10,6 +10,7 @@ import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import BabajiBirthPage from './pages/BabajiBirthPage';
 import DevoteeExperiencePage from './pages/DevoteeExperiencePage';
+import AudioPlayerPage from './pages/AudioPlayerPage';
 import TemplePage from './pages/TemplePage';
 import SriSiddarsPage from './pages/SriSiddarsPage';
 import PoojaPage from './pages/PoojaPage';
@@ -35,6 +36,10 @@ export default function App() {
      other Matham facility pages keep their own slug */
   if (MATHAM_PAGES.some((page) => page.slug === pathname)) {
     return <OmSharvanabhavaMathamPage slug={pathname} />;
+  }
+
+  if (pathname === '/audio-player') {
+    return <AudioPlayerPage />;
   }
 
   if (pathname === '/devotees-experience') {

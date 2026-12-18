@@ -1,7 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
 import './SocialImpactSection.css';
 
 export default function SocialImpactSection() {
+  const dailyIndex = Math.floor(Date.now() / 86400000) % SOCIAL_IMPACT_PAGES.length;
+  const dailyItem = SOCIAL_IMPACT_PAGES[dailyIndex];
   const sectionRef = useRef(null);
   const [inView, setInView] = useState(false);
 
@@ -48,8 +51,8 @@ export default function SocialImpactSection() {
             {/* Left Column: Image */}
             <div className="col-md-6">
               <img
-                src="/images/Social Impact.webp"
-                alt="Vidya Dhaanam - Social Impact"
+                src={dailyItem.image}
+                alt={`${dailyItem.title} - Social Impact`}
                 className="social-impact-img"
               />
             </div>
@@ -63,13 +66,9 @@ export default function SocialImpactSection() {
                 aria-hidden="true"
                 className="social-impact-motif"
               />
-              <h3 className="social-impact-subheading">Vidya Dhaanam</h3>
-              <p className="social-impact-text">
-                Through the Shree Sharavana Baba Foundation, Vidya Dhaanam provides free
-                education, books, uniforms, and nutritious meals to underprivileged children,
-                empowering young minds with knowledge, values, and hope for a brighter future.
-              </p>
-              <a href="#social-impact-details" className="btn social-impact-btn">
+              <h3 className="social-impact-subheading">{dailyItem.title}</h3>
+              <p className="social-impact-text">{dailyItem.paragraphs[0]}</p>
+              <a href={dailyItem.slug} className="btn social-impact-btn">
                 Read More
               </a>
             </div>

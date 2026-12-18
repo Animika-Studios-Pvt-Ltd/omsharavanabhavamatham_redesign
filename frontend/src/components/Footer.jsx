@@ -1,5 +1,5 @@
 import React from 'react';
-import { Facebook, Instagram } from 'lucide-react';
+import { Facebook } from 'lucide-react';
 import './Footer.css';
 
 function YoutubeClassicIcon() {
@@ -68,13 +68,22 @@ export default function Footer() {
             {/* Column 4: Social Icons */}
             <div className="col-12 col-md-6 col-lg-2 footer-col">
               <div className="footer-social-list">
-                <a href="#facebook" className="footer-social-link" aria-label="Facebook">
+                <a
+                  href="https://www.facebook.com/sharavanababafoundation"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                  aria-label="Facebook"
+                >
                   <Facebook size={20} />
                 </a>
-                <a href="#instagram" className="footer-social-link" aria-label="Instagram">
-                  <Instagram size={20} />
-                </a>
-                <a href="#youtube" className="footer-social-link" aria-label="YouTube">
+                <a
+                  href="https://www.youtube.com/@sharavanababa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                  aria-label="YouTube"
+                >
                   <YoutubeClassicIcon />
                 </a>
               </div>
