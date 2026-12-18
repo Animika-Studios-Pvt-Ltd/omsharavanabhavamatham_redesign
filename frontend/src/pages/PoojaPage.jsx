@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import MediaAudioPlay from '../components/MediaAudioPlay';
 import { POOJA_CARDS, POOJA_AUDIO_ITEMS } from '../data/poojaData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
@@ -116,13 +117,7 @@ export default function PoojaPage() {
                           <span className="media-audio-meta">{audio.subtitle}</span>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        className="media-audio-play-btn"
-                        aria-label={`Play ${audio.title}`}
-                      >
-                        <Play size={16} fill="currentColor" />
-                      </button>
+                      <MediaAudioPlay src={audio.mp3} label={`Play ${audio.title}`} />
                     </div>
                   ))}
                 </div>

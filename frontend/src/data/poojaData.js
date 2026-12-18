@@ -102,18 +102,18 @@ export const POOJA_AUDIO_ITEMS = [
     title: 'Audio-01',
     subtitle: '03/07/2019 | Bengaluru',
     image: '/images/Audio-01.webp',
-    mp3: '/audio-player?track=1',
+    mp3: '/audio/audio-01.mp3',
   },
   {
     title: 'Audio-02',
     subtitle: '14/06/2019 | Bengaluru',
     image: '/images/Audio-02.webp',
-    mp3: '/audio-player?track=2',
+    mp3: '/audio/audio-02.mp3',
   },
   {
     title: 'Audio-03',
-    subtitle: '30/11/2019 | Bengaluru',
+    subtitle: '30/11/2019 | Kerala',
     image: '/images/Audio-03.webp',
-    mp3: '/audio-player?track=3',
+    mp3: '/audio/audio-03.mp3',
   },
 ];

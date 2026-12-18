@@ -84,8 +84,9 @@ export default function ServicesSection() {
                 className="services-card-img"
               />
               <h3 className="services-card-title">{item.title}</h3>
-              <a href={item.href} className="btn services-card-btn">
-                Read More
+              <a href={item.href} className="services-card-btn">
+                <span className="services-card-btn-fill" aria-hidden="true" />
+                <span className="services-card-btn-label">Read More</span>
               </a>
             </div>
           ))}

@@ -9,16 +9,3 @@
     font-family: 'Cormorant Garamond', Georgia, serif;
   }
 }
-
-.babaji-btn,
-.services-card-btn {
-  transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
-}
-
-.babaji-btn:hover,
-.services-card-btn:hover {
-  background-color: #8b1307;
-  color: #fff;
-  box-shadow: 0 6px 16px rgb(139 19 7 / 0.28);
-  transform: translateY(-2px);
-}

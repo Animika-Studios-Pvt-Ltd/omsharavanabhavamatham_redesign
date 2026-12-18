@@ -118,6 +118,7 @@
   justify-content: space-evenly;
   gap: 8px;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+  overflow: visible;
 }
 
 @media (min-width: 768px) {
@@ -133,6 +134,8 @@
 }
 
 .media-audio-row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -141,6 +144,7 @@
   border-radius: 12px;
   border-bottom: 2px solid #ffffff;
   cursor: pointer;
+  overflow: visible;
   transition:
     background-color 0.55s ease,
     transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -160,6 +164,8 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .media-audio-thumb {
@@ -174,6 +180,14 @@
 .media-audio-info {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+.media-audio-row:has(.voice-pill[data-state='listening']) .media-audio-title,
+.media-audio-row:has(.voice-pill[data-state='listening']) .media-audio-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .media-audio-title {
@@ -195,6 +209,64 @@
 .media-audio-row:hover .media-audio-title,
 .media-audio-row:hover .media-audio-meta {
   color: #0e7490;
+}
+
+.media-audio-play-wrap {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  min-width: 42px;
+  min-height: 42px;
+  margin-left: 12px;
+  overflow: visible;
+}
+
+.media-audio-play-wrap > audio {
+  display: none;
+}
+
+.media-audio-error {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 2px);
+  white-space: nowrap;
+  font-size: 11px;
+  color: #890315;
+}
+
+/* Reserve room so the expanding waveform stays inside the row */
+.media-audio-play-wrap:has(.voice-pill[data-state='listening']) {
+  min-width: 176px;
+}
+
+.media-audio-row:has(.voice-pill[data-state='listening']) {
+  z-index: 5;
+  transform: none;
+  background-color: rgb(255 255 255 / 0.22);
+}
+
+.media-audio-voice-pill.voice-pill {
+  color: #fafafa;
+  overflow: visible;
+}
+
+.media-audio-voice-pill.voice-pill[data-state='listening'] {
+  z-index: 6;
+}
+
+.media-audio-voice-pill .voice-pill__capsule {
+  background-color: #1c1c1e;
+}
+
+.media-audio-voice-pill .voice-pill__mic {
+  color: #fafafa;
+}
+
+.media-audio-voice-pill .voice-pill__wave {
+  z-index: 1;
 }
 
 .media-audio-play-btn {

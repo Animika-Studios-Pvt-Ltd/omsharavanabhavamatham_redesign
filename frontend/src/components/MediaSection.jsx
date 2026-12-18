@@ -1,6 +1,7 @@
 import React from 'react';
 import { Play, Download } from 'lucide-react';
 import ScrollReveal from './ScrollReveal';
+import MediaAudioPlay from './MediaAudioPlay';
 import './MediaSection.css';
 
 const AUDIO_TRACKS = [
@@ -8,19 +9,19 @@ const AUDIO_TRACKS = [
     title: 'Audio-01',
     meta: '03/07/2019 | Bengaluru',
     thumb: '/images/Audio-01.webp',
-    mp3: '/audio-player?track=1',
+    mp3: '/audio/audio-01.mp3',
   },
   {
     title: 'Audio-02',
     meta: '14/06/2019 | Bengaluru',
     thumb: '/images/Audio-02.webp',
-    mp3: '/audio-player?track=2',
+    mp3: '/audio/audio-02.mp3',
   },
   {
     title: 'Audio-03',
-    meta: '30/11/2019 | Bengaluru',
+    meta: '30/11/2019 | Kerala',
     thumb: '/images/Audio-03.webp',
-    mp3: '/audio-player?track=3',
+    mp3: '/audio/audio-03.mp3',
   },
 ];
 
@@ -74,13 +75,7 @@ export default function MediaSection() {
                       <span className="media-audio-meta">{track.meta}</span>
                     </div>
                   </div>
-                  <a
-                    href={track.mp3}
-                    className="media-audio-play-btn"
-                    aria-label={`Play ${track.title}`}
-                  >
-                    <Play size={16} fill="currentColor" />
-                  </a>
+                  <MediaAudioPlay src={track.mp3} label={`Play ${track.title}`} />
                 </div>
               ))}
             </div>
@@ -93,8 +88,14 @@ export default function MediaSection() {
             className="col-md-8 media-banner-col reveal-item"
             style={{ '--reveal-delay': '480ms' }}
           >
-            <a href="#chanting" className="media-banner-link">
-              <img
+            <a
+              href="https://www.youtube.com/watch?v=PdvxsNypr_w"
+              className="media-banner-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Sri Babaji Chanting Sri Subrahmanya Ashtothara on YouTube"
+            >
+                <img
                 src="/images/Sri Babaji chanting  Sri Subrahmanya  Ashtothara.webp"
                 alt="Sri Babaji Chanting Sri Subrahmanya Ashtothara"
                 className="media-banner-img"
@@ -123,7 +124,12 @@ export default function MediaSection() {
             className="col-md-4 media-banner-col reveal-item"
             style={{ '--reveal-delay': '640ms' }}
           >
-            <a href="#download-ashtothram" className="media-banner-link media-banner-download">
+            <a
+              href="/downloads/sri-sharavana-baba-ashtothram.pdf"
+              className="media-banner-link media-banner-download"
+              download="Sri-Sharavana-Baba-Ashtothram.pdf"
+              aria-label="Download Sri Sharavana Baba Ashtothram PDF"
+            >
               <img
                 src="/images/download Sri Sharavana Baba Ashtothram.webp"
                 alt="Download Sri Sharavana Baba Ashtothram"

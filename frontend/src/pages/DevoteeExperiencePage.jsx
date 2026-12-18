@@ -3,8 +3,8 @@ import { Play, Plus, Minus } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import MediaAudioPlay from '../components/MediaAudioPlay';
 import { DEVOTEE_EXPERIENCES } from '../data/devoteeExperiencesData';
-import { BABAJI_PAGES } from '../data/babajiData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
 import './DevoteeExperiencePage.css';
@@ -14,32 +14,24 @@ const AUDIO_ITEMS = [
     title: 'Audio-01',
     subtitle: '03/07/2019 | Bengaluru',
     image: '/images/Audio-01.webp',
-    mp3: '/audio-player?track=1',
+    mp3: '/audio/audio-01.mp3',
   },
   {
     title: 'Audio-02',
     subtitle: '14/06/2019 | Bengaluru',
     image: '/images/Audio-02.webp',
-    mp3: '/audio-player?track=2',
+    mp3: '/audio/audio-02.mp3',
   },
   {
     title: 'Audio-03',
-    subtitle: '30/11/2019 | Bengaluru',
+    subtitle: '30/11/2019 | Kerala',
     image: '/images/Audio-03.webp',
-    mp3: '/audio-player?track=3',
+    mp3: '/audio/audio-03.mp3',
   },
 ];
 
 export default function DevoteeExperiencePage() {
   const [openIndex, setOpenIndex] = useState(0);
-
-  const relatedPages = BABAJI_PAGES.filter(
-    (page) => page.slug === '/babajis-birth' || page.slug === '/babaji-mission',
-  ).map((page) =>
-    page.slug === '/babaji-mission'
-      ? { ...page, slug: '/babajis-birth#babaji-mission' }
-      : page,
-  );
 
   const toggle = (idx) => {
     setOpenIndex((cur) => (cur === idx ? -1 : idx));
@@ -130,13 +122,7 @@ export default function DevoteeExperiencePage() {
                           <span className="media-audio-meta">{audio.subtitle}</span>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        className="media-audio-play-btn"
-                        aria-label={`Play ${audio.title}`}
-                      >
-                        <Play size={16} fill="currentColor" />
-                      </button>
+                      <MediaAudioPlay src={audio.mp3} label={`Play ${audio.title}`} />
                     </div>
                   ))}
                 </div>
@@ -161,29 +147,6 @@ export default function DevoteeExperiencePage() {
                   </span>
                 </a>
               </div>
-            </div>
-          </section>
-
-          <section className="matham-mantapam-section" aria-label="Related Pages">
-            <div className="row">
-              {relatedPages.map((item) => (
-                <div key={item.slug} className="col-12 col-lg-6">
-                  <article className="matham-mantapam-card">
-                    <h2 className="matham-mantapam-title">{item.title}</h2>
-                    <div className="matham-mantapam-img-wrap">
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="matham-mantapam-img"
-                      />
-                    </div>
-                    <p className="matham-mantapam-desc">{item.cardExcerpt}</p>
-                    <a href={item.slug} className="matham-mantapam-btn">
-                      Read More
-                    </a>
-                  </article>
-                </div>
-              ))}
             </div>
           </section>
         </div>

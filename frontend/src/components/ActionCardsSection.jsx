@@ -100,7 +100,8 @@ export default function ActionCardsSection({ cards = DEFAULT_ACTION_CARDS }) {
                 <img src={card.image} alt={card.title} className="action-cards-img" />
                 <h2 className="action-cards-title">{card.title}</h2>
                 <a href={card.href} className="action-cards-btn">
-                  Read More
+                  <span className="action-cards-btn-fill" aria-hidden="true" />
+                  <span className="action-cards-btn-label">Read More</span>
                 </a>
               </div>
             </div>

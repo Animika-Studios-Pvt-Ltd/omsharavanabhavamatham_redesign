@@ -143,7 +143,7 @@
   margin-top: 28px;
 }
 
-/* Banner with concave, pointed ends; caps are masked so they share the body colour. */
+/* Solid maroon banner with concave pointed ends. */
 .babaji-btn {
   --btn-bg: #890315;
   --btn-cap: 20px;
@@ -193,6 +193,13 @@
 .babaji-btn:focus-visible {
   outline: 2px solid #890315;
   outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-card-btn-fill,
+  .action-cards-btn-fill {
+    transition: none;
+  }
 }
 
 @media (max-width: 991px) {

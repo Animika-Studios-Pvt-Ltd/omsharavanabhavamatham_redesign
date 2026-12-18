@@ -3,6 +3,7 @@ import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import MediaAudioPlay from '../components/MediaAudioPlay';
 import { BABAJI_PAGES } from '../data/babajiData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
@@ -19,19 +20,19 @@ const AUDIO_ITEMS = [
     title: 'Audio-01',
     subtitle: '03/07/2019 | Bengaluru',
     image: '/images/Audio-01.webp',
-    mp3: '/audio-player?track=1',
+    mp3: '/audio/audio-01.mp3',
   },
   {
     title: 'Audio-02',
     subtitle: '14/06/2019 | Bengaluru',
     image: '/images/Audio-02.webp',
-    mp3: '/audio-player?track=2',
+    mp3: '/audio/audio-02.mp3',
   },
   {
     title: 'Audio-03',
-    subtitle: '30/11/2019 | Bengaluru',
+    subtitle: '30/11/2019 | Kerala',
     image: '/images/Audio-03.webp',
-    mp3: '/audio-player?track=3',
+    mp3: '/audio/audio-03.mp3',
   },
 ];
 
@@ -164,13 +165,7 @@ export default function BabajiBirthPage() {
                           <span className="media-audio-meta">{audio.subtitle}</span>
                         </div>
                       </div>
-                      <button
-                        type="button"
-                        className="media-audio-play-btn"
-                        aria-label={`Play ${audio.title}`}
-                      >
-                        <Play size={16} fill="currentColor" />
-                      </button>
+                      <MediaAudioPlay src={audio.mp3} label={`Play ${audio.title}`} />
                     </div>
                   ))}
                 </div>

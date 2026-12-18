@@ -158,7 +158,13 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
             <section className="matham-media-section" aria-label="Chanting and Downloads">
               <div className="row">
                 <div className="col-12 col-md-8 media-banner-col">
-                  <a href="#chanting" className="media-banner-link">
+                  <a
+                    href="https://www.youtube.com/watch?v=PdvxsNypr_w"
+                    className="media-banner-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Sri Babaji Chanting Sri Subrahmanya Ashtothara on YouTube"
+                  >
                     <img
                       src="/images/Sri Babaji chanting  Sri Subrahmanya  Ashtothara.webp"
                       alt="Sri Babaji Chanting Sri Subrahmanya Ashtothara"
@@ -185,7 +191,12 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
                   </a>
                 </div>
                 <div className="col-12 col-md-4 media-banner-col">
-                  <a href="#download-ashtothram" className="media-banner-link media-banner-download">
+                  <a
+                    href="/downloads/sri-sharavana-baba-ashtothram.pdf"
+                    className="media-banner-link media-banner-download"
+                    download="Sri-Sharavana-Baba-Ashtothram.pdf"
+                    aria-label="Download Sri Sharavana Baba Ashtothram PDF"
+                  >
                     <img
                       src="/images/download Sri Sharavana Baba Ashtothram.webp"
                       alt="Download Sri Sharavana Baba Ashtothram"

@@ -3,17 +3,17 @@ import React from 'react';
 const TRACKS = {
   '1': {
     title: 'Audio-01 | 03/07/2019 | Bengaluru',
-    mp3: '/images/audio-3-july-2019.mp3',
+    mp3: '/audio/audio-01.mp3',
     bg: "/images/Babaji's Videos.webp",
   },
   '2': {
     title: 'Audio-02 | 14/06/2019 | Bengaluru',
-    mp3: '/images/audio-14-jun3.mp3',
+    mp3: '/audio/audio-02.mp3',
     bg: '/images/Audio-03.webp',
   },
   '3': {
-    title: 'Audio-03 | 30/11/2019 | Bengaluru',
-    mp3: '/images/sadhguru-sri-sharavana-baba-discourse-at-kerala-nov.mp3',
+    title: 'Audio-03 | 30/11/2019 | Kerala',
+    mp3: '/audio/audio-03.mp3',
     bg: '/images/download Sri Sharavana Baba Ashtothram.webp',
   },
 };
