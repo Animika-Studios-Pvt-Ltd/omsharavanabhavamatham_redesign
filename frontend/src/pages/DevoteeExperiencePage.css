@@ -107,6 +107,19 @@
   }
 }
 
+/* Clear space under action cards so Divine Voice does not sit in the stepped edge */
+.devotee-page-content .action-cards-section {
+  margin-bottom: 48px;
+}
+
+.devotee-page-content .matham-media-section {
+  margin-top: 8px;
+}
+
+.devotee-page-content .matham-media-section .media-heading {
+  margin-top: 0;
+}
+
 @media (max-width: 767px) {
   .devotee-accordion {
     padding: 6px 14px;
@@ -127,11 +140,23 @@
   .devotee-accordion-body p {
     margin-bottom: 10px;
   }
+
+  .devotee-page-content .action-cards-section {
+    margin-bottom: 40px;
+  }
+
+  .devotee-page-content .matham-media-section .media-heading {
+    margin-bottom: 14px;
+  }
 }
 
 @media (max-width: 400px) {
   .devotee-accordion-body {
     font-size: 11px;
     line-height: 1.45;
+  }
+
+  .devotee-page-content .action-cards-section {
+    margin-bottom: 36px;
   }
 }

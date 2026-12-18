@@ -9,7 +9,7 @@
 
 .scroll-reveal.is-in-view .reveal-item {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 .scroll-reveal .reveal-item.is-from-left {
@@ -22,7 +22,7 @@
 
 .scroll-reveal.is-in-view .reveal-item.is-from-left,
 .scroll-reveal.is-in-view .reveal-item.is-from-right {
-  transform: translateX(0);
+  transform: none;
 }
 
 .scroll-reveal .reveal-item.is-fade {

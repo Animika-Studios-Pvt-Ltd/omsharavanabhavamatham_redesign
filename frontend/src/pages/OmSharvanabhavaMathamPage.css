@@ -77,7 +77,7 @@
 }
 
 .matham-page-title {
-  margin: 14px 0 0;
+  margin: 0;
   font-family: 'Cinzel', serif;
   font-size: clamp(26px, 3.2vw, 36px);
   font-weight: 400;
@@ -132,12 +132,16 @@
   margin: 18px auto 0;
   max-width: 640px;
   width: 90%;
-  font-family: 'Roboto', sans-serif;
-  font-weight: 300;
+  font-family: 'Roboto', 'Poppins', sans-serif;
+  font-weight: 400;
   font-size: 18px;
   line-height: 1.7;
   letter-spacing: 0.01em;
   color: #2a2a2a;
+  text-decoration: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 .matham-intro-subtitle {
@@ -166,19 +170,29 @@
 
 .matham-intro-list ul {
   margin: 0;
-  padding-left: 1.35em;
-  list-style: disc;
-  list-style-position: outside;
+  padding-left: 0;
+  list-style: none;
 }
 
 .matham-intro-list li {
+  position: relative;
   margin: 0 0 12px;
-  padding-left: 0.2em;
-  list-style: disc;
+  padding-left: 1.15em;
+  list-style: none;
+  font-weight: 400;
+  color: #2a2a2a;
+  text-decoration: none;
 }
 
-.matham-intro-list li::marker {
-  color: #890315;
+.matham-intro-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #890315;
 }
 
 .matham-intro-list li:last-child {
@@ -526,15 +540,17 @@
 /* —— Responsive (aligned with home: 991 / 767 / 480) —— */
 @media (max-width: 991px) {
   .matham-page-content {
-    padding-top: 10px;
+    padding-top: 6px;
     padding-bottom: max(64px, calc(24px + 5vw));
   }
 
   .matham-breadcrumb {
     font-size: 13px;
-    margin-top: 0;
-    margin-bottom: 14px;
+    margin-top: 4px;
+    margin-bottom: 22px;
     gap: 5px;
+    position: relative;
+    z-index: 2;
   }
 
   .matham-breadcrumb-mid {
@@ -694,19 +710,23 @@
 
 @media (max-width: 767px) {
   .matham-page-content {
-    padding-top: 6px;
+    padding-top: 2px;
     padding-bottom: max(56px, calc(20px + 6vw));
   }
 
   .matham-breadcrumb {
     font-size: 13px;
-    margin-top: 0;
-    margin-bottom: 10px;
+    margin-top: 4px;
+    margin-bottom: 20px;
     gap: 4px;
     flex-wrap: nowrap;
+    position: relative;
+    z-index: 2;
   }
 
   .matham-breadcrumb-current {
+    flex: 1 1 auto;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -758,13 +778,25 @@
     padding-left: 12px;
     padding-right: 12px;
     box-sizing: border-box;
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
     text-align: left;
   }
 
   .matham-intro-text p {
     margin-bottom: 12px;
+  }
+
+  .matham-intro-list li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+
+  .matham-intro-list li::before {
+    top: 0.5em;
+    width: 5px;
+    height: 5px;
   }
 
   .matham-intro-closing {
@@ -941,8 +973,9 @@
   .matham-intro-text {
     padding-left: 10px;
     padding-right: 10px;
-    font-size: 10.5px;
-    line-height: 1.4;
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.5;
     text-align: left;
   }
 

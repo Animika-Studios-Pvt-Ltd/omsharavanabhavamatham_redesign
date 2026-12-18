@@ -1,13 +1,22 @@
 .action-cards-section {
   margin-bottom: 12px;
+  border: 0;
+  box-shadow: none;
 }
 
 .action-cards-panel {
   position: relative;
   overflow: hidden;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
   background: linear-gradient(180deg, #7aeff2 0%, #3ccdd1 35%, #1aaeb3 70%, #0e858a 100%);
   /* Keep content clear of 80px top/bottom stepped edges */
   padding: 100px 28px;
+  /* Avoid subpixel hairlines from compositing */
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
 .action-cards-grid {
@@ -161,20 +170,20 @@
 .action-cards-steps {
   pointer-events: none;
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -1px;
+  right: -1px;
   z-index: 2;
   display: flex;
   justify-content: space-between;
 }
 
 .action-cards-steps.is-top {
-  top: 0;
+  top: -1px;
   align-items: flex-start;
 }
 
 .action-cards-steps.is-bottom {
-  bottom: 0;
+  bottom: -1px;
   align-items: flex-end;
 }
 
@@ -182,6 +191,7 @@
   display: flex;
   flex-direction: column;
   width: 50%;
+  gap: 0;
 }
 
 .action-cards-steps-side.is-left {
@@ -194,11 +204,18 @@
 
 .action-cards-step {
   display: block;
-  height: 40px;
+  height: 41px;
+  /* Overlap stacked steps by 1px to kill subpixel seam lines */
+  margin-bottom: -1px;
   background-color: #ffffff;
+  box-shadow: 0 0 0 1px #ffffff;
   animation-duration: 2s;
   animation-fill-mode: both;
   animation-timing-function: ease;
+}
+
+.action-cards-steps-side .action-cards-step:last-child {
+  margin-bottom: 0;
 }
 
 .action-cards-step.is-short {
@@ -236,7 +253,7 @@
   }
 
   to {
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 
@@ -247,7 +264,7 @@
   }
 
   to {
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 

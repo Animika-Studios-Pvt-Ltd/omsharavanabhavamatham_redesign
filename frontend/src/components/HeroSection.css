@@ -156,8 +156,12 @@
     max-width: none;
     margin-left: 0;
     margin-right: 0;
-    margin-bottom: 56px;
+    margin-bottom: 50px;
     padding: 0;
+  }
+
+  .hero-section.is-inner .hero-motif-wrapper {
+    bottom: -30px;
   }
 
   .hero-section.is-inner .hero-banner {
@@ -197,10 +201,6 @@
     bottom: -48px;
   }
 
-  .hero-section.is-inner .hero-motif-wrapper {
-    bottom: -36px;
-  }
-
   .hero-motif-img {
     width: min(168px, 22vw);
   }
@@ -214,7 +214,7 @@
 
   .hero-section.is-inner {
     padding: 0;
-    margin-bottom: 20px;
+    margin-bottom: 38px;
   }
 
   .hero-motif-wrapper {
@@ -240,7 +240,7 @@
   .hero-section.is-inner {
     width: 100%;
     padding: 0;
-    margin-bottom: 14px;
+    margin-bottom: 34px;
   }
 
   .hero-section.is-inner .hero-banner-img {
@@ -255,6 +255,10 @@
 
   .hero-motif-wrapper {
     bottom: -28px;
+  }
+
+  .hero-section.is-inner .hero-motif-wrapper {
+    bottom: -26px;
   }
 
   .hero-motif-img {

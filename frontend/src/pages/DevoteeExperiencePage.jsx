@@ -46,7 +46,7 @@ export default function DevoteeExperiencePage() {
           useCurveMask
         />
 
-        <div className="container matham-page-content">
+        <div className="container matham-page-content devotee-page-content">
           <nav className="matham-breadcrumb" aria-label="Breadcrumb">
             <a href="/" className="matham-breadcrumb-link">
               Home
