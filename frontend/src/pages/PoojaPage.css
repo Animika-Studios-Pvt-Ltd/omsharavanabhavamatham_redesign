@@ -294,7 +294,7 @@
   }
 
   .pooja-card-title {
-    font-size: 17px;
+    font-size: 19px;
     max-width: 100%;
   }
 
@@ -326,7 +326,7 @@
   }
 
   .pooja-card-title {
-    font-size: 15px;
+    font-size: 17px;
     margin-bottom: 14px;
     max-width: 100%;
   }
@@ -357,7 +357,7 @@
   }
 
   .pooja-card-title {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .pooja-card-actions {
@@ -375,7 +375,7 @@
 
 @media (max-width: 400px) {
   .pooja-card-title {
-    font-size: 14px;
+    font-size: 16px;
     margin-bottom: 12px;
   }
 

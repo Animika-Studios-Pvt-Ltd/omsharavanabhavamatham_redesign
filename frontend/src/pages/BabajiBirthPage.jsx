@@ -93,8 +93,8 @@ export default function BabajiBirthPage() {
               Home
             </a>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span>Sri Sharavana Baba</span>
-            <span className="matham-breadcrumb-sep">&gt;</span>
+            <span className="matham-breadcrumb-mid">Sri Sharavana Baba</span>
+            <span className="matham-breadcrumb-sep matham-breadcrumb-mid">&gt;</span>
             <span className="matham-breadcrumb-current">Babaji&apos;s Birth</span>
           </nav>
 
@@ -118,12 +118,14 @@ export default function BabajiBirthPage() {
                   className="matham-heading-wrap reveal-item"
                   style={{ '--reveal-delay': '0ms' }}
                 >
-                  <img
-                    src="/images/motif-1.webp"
-                    alt=""
-                    aria-hidden="true"
-                    className="matham-heading-motif"
-                  />
+                  {sectionIndex === 0 ? (
+                    <img
+                      src="/images/motif-1.webp"
+                      alt=""
+                      aria-hidden="true"
+                      className="matham-heading-motif"
+                    />
+                  ) : null}
                   <HeadingTag
                     id={`${sectionId}-heading`}
                     className="matham-page-title"

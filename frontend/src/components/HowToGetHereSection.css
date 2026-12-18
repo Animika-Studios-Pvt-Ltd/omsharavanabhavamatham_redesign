@@ -162,7 +162,7 @@
 
 @media (max-width: 991px) {
   .how-to-get-heading {
-    font-size: 28px;
+    font-size: 30px;
     letter-spacing: 2px;
   }
 
@@ -188,7 +188,7 @@
   }
 
   .how-to-get-title {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   .how-to-get-desc {
@@ -236,11 +236,11 @@
 
 @media (max-width: 480px) {
   .how-to-get-heading {
-    font-size: 23px;
+    font-size: 26px;
   }
 
   .how-to-get-title {
-    font-size: 26px;
+    font-size: 28px;
   }
 
   .how-to-get-desc {

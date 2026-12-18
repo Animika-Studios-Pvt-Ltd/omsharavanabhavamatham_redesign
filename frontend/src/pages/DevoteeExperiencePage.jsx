@@ -52,19 +52,13 @@ export default function DevoteeExperiencePage() {
               Home
             </a>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span>Sri Sharavana Baba</span>
-            <span className="matham-breadcrumb-sep">&gt;</span>
+            <span className="matham-breadcrumb-mid">Sri Sharavana Baba</span>
+            <span className="matham-breadcrumb-sep matham-breadcrumb-mid">&gt;</span>
             <span className="matham-breadcrumb-current">Devotee Experience</span>
           </nav>
 
           <section className="matham-intro-section">
             <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
               <h1 className="matham-page-title font-serif-heading">DEVOTEE EXPERIENCE</h1>
             </div>
 

@@ -113,8 +113,25 @@
   }
 
   .devotee-accordion-header {
-    font-size: 16px;
+    font-size: 19px;
     font-weight: 500;
     gap: 10px;
+  }
+
+  .devotee-accordion-body {
+    padding: 2px 2px 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .devotee-accordion-body p {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 400px) {
+  .devotee-accordion-body {
+    font-size: 11px;
+    line-height: 1.45;
   }
 }

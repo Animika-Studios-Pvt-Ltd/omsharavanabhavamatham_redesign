@@ -210,6 +210,10 @@
 }
 
 @media (max-width: 767px) {
+  .siddars-name-heading {
+    font-size: 24px;
+  }
+
   .siddars-slider-band .row {
     min-height: 0;
   }

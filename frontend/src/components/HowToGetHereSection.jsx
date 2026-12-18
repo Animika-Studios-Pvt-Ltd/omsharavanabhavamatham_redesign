@@ -64,23 +64,16 @@ export default function HowToGetHereSection() {
   return (
     <section className="container how-to-get-section" aria-label="How To Get Here">
       <ScrollReveal>
-        <img
-          src="/images/motif-2.webp"
-          alt=""
-          aria-hidden="true"
-          className="how-to-get-motif reveal-item"
-          style={{ '--reveal-delay': '0ms' }}
-        />
         <h2
           className="how-to-get-heading reveal-item"
-          style={{ '--reveal-delay': '220ms' }}
+          style={{ '--reveal-delay': '0ms' }}
         >
           HOW TO GET HERE
         </h2>
 
         <div
           className="how-to-get-card reveal-item"
-          style={{ '--reveal-delay': '450ms' }}
+          style={{ '--reveal-delay': '220ms' }}
         >
           <div className="row">
             {TRANSPORT_OPTIONS.map((item) => (

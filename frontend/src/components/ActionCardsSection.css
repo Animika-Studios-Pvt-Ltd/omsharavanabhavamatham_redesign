@@ -292,7 +292,7 @@
   }
 
   .action-cards-title {
-    font-size: clamp(15px, 2.4vw, 20px);
+    font-size: clamp(17px, 2.6vw, 22px);
     margin-bottom: 12px;
     white-space: normal;
     line-height: 1.25;
@@ -332,7 +332,7 @@
   }
 
   .action-cards-title {
-    font-size: 17px;
+    font-size: 19px;
     max-width: none;
   }
 
@@ -376,7 +376,7 @@
   }
 
   .action-cards-title {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .action-cards-btn {
@@ -400,6 +400,6 @@
   }
 
   .action-cards-title {
-    font-size: 18px;
+    font-size: 20px;
   }
 }

@@ -44,10 +44,10 @@ export default function SocialImpactDetailPage({ slug }) {
               Home
             </a>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <a href="/social-impact" className="matham-breadcrumb-link">
+            <a href="/social-impact" className="matham-breadcrumb-link matham-breadcrumb-mid">
               Social Impact
             </a>
-            <span className="matham-breadcrumb-sep">&gt;</span>
+            <span className="matham-breadcrumb-sep matham-breadcrumb-mid">&gt;</span>
             <span className="matham-breadcrumb-current">{page.title}</span>
           </nav>
 

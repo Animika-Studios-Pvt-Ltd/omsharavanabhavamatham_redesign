@@ -37,6 +37,7 @@
 .matham-breadcrumb-current {
   font-weight: 400;
   color: #111;
+  min-width: 0;
 }
 
 /* Main Intro Section */
@@ -46,12 +47,21 @@
 
 .babaji-life-section {
   scroll-margin-top: 110px;
+  margin-bottom: 28px;
 }
 
-.babaji-life-section+.babaji-life-section {
-  margin-top: 12px;
-  padding-top: 28px;
+.babaji-life-section + .babaji-life-section {
+  margin-top: 0;
+  padding-top: 16px;
   border-top: 1px solid rgb(137 3 21 / 0.12);
+}
+
+.babaji-life-section + .babaji-life-section .matham-heading-wrap {
+  margin-bottom: 22px;
+}
+
+.babaji-life-section + .babaji-life-section .matham-page-title {
+  margin-top: 4px;
 }
 
 .matham-heading-wrap {
@@ -516,17 +526,23 @@
 /* —— Responsive (aligned with home: 991 / 767 / 480) —— */
 @media (max-width: 991px) {
   .matham-page-content {
-    padding-top: 28px;
+    padding-top: 10px;
     padding-bottom: max(64px, calc(24px + 5vw));
   }
 
   .matham-breadcrumb {
-    font-size: 14px;
-    margin-bottom: 22px;
+    font-size: 13px;
+    margin-top: 0;
+    margin-bottom: 14px;
+    gap: 5px;
+  }
+
+  .matham-breadcrumb-mid {
+    display: none;
   }
 
   .matham-heading-wrap {
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
 
   .matham-heading-motif {
@@ -534,7 +550,7 @@
   }
 
   .matham-page-title {
-    font-size: clamp(22px, 3.2vw, 30px);
+    font-size: clamp(26px, 3.6vw, 32px);
     letter-spacing: 0.1em;
   }
 
@@ -577,7 +593,7 @@
   }
 
   .matham-action-title {
-    font-size: clamp(15px, 2.2vw, 20px);
+    font-size: clamp(17px, 2.4vw, 22px);
   }
 
   .matham-action-btn {
@@ -590,7 +606,7 @@
   }
 
   .matham-media-section .media-heading {
-    font-size: 22px;
+    font-size: 24px;
     letter-spacing: 2px;
   }
 
@@ -662,7 +678,7 @@
   }
 
   .matham-mantapam-title {
-    font-size: clamp(20px, 3vw, 26px);
+    font-size: clamp(22px, 3.2vw, 28px);
   }
 
   .matham-mantapam-desc {
@@ -678,13 +694,22 @@
 
 @media (max-width: 767px) {
   .matham-page-content {
+    padding-top: 6px;
     padding-bottom: max(56px, calc(20px + 6vw));
   }
 
   .matham-breadcrumb {
-    font-size: 15px;
-    margin-top: 4px;
-    margin-bottom: 20px;
+    font-size: 13px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    gap: 4px;
+    flex-wrap: nowrap;
+  }
+
+  .matham-breadcrumb-current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .matham-heading-motif {
@@ -692,12 +717,32 @@
   }
 
   .matham-page-title {
-    font-size: 22px;
+    font-size: 26px;
     letter-spacing: 0.08em;
+  }
+
+  .matham-media-section .media-heading {
+    font-size: 22px;
+  }
+
+  .matham-mantapam-title {
+    font-size: 24px;
   }
 
   .matham-intro-section {
     margin-bottom: 28px;
+  }
+
+  .babaji-life-section {
+    margin-bottom: 18px;
+  }
+
+  .babaji-life-section + .babaji-life-section {
+    padding-top: 12px;
+  }
+
+  .babaji-life-section + .babaji-life-section .matham-heading-wrap {
+    margin-bottom: 16px;
   }
 
   .matham-intro-image-wrap {
@@ -705,10 +750,21 @@
   }
 
   .matham-intro-text {
+    width: 100%;
+    max-width: none;
     margin-top: 16px;
-    padding-left: 14px;
-    padding-right: 14px;
-    font-size: 15px;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+    font-size: 11px;
+    line-height: 1.45;
+    text-align: left;
+  }
+
+  .matham-intro-text p {
+    margin-bottom: 12px;
   }
 
   .matham-intro-closing {
@@ -857,7 +913,8 @@
 @media (max-width: 480px) {
   .matham-breadcrumb {
     font-size: 12px;
-    gap: 4px;
+    gap: 3px;
+    margin-bottom: 8px;
   }
 
   .matham-heading-motif {
@@ -865,15 +922,28 @@
   }
 
   .matham-page-title {
-    font-size: 18px;
-    letter-spacing: 0.06em;
+    font-size: 22px;
+    letter-spacing: 0.07em;
+  }
+
+  .matham-media-section .media-heading {
+    font-size: 20px;
+  }
+
+  .matham-mantapam-title {
+    font-size: 22px;
+  }
+
+  .matham-action-title {
+    font-size: 20px;
   }
 
   .matham-intro-text {
-    padding-left: 12px;
-    padding-right: 12px;
-    font-size: 14px;
-    line-height: 1.6;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 10.5px;
+    line-height: 1.4;
+    text-align: left;
   }
 
   .matham-intro-closing {
@@ -888,10 +958,6 @@
 
   .matham-action-img {
     width: 130px;
-  }
-
-  .matham-action-title {
-    font-size: 18px;
   }
 
   .matham-action-btn {

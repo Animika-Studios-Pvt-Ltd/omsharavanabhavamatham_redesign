@@ -366,6 +366,10 @@
     padding-inline: 4px;
   }
 
+  .enquire-title {
+    font-size: 26px;
+  }
+
   .enquire-form-wrap {
     max-width: none;
   }

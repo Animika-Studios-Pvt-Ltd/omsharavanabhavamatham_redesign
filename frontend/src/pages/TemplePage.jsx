@@ -29,8 +29,8 @@ export default function TemplePage({ slug }) {
               Home
             </a>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span>Temples</span>
-            <span className="matham-breadcrumb-sep">&gt;</span>
+            <span className="matham-breadcrumb-mid">Temples</span>
+            <span className="matham-breadcrumb-sep matham-breadcrumb-mid">&gt;</span>
             <span className="matham-breadcrumb-current">{temple.title}</span>
           </nav>
 

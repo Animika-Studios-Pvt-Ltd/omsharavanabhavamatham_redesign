@@ -151,12 +151,14 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
           className="matham-heading-wrap reveal-item"
           style={{ '--reveal-delay': '0ms' }}
         >
-          <img
-            src="/images/motif-1.webp"
-            alt=""
-            aria-hidden="true"
-            className="matham-heading-motif"
-          />
+          {sectionIndex === 0 ? (
+            <img
+              src="/images/motif-1.webp"
+              alt=""
+              aria-hidden="true"
+              className="matham-heading-motif"
+            />
+          ) : null}
           <HeadingTag id={`${sectionId}-heading`} className="matham-page-title">
             {section.heading}
           </HeadingTag>
@@ -215,8 +217,8 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
               Home
             </a>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span>Matham</span>
-            <span className="matham-breadcrumb-sep">&gt;</span>
+            <span className="matham-breadcrumb-mid">Matham</span>
+            <span className="matham-breadcrumb-sep matham-breadcrumb-mid">&gt;</span>
             <span className="matham-breadcrumb-current">{pageTitle}</span>
           </nav>
 
