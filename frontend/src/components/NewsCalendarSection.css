@@ -38,15 +38,25 @@
 }
 
 .news-list {
+  position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
+  max-height: 365px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.news-list::-webkit-scrollbar {
+  display: none;
 }
 
 .news-item {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -60,6 +70,21 @@
 
 .news-item:hover {
   background-color: #ffffff;
+}
+
+.news-item-highlighted {
+  background-color: #ffffff;
+  border-color: #890315;
+  box-shadow: 0 2px 10px rgb(137 3 21 / 0.2);
+}
+
+.news-item-highlighted .news-date-badge {
+  background-color: #890315;
+}
+
+.news-item-highlighted .news-item-title {
+  color: #7a1c1c;
+  font-weight: 700;
 }
 
 .news-item-left {
@@ -97,20 +122,6 @@
   font-size: 15px;
   font-weight: 500;
   color: #7d423c;
-}
-
-.news-item-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background-color: #fad782;
-  color: #d86a36;
-  font-size: 14px;
-  font-weight: 700;
-  flex-shrink: 0;
 }
 
 /* Calendar Card */
@@ -200,13 +211,26 @@
 }
 
 .calendar-day-cell {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 4px;
+  padding: 6px 4px 11px;
   border-top: 1px solid #f5ecdc;
   border-right: 1px solid #f5ecdc;
+}
+
+.calendar-event-dot {
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #890315;
+  pointer-events: none;
 }
 
 .calendar-day-cell:nth-child(7n) {
@@ -301,11 +325,6 @@
     padding-right: 10px;
   }
 
-  .news-item-arrow {
-    width: 32px;
-    height: 32px;
-  }
-
   .calendar-day-btn {
     width: 28px;
     height: 28px;
@@ -318,7 +337,7 @@
 }
 
 @media (max-width: 767px) {
-  .news-calendar-col + .news-calendar-col {
+  .news-calendar-col+.news-calendar-col {
     margin-top: 48px;
   }
 
@@ -365,7 +384,13 @@
   }
 
   .calendar-day-cell {
-    padding: 5px 2px;
+    padding: 4px 2px 10px;
+  }
+
+  .calendar-event-dot {
+    bottom: 2px;
+    width: 4px;
+    height: 4px;
   }
 
   .calendar-day-btn {

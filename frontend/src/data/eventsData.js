@@ -138,17 +138,8 @@ const SHORT_MONTHS = [
   'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC',
 ];
 
-export function getUpcomingEvents(count = 5) {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  const todayISO = `${y}-${m}-${d}`;
-
-  const upcoming = EVENTS_2027.filter((ev) => ev.date >= todayISO);
-  const list = (upcoming.length > 0 ? upcoming : EVENTS_2027).slice(0, count);
-
-  return list.map((ev) => {
+export function formatEvents(events) {
+  return events.map((ev) => {
     const [, mm, dd] = ev.date.split('-');
     return {
       date: ev.date,
@@ -157,4 +148,32 @@ export function getUpcomingEvents(count = 5) {
       title: ev.title,
     };
   });
+}
+
+export function parseEventsCsv(csvText) {
+  const lines = csvText.trim().split(/\r?\n/);
+  const parsed = [];
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    const match = line.match(/^"[^"]*","([^"]+)","([^"]+)"$/);
+    if (match) {
+      parsed.push({ date: match[1].trim(), title: match[2].trim() });
+    }
+  }
+  return parsed;
+}
+
+export function getUpcomingEvents(count = 5, events = EVENTS_2027) {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  const todayISO = `${y}-${m}-${d}`;
+
+  const upcoming = events.filter((ev) => ev.date >= todayISO);
+  const source = upcoming.length > 0 ? upcoming : events;
+  const list = count == null ? source : source.slice(0, count);
+
+  return formatEvents(list);
 }
