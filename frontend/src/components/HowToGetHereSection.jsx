@@ -42,17 +42,18 @@ export default function HowToGetHereSection() {
       return undefined;
     }
 
+    /* One-shot colour fade — scrub made scrolling into the footer feel stuck */
     const ctx = gsap.context(() => {
       gsap.set(mapImg, { filter: 'grayscale(1)' });
 
       gsap.to(mapImg, {
         filter: 'grayscale(0)',
-        ease: 'none',
+        duration: 1.1,
+        ease: 'power2.out',
         scrollTrigger: {
           trigger: scene,
-          start: 'top 78%',
-          end: 'center 38%',
-          scrub: 0.7,
+          start: 'top 75%',
+          once: true,
         },
       });
     }, scene);
@@ -120,6 +121,9 @@ export default function HowToGetHereSection() {
               src="/images/map copy.webp"
               alt="Palakkad Ashram Location Map"
               className="how-to-get-map-img"
+              width={1162}
+              height={718}
+              decoding="async"
             />
           </div>
         </div>

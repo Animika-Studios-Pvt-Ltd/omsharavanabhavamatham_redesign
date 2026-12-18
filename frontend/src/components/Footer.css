@@ -1,7 +1,9 @@
-/* Overlap scales with footer.webp (1920px wide), whose top is transparent sky. */
+/* Overlap scales with footer.webp (1920×303), whose top is transparent sky. */
 .footer-section {
   width: 100%;
-  margin-top: max(-128px, -6.67vw);
+  margin-top: max(-96px, -5vw);
+  /* Avoid browser scroll-anchoring jumps when nearby images finish loading */
+  overflow-anchor: none;
 }
 
 .footer-silhouette-wrapper {
@@ -11,12 +13,16 @@
   display: flex;
   justify-content: center;
   margin-bottom: 0;
+  /* Reserve space before the webp loads — stops footer CLS */
+  aspect-ratio: 1920 / 303;
 }
 
 .footer-silhouette-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
 }
 
 .footer-bar {
@@ -221,7 +227,7 @@
 
 @media (max-width: 480px) {
   .footer-section {
-    margin-top: max(-96px, -18vw);
+    margin-top: max(-64px, -12vw);
   }
 
   .footer-bar {

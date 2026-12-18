@@ -117,19 +117,23 @@
   position: relative;
   z-index: 1;
   margin-top: -178px;
+  /* Keep map→footer scroll smooth; don't fight browser scroll anchoring */
+  overflow-anchor: none;
 }
 
 .how-to-get-map-scene {
   position: relative;
   overflow: visible;
+  width: 100%;
+  aspect-ratio: 1162 / 718;
 }
 
 .how-to-get-map-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   filter: grayscale(1);
-  will-change: filter;
 }
 
 @media (max-width: 1199px) {
