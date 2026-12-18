@@ -294,7 +294,7 @@
   }
 
   .pooja-card-title {
-    font-size: 19px;
+    font-size: 20px;
     max-width: 100%;
   }
 
@@ -306,8 +306,12 @@
 
   .pooja-btn {
     --btn-cap: 10px;
-    font-size: 12px;
+    font-size: 13px;
     padding: 7px 11px;
+  }
+
+  .pooja-sevas-btn {
+    font-size: 13px;
   }
 }
 
@@ -326,7 +330,7 @@
   }
 
   .pooja-card-title {
-    font-size: 17px;
+    font-size: 19px;
     margin-bottom: 14px;
     max-width: 100%;
   }
@@ -339,8 +343,12 @@
 
   .pooja-btn {
     --btn-cap: 9px;
-    font-size: 11px;
-    padding: 6px 9px;
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+
+  .pooja-sevas-btn {
+    font-size: 13px;
   }
 }
 
@@ -357,7 +365,7 @@
   }
 
   .pooja-card-title {
-    font-size: 18px;
+    font-size: 20px;
   }
 
   .pooja-card-actions {
@@ -368,14 +376,18 @@
 
   .pooja-btn {
     --btn-cap: 11px;
-    font-size: 13px;
+    font-size: 14px;
     padding: 8px 12px;
+  }
+
+  .pooja-sevas-btn {
+    font-size: 13px;
   }
 }
 
 @media (max-width: 400px) {
   .pooja-card-title {
-    font-size: 16px;
+    font-size: 18px;
     margin-bottom: 12px;
   }
 
@@ -385,8 +397,12 @@
 
   .pooja-btn {
     --btn-cap: 9px;
-    font-size: 12px;
+    font-size: 13px;
     padding: 7px 10px;
+  }
+
+  .pooja-sevas-btn {
+    font-size: 12px;
   }
 }
 
@@ -405,6 +421,24 @@
 
 .social-impact-copy p:last-child {
   margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .social-impact-copy p {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 767px) {
+  .social-impact-copy p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-impact-copy p {
+    font-size: 15px;
+  }
 }
 
 .pooja-grid + .social-impact-copy {

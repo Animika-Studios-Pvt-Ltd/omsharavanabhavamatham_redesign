@@ -4,7 +4,8 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 30;
+  /* Above page dropdowns (pooja sevas / Book a pooja ~40–50); below modals (~1200+) */
+  z-index: 200;
   display: flex;
   justify-content: center;
   padding-left: 32px;
