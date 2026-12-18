@@ -28,14 +28,9 @@ const INITIAL_FORM = {
   message: '',
 };
 
-const VOLUNTEER_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbxHmRcV12h3WzmPFda_1pdBpiq8eg9Hu6gqI3YIBiJKdy0QQ97B8T6c9WhPFbpLpRUrrg/exec';
-
 export default function BecomeVolunteerPage() {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const updateField = (field) => (event) => {
@@ -95,9 +90,9 @@ export default function BecomeVolunteerPage() {
     return nextErrors;
   };
 
-  const handleSubmit = async (event) => {
+  const handleSubmit = (event) => {
     event.preventDefault();
-    if (!canSubmit || submitting) return;
+    if (!canSubmit) return;
     const nextErrors = validateForm();
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -105,30 +100,8 @@ export default function BecomeVolunteerPage() {
       return;
     }
     setErrors({});
-    setSubmitError('');
-    setSubmitting(true);
-    try {
-      await fetch(VOLUNTEER_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-          services: form.services,
-          startDate: form.startDate,
-          endDate: form.endDate,
-          message: form.message.trim(),
-        }),
-      });
-      setSubmitted(true);
-      setForm(INITIAL_FORM);
-    } catch {
-      setSubmitError('Unable to submit your registration right now. Please try again.');
-    } finally {
-      setSubmitting(false);
-    }
+    setSubmitted(true);
+    setForm(INITIAL_FORM);
   };
 
   return (
@@ -300,14 +273,8 @@ export default function BecomeVolunteerPage() {
                   />
                 </label>
 
-                {submitError && (
-                  <p className="enquire-error" role="alert">
-                    {submitError}
-                  </p>
-                )}
-
-                <button type="submit" className="enquire-submit" disabled={!canSubmit || submitting}>
-                  {submitting ? 'Submitting...' : 'Submit'}
+                <button type="submit" className="enquire-submit" disabled={!canSubmit}>
+                  Submit
                 </button>
               </form>
             </div>
