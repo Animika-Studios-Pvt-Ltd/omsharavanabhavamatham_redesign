@@ -166,6 +166,29 @@
 }
 
 @media (max-width: 767px) {
+  /*
+    footer.webp is a wide 1920 canvas; the arch only fills the center third.
+    Zoom the image (~2.4×) and give the wrapper matching height so the full
+    silhouette shows — a short wrapper was cropping it into a thin ornament strip.
+  */
+  .footer-silhouette-wrapper {
+    display: block;
+    aspect-ratio: unset;
+    height: calc(100vw * 303 / 1920 * 2.4);
+    overflow: hidden;
+  }
+
+  .footer-silhouette-img {
+    display: block;
+    width: 240%;
+    max-width: none;
+    height: auto;
+    object-fit: fill;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
   .footer-bar {
     padding: 20px 12px 12px;
     text-align: center;
@@ -228,6 +251,14 @@
 @media (max-width: 480px) {
   .footer-section {
     margin-top: max(-64px, -12vw);
+  }
+
+  .footer-silhouette-wrapper {
+    height: calc(100vw * 303 / 1920 * 2.6);
+  }
+
+  .footer-silhouette-img {
+    width: 260%;
   }
 
   .footer-bar {

@@ -162,6 +162,12 @@
 
 .matham-intro-text p {
   margin: 0 0 16px;
+  font-family: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: inherit;
 }
 
 .matham-intro-text p:last-child {
@@ -390,6 +396,7 @@
 
 /* Mantapam / related 2-column section */
 .matham-mantapam-section {
+  margin-top: 12px;
   margin-bottom: 36px;
 }
 
