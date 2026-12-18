@@ -39,12 +39,12 @@ export default function Footer() {
                 style={{ '--reveal-delay': '0ms' }}
               >
                 <ul className="footer-links">
-                  <li><a href="#sitemap" className="footer-link">Sitemap</a></li>
-                  <li><a href="#divine-voice" className="footer-link">Divine Voice</a></li>
-                  <li><a href="#babaji" className="footer-link">Sri Sharavana Baba</a></li>
-                  <li><a href="#matham" className="footer-link">Matham</a></li>
-                  <li><a href="#ashrams" className="footer-link">Ashrams &amp; Centres</a></li>
-                  <li><a href="#temples" className="footer-link">Temples</a></li>
+                  <li><a href="/sitemap" className="footer-link">Sitemap</a></li>
+                  <li><a href="/#media" className="footer-link">Divine Voice</a></li>
+                  <li><a href="/babajis-birth" className="footer-link">Sri Sharavana Baba</a></li>
+                  <li><a href="/om-sharvanababa-matham" className="footer-link">Matham</a></li>
+                  <li><a href="/#how-to-get-here" className="footer-link">Ashrams &amp; Centres</a></li>
+                  <li><a href="/sri-maha-ganapathi-temple" className="footer-link">Temples</a></li>
                 </ul>
               </div>
 
@@ -58,13 +58,13 @@ export default function Footer() {
                   <span className="footer-sep">|</span>
                   <a href="/pooja" className="footer-link">Book a Pooja online</a>
                   <span className="footer-sep">|</span>
-                  <a href="#donate" className="footer-link">Donate online</a>
+                  <a href="/social-impact" className="footer-link">Donate online</a>
                   <span className="footer-sep">|</span>
-                  <a href="#register" className="footer-link">Register</a>
+                  <a href="/become-a-volunteer" className="footer-link">Register</a>
                 </div>
                 <ul className="footer-links">
-                  <li><a href="#social-impact" className="footer-link">Social Impact</a></li>
-                  <li><a href="#activities" className="footer-link">Activities</a></li>
+                  <li><a href="/social-impact" className="footer-link">Social Impact</a></li>
+                  <li><a href="/#news-calendar" className="footer-link">Activities</a></li>
                   <li><a href="/youth-wing" className="footer-link">Youth Wing</a></li>
                 </ul>
               </div>

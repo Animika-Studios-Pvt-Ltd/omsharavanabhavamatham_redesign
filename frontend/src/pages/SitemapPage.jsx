@@ -1,0 +1,108 @@
+import React from 'react';
+import HeroSection from '../components/HeroSection';
+import Footer from '../components/Footer';
+import { TEMPLES_LIST } from '../data/templesData';
+import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
+import './OmSharvanabhavaMathamPage.css';
+
+const SITEMAP_GROUPS = [
+  {
+    title: 'Main Pages',
+    links: [
+      { label: 'Home', href: '/' },
+      { label: 'Pooja', href: '/pooja' },
+      { label: 'Social Impact', href: '/social-impact' },
+      { label: 'Youth Wing', href: '/youth-wing' },
+      { label: 'Become a Volunteer', href: '/become-a-volunteer' },
+      { label: 'Contact Us', href: '/contact-us' },
+      { label: "Babaji's Divine Voice", href: '/#media' },
+    ],
+  },
+  {
+    title: 'Sri Sharavana Baba',
+    links: [
+      { label: "Babaji's Birth", href: '/babajis-birth' },
+      { label: 'Education', href: '/education' },
+      { label: 'Growing Years', href: '/growing-years' },
+      { label: "Babaji's Mission", href: '/babaji-mission' },
+      { label: 'Life of Babaji', href: '/life-of-babaji' },
+      { label: 'Devotee Experiences', href: '/devotees-experience' },
+    ],
+  },
+  {
+    title: 'Matham',
+    links: [
+      { label: 'Om Sharvanababa Matham', href: '/om-sharvanababa-matham' },
+      { label: 'Sri Saraswathi Mantapam', href: '/sri-saraswathi-mantapam' },
+      { label: 'Sri Lakshmi Mantapam', href: '/sri-lakshmi-mantapam' },
+      { label: 'Satchitanandam Hall', href: '/satchitanandam-hall' },
+      { label: 'Ashram Facilities', href: '/facilities' },
+    ],
+  },
+  {
+    title: 'Temples',
+    links: [
+      ...TEMPLES_LIST.map((t) => ({ label: t.title, href: t.slug })),
+      { label: 'Sri Siddars', href: '/sri-siddars' },
+    ],
+  },
+  {
+    title: 'Social Impact Initiatives',
+    links: SOCIAL_IMPACT_PAGES.map((s) => ({ label: s.title, href: s.slug })),
+  },
+];
+
+export default function SitemapPage() {
+  return (
+    <div className="app-container">
+      <main>
+        <HeroSection
+          bannerSrc="/images/inner-page-banner-1.webp?v=2"
+          bannerAlt="Sitemap"
+          useCurveMask
+        />
+
+        <div className="container matham-page-content">
+          <nav className="matham-breadcrumb" aria-label="Breadcrumb">
+            <a href="/" className="matham-breadcrumb-link">
+              Home
+            </a>
+            <span className="matham-breadcrumb-sep">&gt;</span>
+            <span className="matham-breadcrumb-current">Sitemap</span>
+          </nav>
+
+          <section className="matham-intro-section">
+            <div className="matham-heading-wrap">
+              <img
+                src="/images/motif-1.webp"
+                alt=""
+                aria-hidden="true"
+                className="matham-heading-motif"
+              />
+              <h1 className="matham-page-title font-serif-heading">SITEMAP</h1>
+            </div>
+
+            <div className="row">
+              {SITEMAP_GROUPS.map((group) => (
+                <div key={group.title} className="col-12 col-md-4 mb-4">
+                  <h2 className="matham-mantapam-title font-serif-heading">{group.title}</h2>
+                  <ul className="list-unstyled">
+                    {group.links.map((item) => (
+                      <li key={item.href + item.label} className="mb-2">
+                        <a href={item.href} className="matham-breadcrumb-link">
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

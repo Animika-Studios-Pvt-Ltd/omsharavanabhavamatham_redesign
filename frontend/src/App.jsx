@@ -10,7 +10,6 @@ import Footer from './components/Footer';
 import OmSharvanabhavaMathamPage from './pages/OmSharvanabhavaMathamPage';
 import BabajiBirthPage from './pages/BabajiBirthPage';
 import DevoteeExperiencePage from './pages/DevoteeExperiencePage';
-import AudioPlayerPage from './pages/AudioPlayerPage';
 import TemplePage from './pages/TemplePage';
 import SriSiddarsPage from './pages/SriSiddarsPage';
 import PoojaPage from './pages/PoojaPage';
@@ -19,6 +18,7 @@ import SocialImpactDetailPage from './pages/SocialImpactDetailPage';
 import ContactUsPage from './pages/ContactUsPage';
 import YouthWingPage from './pages/YouthWingPage';
 import BecomeVolunteerPage from './pages/BecomeVolunteerPage';
+import SitemapPage from './pages/SitemapPage';
 import { SOCIAL_IMPACT_PAGES } from './data/socialImpactData';
 import { TEMPLES_LIST } from './data/templesData';
 import { BABAJI_PAGES } from './data/babajiData';
@@ -46,10 +46,6 @@ export default function App() {
     MATHAM_PAGES.some((page) => page.slug === pathname)
   ) {
     return <OmSharvanabhavaMathamPage slug={pathname} />;
-  }
-
-  if (pathname === '/audio-player') {
-    return <AudioPlayerPage />;
   }
 
   if (pathname === '/devotees-experience') {
@@ -94,6 +90,10 @@ export default function App() {
 
   if (pathname === '/contact-us') {
     return <ContactUsPage />;
+  }
+
+  if (pathname === '/sitemap') {
+    return <SitemapPage />;
   }
 
   if (pathname === '/youth-wing') {
