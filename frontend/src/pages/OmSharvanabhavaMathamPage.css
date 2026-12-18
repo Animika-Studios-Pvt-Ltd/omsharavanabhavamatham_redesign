@@ -129,9 +129,9 @@
 }
 
 .matham-intro-text {
-  margin: 18px auto 0;
-  max-width: 640px;
-  width: 90%;
+  margin: 18px 0 0;
+  max-width: none;
+  width: 100%;
   font-family: 'Roboto', 'Poppins', sans-serif;
   font-weight: 400;
   font-size: 18px;
@@ -239,8 +239,17 @@ p.matham-intro-text.matham-intro-subtitle {
 }
 
 .matham-actions-box {
-  background: url('/images/Book a Pooja bg.webp') center / 100% 100% no-repeat;
+  background: linear-gradient(180deg, #7aeff2 0%, #3ccdd1 35%, #1aaeb3 70%, #0e858a 100%);
   padding: 48px 20px 56px;
+}
+
+.matham-actions-box > .row {
+  align-items: stretch;
+}
+
+.matham-actions-box > .row > [class*='col-'] {
+  display: flex;
+  flex-direction: column;
 }
 
 .matham-action-item {
@@ -248,7 +257,9 @@ p.matham-intro-text.matham-intro-subtitle {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  height: 100%;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 100%;
 }
 
 .matham-action-item .matham-action-btn {
@@ -266,11 +277,18 @@ p.matham-intro-text.matham-intro-subtitle {
 .matham-action-title {
   margin: 0 0 14px;
   font-family: 'Forum', serif;
-  font-size: clamp(16px, 1.6vw, 22px);
+  font-size: clamp(16px, 1.55vw, 20px);
   font-weight: 400;
   color: #ffffff;
   letter-spacing: 0.3px;
-  white-space: nowrap;
+  line-height: 1.25;
+  white-space: normal;
+  max-width: 11em;
+  min-height: calc(1.25em * 2);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-align: center;
 }
 
 /* Banner with concave pointed ends — same as home services-card-btn */
@@ -821,8 +839,7 @@ p.matham-intro-text.matham-intro-subtitle {
   .matham-actions-box {
     width: 100%;
     border-radius: 24px;
-    background-image: linear-gradient(180deg, #4fd4dc 0%, #17a8a4 100%);
-    background-size: auto;
+    background: linear-gradient(180deg, #7aeff2 0%, #3ccdd1 35%, #1aaeb3 70%, #0e858a 100%);
     padding: 40px 16px 36px;
   }
 

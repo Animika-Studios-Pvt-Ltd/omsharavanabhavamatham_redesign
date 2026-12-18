@@ -73,7 +73,7 @@ export default function ActionCardsSection({ cards = DEFAULT_ACTION_CARDS }) {
           observer.disconnect();
         }
       },
-      { threshold: 0.25, rootMargin: '0px 0px -10% 0px' },
+      { threshold: 0.15, rootMargin: '0px 0px -5% 0px' },
     );
 
     observer.observe(el);

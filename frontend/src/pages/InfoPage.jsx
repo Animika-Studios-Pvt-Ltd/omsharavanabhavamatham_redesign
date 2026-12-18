@@ -1,31 +1,9 @@
 import React from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import ActionCardsSection from '../components/ActionCardsSection';
 import { LEGAL_PAGES } from '../data/legalPagesData';
 import './OmSharvanabhavaMathamPage.css';
-
-const ACTION_CARDS = [
-  {
-    title: 'Book a Pooja',
-    image: '/images/Book a Pooja.webp',
-    href: '/pooja',
-  },
-  {
-    title: 'Donate for a Cause',
-    image: '/images/Donate for a Cause.webp',
-    href: '/social-impact',
-  },
-  {
-    title: 'Become a Volunteer',
-    image: '/images/Become a Volunteer.webp',
-    href: '/become-a-volunteer',
-  },
-  {
-    title: 'Youth Wing',
-    image: '/images/Youth Wing.webp',
-    href: '/youth-wing',
-  },
-];
 
 export default function InfoPage({ slug }) {
   const page = LEGAL_PAGES.find((item) => item.slug === slug) || LEGAL_PAGES[0];
@@ -66,25 +44,7 @@ export default function InfoPage({ slug }) {
             </div>
           </section>
 
-          <section className="matham-actions-section" aria-label="Quick Actions">
-            <div className="matham-actions-box">
-              <div className="row">
-                {ACTION_CARDS.map((card) => (
-                  <div key={card.title} className="col-12 col-sm-6 col-md-3">
-                    <div className="matham-action-item">
-                      <div className="matham-action-teardrop">
-                        <img src={card.image} alt={card.title} className="matham-action-img" />
-                      </div>
-                      <h2 className="matham-action-title">{card.title}</h2>
-                      <a href={card.href} className="matham-action-btn">
-                        Read More
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          <ActionCardsSection />
         </div>
       </main>
 

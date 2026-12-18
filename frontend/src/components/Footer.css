@@ -44,12 +44,24 @@
   padding: 0;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
+  text-align: left;
+}
+
+.footer-links li {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
 }
 
 .footer-link {
+  display: block;
+  width: 100%;
   font-size: 19px;
   color: #ffffff;
+  text-align: left;
   text-decoration: none;
   transition: opacity 150ms ease;
 }
@@ -195,6 +207,9 @@
   }
 
   .footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: 14px;
   }
 
@@ -202,9 +217,19 @@
     margin-bottom: 4px;
   }
 
+  /* Center the link block, but keep every line on one left edge */
   .footer-links {
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .footer-links li,
+  .footer-link {
+    text-align: left;
   }
 
   .footer-inline-links {
