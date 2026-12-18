@@ -15,19 +15,20 @@ function YoutubeClassicIcon() {
 export default function Footer() {
   return (
     <footer className="footer-section">
-      <ScrollReveal className="footer-reveal" threshold={0.12}>
-        {/* Top Temple & Peacock Silhouette */}
-        <div
-          className="footer-silhouette-wrapper reveal-item"
-          style={{ '--reveal-delay': '0ms' }}
-        >
-          <img
-            src="/images/footer.webp"
-            alt="Shree Sharavana Baba Foundation Temple Silhouette"
-            className="footer-silhouette-img"
-          />
-        </div>
+      {/* Silhouette stays visible — hiding it made a long empty scroll gap */}
+      <div className="footer-silhouette-wrapper">
+        <img
+          src="/images/footer.webp"
+          alt="Shree Sharavana Baba Foundation Temple Silhouette"
+          className="footer-silhouette-img"
+        />
+      </div>
 
+      <ScrollReveal
+        className="footer-reveal"
+        threshold={0.05}
+        rootMargin="120px 0px 0px 0px"
+      >
         {/* Main Teal Footer Bar */}
         <div className="footer-bar">
           <div className="container">
@@ -35,7 +36,7 @@ export default function Footer() {
               {/* Column 1 */}
               <div
                 className="col-12 col-md-6 col-lg-2 footer-col reveal-item is-from-left"
-                style={{ '--reveal-delay': '120ms' }}
+                style={{ '--reveal-delay': '0ms' }}
               >
                 <ul className="footer-links">
                   <li><a href="#sitemap" className="footer-link">Sitemap</a></li>
@@ -111,7 +112,7 @@ export default function Footer() {
 
         <div
           className="footer-bottom-bar reveal-item"
-          style={{ '--reveal-delay': '400ms' }}
+          style={{ '--reveal-delay': '280ms' }}
         >
           <div className="container footer-bottom-inner">
             <p className="footer-copyright">

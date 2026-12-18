@@ -1,5 +1,5 @@
 .action-cards-section {
-  margin-bottom: 40px;
+  margin-bottom: 12px;
 }
 
 .action-cards-panel {
@@ -272,7 +272,7 @@
 /* ≤991 / ~800: 2×2 grid (col-sm-6), titles can wrap so columns stay full width */
 @media (max-width: 991px) {
   .action-cards-section {
-    margin-bottom: 32px;
+    margin-bottom: 8px;
   }
 
   .action-cards-panel {

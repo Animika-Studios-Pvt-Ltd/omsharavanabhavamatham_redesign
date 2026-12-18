@@ -1,8 +1,8 @@
 /* Width matches home sections via Bootstrap .container (1140px / 1320px).
-   Extra bottom space clears the footer silhouette (negative margin-top). */
+   Bottom padding matches footer overlap so the gap after action cards stays short. */
 .matham-page-content {
   padding-top: 0;
-  padding-bottom: max(168px, calc(52px + 6.67vw));
+  padding-bottom: max(72px, calc(28px + 4vw));
 }
 
 /* Breadcrumb */
@@ -516,7 +516,7 @@
 @media (max-width: 991px) {
   .matham-page-content {
     padding-top: 28px;
-    padding-bottom: max(140px, calc(48px + 8vw));
+    padding-bottom: max(64px, calc(24px + 5vw));
   }
 
   .matham-breadcrumb {
@@ -677,7 +677,7 @@
 
 @media (max-width: 767px) {
   .matham-page-content {
-    padding-bottom: max(120px, calc(40px + 10vw));
+    padding-bottom: max(56px, calc(20px + 6vw));
   }
 
   .matham-breadcrumb {

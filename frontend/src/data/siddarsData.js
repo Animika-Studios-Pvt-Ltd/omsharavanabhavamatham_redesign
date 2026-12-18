@@ -203,7 +203,7 @@ export const SIDDARS_LIST = [
     contributions: 'Siddha Philosophy',
     description:
       'Paambatti is one of the 18 yoga siddhas. He was initiated by Sattaimuni. His contributions include siddha philosophy. He has attained samadhi at Harisankaran kovil. He was originally a snake charmer before he met his guru Sattaimuni. Later, after being initiated by his guru, due to his intense sadhana he has become a siddha.',
-    image: '/images/siddar.webp',
+    image: '/images/17-SRI PAAMBATTI.webp',
   },
   {
     heading: 'SRI MACCHAMUNI',

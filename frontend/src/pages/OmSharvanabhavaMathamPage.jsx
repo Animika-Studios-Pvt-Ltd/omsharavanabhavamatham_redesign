@@ -131,9 +131,9 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
     return undefined;
   }, [isOverviewPage, isFacilitiesPage, slug]);
 
-  const renderSection = (section, sectionIndex, { forceH2 = false } = {}) => {
+  const renderSection = (section, sectionIndex) => {
     const sectionId = sectionIdFromSlug(section.slug);
-    const HeadingTag = !forceH2 && sectionIndex === 0 ? 'h1' : 'h2';
+    const HeadingTag = sectionIndex === 0 ? 'h1' : 'h2';
     const imageOnRight = sectionIndex % 2 === 1;
     const imageFrom = imageOnRight ? 'is-from-right' : 'is-from-left';
     const textFrom = imageOnRight ? 'is-from-left' : 'is-from-right';
@@ -220,25 +220,13 @@ export default function OmSharvanabhavaMathamPage({ slug }) {
             <span className="matham-breadcrumb-current">{pageTitle}</span>
           </nav>
 
-          {isFacilitiesPage && (
-            <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
-              <h1 className="matham-page-title">{FACILITIES_PAGE_META.heading}</h1>
-            </div>
-          )}
-
           {isOverviewPage
             ? overviewSections.map((section, sectionIndex) =>
                 renderSection(section, sectionIndex),
               )
             : isFacilitiesPage
               ? facilitiesSections.map((section, sectionIndex) =>
-                  renderSection(section, sectionIndex, { forceH2: true }),
+                  renderSection(section, sectionIndex),
                 )
               : renderSection(page, 0)}
 
