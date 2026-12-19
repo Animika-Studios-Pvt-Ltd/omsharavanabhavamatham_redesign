@@ -74,19 +74,11 @@
 .action-cards-title {
   margin: 0 0 14px;
   font-family: 'Forum', serif;
-  font-size: clamp(16px, 1.55vw, 20px);
+  font-size: clamp(16px, 1.6vw, 22px);
   font-weight: 400;
   color: #ffffff;
   letter-spacing: 0.3px;
-  line-height: 1.25;
-  white-space: normal;
-  max-width: 11em;
-  /* Reserve 2 lines so Read More buttons share one baseline */
-  min-height: calc(1.25em * 2);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  text-align: center;
+  white-space: nowrap;
   transition-delay: calc(var(--card-index, 0) * 320ms + 360ms);
 }
 

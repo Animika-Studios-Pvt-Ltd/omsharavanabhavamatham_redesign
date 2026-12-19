@@ -1,18 +1,78 @@
-import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import MorphSlider from '../components/MorphSlider';
 import { SIDDARS_LIST } from '../data/siddarsData';
 import './OmSharvanabhavaMathamPage.css';
 import './SriSiddarsPage.css';
 
+const AUTO_SCROLL_MS = 6000;
+
 export default function SriSiddarsPage() {
+  const bandRef = useRef(null);
+  const sliderApiRef = useRef(null);
+  const sliderStartIndexRef = useRef(0);
+  const indexRef = useRef(0);
   const [index, setIndex] = useState(0);
+  indexRef.current = index;
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [focusInside, setFocusInside] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [sliderReady, setSliderReady] = useState(false);
   const current = SIDDARS_LIST[index];
 
-  const prev = () => setIndex((i) => (i === 0 ? SIDDARS_LIST.length - 1 : i - 1));
-  const next = () => setIndex((i) => (i === SIDDARS_LIST.length - 1 ? 0 : i + 1));
+  const morphItems = useMemo(
+    () =>
+      SIDDARS_LIST.map((siddha) => ({
+        image: siddha.image,
+        caption: siddha.name,
+      })),
+    [],
+  );
+
+  const prev = () => {
+    if (sliderApiRef.current) sliderApiRef.current.prev();
+    else setIndex((i) => (i === 0 ? SIDDARS_LIST.length - 1 : i - 1));
+  };
+  const next = () => {
+    if (sliderApiRef.current) sliderApiRef.current.next();
+    else setIndex((i) => (i === SIDDARS_LIST.length - 1 ? 0 : i + 1));
+  };
+
+  useEffect(() => {
+    const el = bandRef.current;
+    if (!el) return undefined;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setSliderReady((ready) => {
+            if (!ready) sliderStartIndexRef.current = indexRef.current;
+            return true;
+          });
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || paused || hovering || focusInside) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const id = window.setTimeout(() => {
+      if (sliderApiRef.current) sliderApiRef.current.next();
+      else setIndex((i) => (i === SIDDARS_LIST.length - 1 ? 0 : i + 1));
+    }, AUTO_SCROLL_MS);
+
+    return () => window.clearTimeout(id);
+  }, [inView, paused, hovering, focusInside, index, sliderReady]);
 
   return (
     <div className="app-container siddars-page">
@@ -76,20 +136,50 @@ export default function SriSiddarsPage() {
         </div>
 
         {/* Full-width Light Teal 18 Siddhas Slider Band */}
-        <section className="siddars-slider-band" aria-label="18 Yoga Siddhas">
+        <section
+          ref={bandRef}
+          className="siddars-slider-band"
+          aria-label="18 Yoga Siddhas"
+          onFocusCapture={(event) => {
+            if (event.target.matches(':focus-visible')) setFocusInside(true);
+          }}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setFocusInside(false);
+            }
+          }}
+        >
           <div className="container">
             <div className="row">
               <div className="col-12 col-md-4">
                 <div className="siddars-portrait-wrap">
-                  <img
-                    key={current.image}
-                    src={current.image}
-                    alt={current.name}
-                    className="siddars-portrait-img"
-                    width={480}
-                    height={640}
-                    decoding="async"
-                  />
+                  {sliderReady ? (
+                    <MorphSlider
+                      items={morphItems}
+                      startIndex={sliderStartIndexRef.current}
+                      transition="melt"
+                      intensity={0.55}
+                      aberration={0.35}
+                      drift={0.25}
+                      coverFocus={0}
+                      loop
+                      radius={14}
+                      showCaptions={false}
+                      showControls={false}
+                      showIndicators={false}
+                      onIndexChange={setIndex}
+                      sliderApiRef={sliderApiRef}
+                    />
+                  ) : (
+                    <img
+                      src={current.image}
+                      alt={current.name}
+                      className="siddars-portrait-img"
+                      width={480}
+                      height={640}
+                      decoding="async"
+                    />
+                  )}
                 </div>
               </div>
               <div className="col-12 col-md-8">
@@ -101,10 +191,12 @@ export default function SriSiddarsPage() {
                       aria-hidden="true"
                       className="matham-heading-motif"
                     />
-                    <h2 className="siddars-name-heading font-serif-heading">{current.heading}</h2>
+                    <h2 key={current.heading} className="siddars-name-heading font-serif-heading">
+                      {current.heading}
+                    </h2>
                   </div>
 
-                  <div className="siddars-table-wrap">
+                  <div key={`${current.name}-table`} className="siddars-table-wrap">
                     <table className="siddars-table">
                       <thead>
                         <tr>
@@ -129,9 +221,15 @@ export default function SriSiddarsPage() {
                     </table>
                   </div>
 
-                  <p className="siddars-desc">{current.description}</p>
+                  <p key={`${current.name}-desc`} className="siddars-desc">
+                    {current.description}
+                  </p>
 
-                  <div className="siddars-controls">
+                  <div
+                    className="siddars-controls"
+                    onMouseEnter={() => setHovering(true)}
+                    onMouseLeave={() => setHovering(false)}
+                  >
                     <button
                       type="button"
                       className="siddars-nav-btn"
@@ -147,6 +245,15 @@ export default function SriSiddarsPage() {
                       aria-label="Next Siddha"
                     >
                       <ArrowRight size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      className="siddars-nav-btn"
+                      onClick={() => setPaused((value) => !value)}
+                      aria-label={paused ? 'Play Siddha auto scroll' : 'Pause Siddha auto scroll'}
+                      aria-pressed={paused}
+                    >
+                      {paused ? <Play size={16} /> : <Pause size={16} />}
                     </button>
                     <span className="siddars-counter">
                       {String(index + 1).padStart(2, '0')} / {SIDDARS_LIST.length}

@@ -145,7 +145,7 @@
 .footer-copyright {
   margin: 0;
   color: #ffffff;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 @media (max-width: 1199px) {
@@ -154,7 +154,7 @@
   }
 
   .footer-copyright {
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 
@@ -248,7 +248,7 @@
   }
 
   .footer-copyright {
-    font-size: 11px;
+    font-size: 14px;
     line-height: 1.45;
     max-width: 100%;
   }
@@ -297,7 +297,7 @@
   }
 
   .footer-copyright {
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.4;
   }
 }

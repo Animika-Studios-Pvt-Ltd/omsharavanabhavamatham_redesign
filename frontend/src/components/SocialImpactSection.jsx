@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
 import MorphSlider from './MorphSlider';
 import './SocialImpactSection.css';
@@ -133,19 +133,19 @@ export default function SocialImpactSection() {
                   onClick={() => sliderApiRef.current?.prev()}
                   aria-label="Previous social impact"
                 >
-                  <ChevronLeft size={20} strokeWidth={2.25} />
+                  <ArrowLeft size={16} />
                 </button>
-                <span className="social-impact-counter" aria-live="polite">
-                  {index + 1} / {TOTAL}
-                </span>
                 <button
                   type="button"
                   className="social-impact-nav-btn"
                   onClick={() => sliderApiRef.current?.next()}
                   aria-label="Next social impact"
                 >
-                  <ChevronRight size={20} strokeWidth={2.25} />
+                  <ArrowRight size={16} />
                 </button>
+                <span className="social-impact-counter" aria-live="polite">
+                  {String(index + 1).padStart(2, '0')} / {String(TOTAL).padStart(2, '0')}
+                </span>
               </div>
             </div>
           </div>

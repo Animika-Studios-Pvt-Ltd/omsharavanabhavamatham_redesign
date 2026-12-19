@@ -106,10 +106,19 @@
 }
 
 .siddars-portrait-wrap {
+  position: relative;
   height: 560px;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.14);
+  background: #d7f6f7;
+}
+
+.siddars-portrait-wrap .morph-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background: #d7f6f7;
 }
 
@@ -120,6 +129,22 @@
   /* Fill the frame (no side gutters); taller box reduces how much is clipped */
   object-fit: cover;
   object-position: center center;
+}
+
+.siddars-name-heading,
+.siddars-table-wrap,
+.siddars-desc {
+  animation: siddars-slide-fade 0.45s ease;
+}
+
+@keyframes siddars-slide-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .siddars-detail-panel {
@@ -220,10 +245,16 @@
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.siddars-nav-btn:hover {
+.siddars-nav-btn:hover,
+.siddars-nav-btn:focus-visible {
   background-color: #7b2d1f;
   border-color: #7b2d1f;
   color: #fff;
+}
+
+.siddars-nav-btn:focus-visible {
+  outline: 2px solid #7b2d1f;
+  outline-offset: 2px;
 }
 
 .siddars-counter {
@@ -231,6 +262,14 @@
   font-weight: 600;
   color: #2b2b2b;
   margin-left: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .siddars-name-heading,
+  .siddars-table-wrap,
+  .siddars-desc {
+    animation: none;
+  }
 }
 
 @media (max-width: 991px) {
