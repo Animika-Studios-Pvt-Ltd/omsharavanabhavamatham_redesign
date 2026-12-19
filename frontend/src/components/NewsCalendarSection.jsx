@@ -74,6 +74,32 @@ export default function NewsCalendarSection() {
     return viewport;
   };
 
+  const snapNewsScroll = () => {
+    const container = getNewsViewport();
+    if (!container || isProgrammaticScrollRef.current) return;
+    const track = container.querySelector('.animated-list__track');
+    const items = track ? [...track.querySelectorAll('.animated-list__item')] : [];
+    if (!track || items.length === 0) return;
+
+    const padTop = parseFloat(getComputedStyle(container).paddingTop) || 0;
+    const current = container.scrollTop;
+    let nearest = 0;
+    let nearestDist = Infinity;
+    for (const item of items) {
+      const top = Math.max(0, track.offsetTop + item.offsetTop - padTop);
+      const dist = Math.abs(top - current);
+      if (dist < nearestDist) {
+        nearestDist = dist;
+        nearest = top;
+      }
+    }
+    if (nearestDist > 1) {
+      isProgrammaticScrollRef.current = true;
+      container.scrollTo({ top: nearest, behavior: 'auto' });
+      isProgrammaticScrollRef.current = false;
+    }
+  };
+
   const scrollNewsToSelector = (selector) => {
     const container = getNewsViewport();
     if (!container) return;
@@ -82,20 +108,30 @@ export default function NewsCalendarSection() {
     const row = target.closest('.animated-list__item') || target;
     const track = row.parentElement;
 
+    const padTop = parseFloat(getComputedStyle(container).paddingTop) || 0;
+    const top = Math.max(0, (track?.offsetTop || 0) + row.offsetTop - padTop);
+
     isProgrammaticScrollRef.current = true;
     if (scrollTimerRef.current) {
       clearTimeout(scrollTimerRef.current);
     }
 
-    const padTop = parseFloat(getComputedStyle(container).paddingTop) || 0;
-    container.scrollTo({
-      top: Math.max(0, (track?.offsetTop || 0) + row.offsetTop - padTop),
-      behavior: 'smooth',
-    });
-
-    scrollTimerRef.current = setTimeout(() => {
+    const finishProgrammaticScroll = () => {
+      container.removeEventListener('scrollend', finishProgrammaticScroll);
+      if (scrollTimerRef.current) {
+        clearTimeout(scrollTimerRef.current);
+        scrollTimerRef.current = null;
+      }
       isProgrammaticScrollRef.current = false;
-    }, 500);
+    };
+
+    container.addEventListener('scrollend', finishProgrammaticScroll);
+    container.scrollTo({ top, behavior: 'auto' });
+    scrollTimerRef.current = setTimeout(finishProgrammaticScroll, 400);
+
+    if (Math.abs(container.scrollTop - top) < 1) {
+      finishProgrammaticScroll();
+    }
   };
 
   useLayoutEffect(() => {
@@ -104,35 +140,40 @@ export default function NewsCalendarSection() {
 
     const fitWholeRows = () => {
       const viewport = card.querySelector('.animated-list__viewport');
-      const item = card.querySelector('.animated-list__item');
       const track = card.querySelector('.animated-list__track');
-      if (!viewport || !item || !track) return;
+      const items = track ? [...track.querySelectorAll('.animated-list__item')] : [];
+      if (!viewport || !track || items.length === 0) return;
 
-      const rowH = item.offsetHeight;
-      if (!rowH) return;
       const viewportStyle = getComputedStyle(viewport);
-      const pad = parseFloat(viewportStyle.paddingTop) + parseFloat(viewportStyle.paddingBottom);
-      const gap = parseFloat(getComputedStyle(track).rowGap || getComputedStyle(track).gap) || 0;
+      const padBottom = parseFloat(viewportStyle.paddingBottom) || 0;
       const cardStyle = getComputedStyle(card);
       const inner = card.clientHeight - parseFloat(cardStyle.paddingTop) - parseFloat(cardStyle.paddingBottom);
       const stacked = window.innerWidth < 768;
-      const limit = stacked ? 366 : Math.max(inner, 366);
-      const count = Math.max(1, Math.floor((limit - pad + gap) / (rowH + gap)));
-      const items = track.querySelectorAll('.animated-list__item');
-      const fittedCount = Math.min(count, items.length);
-      const last = items[fittedCount - 1];
-      const next = items[fittedCount];
+      const limit = stacked ? 366 : Math.max(inner, 280);
+
+      let fitted = 1;
+      for (let i = 0; i < items.length; i += 1) {
+        const next = items[i + 1];
+        const end = next
+          ? track.offsetTop + next.offsetTop
+          : track.offsetTop + items[i].offsetTop + items[i].offsetHeight + padBottom;
+        if (end <= limit + 0.5) fitted = i + 1;
+        else break;
+      }
+
+      const next = items[fitted];
+      const last = items[fitted - 1];
       const height = next
         ? Math.floor(track.offsetTop + next.offsetTop)
-        : last
-          ? Math.ceil(track.offsetTop + last.offsetTop + last.offsetHeight + parseFloat(viewportStyle.paddingBottom))
-          : Math.round(pad + count * rowH + Math.max(0, count - 1) * gap);
+        : Math.ceil(track.offsetTop + last.offsetTop + last.offsetHeight + padBottom);
       setListHeight((prev) => (prev === height ? prev : height));
     };
 
     fitWholeRows();
     const observer = new ResizeObserver(fitWholeRows);
     observer.observe(card);
+    const track = card.querySelector('.animated-list__track');
+    if (track) observer.observe(track);
     window.addEventListener('resize', fitWholeRows);
     return () => {
       observer.disconnect();
@@ -166,7 +207,11 @@ export default function NewsCalendarSection() {
     };
 
     viewport.addEventListener('scroll', handleNewsScroll, { passive: true });
-    return () => viewport.removeEventListener('scroll', handleNewsScroll);
+    viewport.addEventListener('scrollend', snapNewsScroll);
+    return () => {
+      viewport.removeEventListener('scroll', handleNewsScroll);
+      viewport.removeEventListener('scrollend', snapNewsScroll);
+    };
   }, []);
 
   const changeMonth = (nextDate) => {
