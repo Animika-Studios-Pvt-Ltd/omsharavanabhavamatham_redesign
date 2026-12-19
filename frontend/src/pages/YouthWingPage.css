@@ -1,0 +1,27 @@
+/* Full illustration — avoid cover crop on the tall youth-wing artwork */
+.youth-wing-intro .matham-intro-image-wrap {
+  background-color: #6fc5c9;
+}
+
+.youth-wing-intro .youth-wing-image {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center center;
+}
+
+@media (max-width: 1199px) {
+  .youth-wing-intro .matham-intro-flow .matham-intro-image-wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .youth-wing-intro .matham-intro-flow .matham-intro-image-wrap {
+    max-width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

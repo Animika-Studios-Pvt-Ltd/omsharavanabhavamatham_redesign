@@ -357,6 +357,11 @@
 }
 
 @media (max-width: 767.98px) {
+  .contact-page-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
   .contact-map {
     height: 320px;
   }
@@ -372,6 +377,36 @@
 
   .enquire-form-wrap {
     max-width: none;
+    padding-inline: 4px;
+  }
+}
+
+/* ~360 phones — keep address + enquire form off the screen edges */
+@media (max-width: 400px) {
+  .contact-page-content {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
+  .contact-address {
+    font-size: 15px;
+    padding-inline: 2px;
+  }
+
+  .enquire-form-wrap {
+    padding-inline: 2px;
+  }
+
+  .enquire-title {
+    font-size: 24px;
+  }
+
+  .enquire-field {
+    margin-inline: 0;
+  }
+
+  .enquire-submit {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
 }

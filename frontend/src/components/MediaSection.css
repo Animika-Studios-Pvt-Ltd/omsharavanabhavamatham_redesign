@@ -249,20 +249,34 @@
 }
 
 .media-audio-voice-pill.voice-pill {
-  color: #fafafa;
+  --vp-bg: #0e7490;
+  --vp-accent: #ffffff;
+  --vp-icon: #ecfeff;
+  color: #ecfeff;
   overflow: visible;
 }
 
 .media-audio-voice-pill.voice-pill[data-state='listening'] {
   z-index: 6;
+  color: #ffffff;
 }
 
 .media-audio-voice-pill .voice-pill__capsule {
-  background-color: #1c1c1e;
+  background-color: #0e7490;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.18),
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 2px 8px rgb(14 116 144 / 0.35);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .media-audio-voice-pill.voice-pill[data-state='idle']:not(:disabled):hover .voice-pill__capsule {
+    background-color: #0c5f75;
+  }
 }
 
 .media-audio-voice-pill .voice-pill__mic {
-  color: #fafafa;
+  color: #ecfeff;
 }
 
 .media-audio-voice-pill .voice-pill__wave {
@@ -557,10 +571,11 @@
   }
 
   .media-banner-col {
-    margin-bottom: 15px;
+    margin-bottom: 20px;
   }
 
-  .media-section .row:last-child .media-banner-col {
+  /* Only clear gap after the final banner — keep space between stacked cards */
+  .media-section .row:last-child .media-banner-col:last-child {
     margin-bottom: 0;
   }
 
@@ -571,6 +586,10 @@
 }
 
 @media (max-width: 480px) {
+  .media-banner-col {
+    margin-bottom: 24px;
+  }
+
   .media-audio-thumb {
     width: 52px;
   }
@@ -596,5 +615,15 @@
   .media-banner-play-btn svg {
     width: 22px;
     height: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .media-banner-col {
+    margin-bottom: 28px;
+  }
+
+  .media-section .row:last-child .media-banner-col:last-child {
+    margin-bottom: 0;
   }
 }

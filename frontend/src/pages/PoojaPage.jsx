@@ -78,12 +78,6 @@ export default function PoojaPage() {
 
           <section className="pooja-section" aria-label="Pooja listings">
             <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
               <h1 className="matham-page-title">POOJA</h1>
             </div>
 

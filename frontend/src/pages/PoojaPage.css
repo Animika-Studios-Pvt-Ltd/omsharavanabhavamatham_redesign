@@ -12,6 +12,10 @@
   align-self: flex-start;
 }
 
+.pooja-page-content {
+  overflow-x: clip;
+}
+
 .pooja-page-content .matham-media-section {
   margin-top: 0;
   margin-bottom: 28px;
@@ -50,12 +54,20 @@
   margin: 0 0 18px;
   max-width: 100%;
   font-family: 'Forum', 'Cinzel', serif;
-  font-size: clamp(16px, 1.35vw, 22px);
+  font-size: clamp(18px, 1.75vw, 24px);
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.3;
   color: #890315;
   white-space: nowrap;
+}
+
+/* ~992–1199 (e.g. 1126): 3-col row — titles were stuck near 16px */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .pooja-card-title {
+    font-size: 22px;
+    white-space: normal;
+  }
 }
 
 @media (max-width: 991px) {
@@ -315,36 +327,44 @@
   }
 }
 
-/* ~576–767: still 2 cards (col-sm-6) — tighten so both buttons fit */
+/* ≤767 (incl. ~746): single column like phone — 2-col was cramped and overflowed */
 @media (max-width: 767px) {
   .pooja-section {
     margin-bottom: 8px;
+    overflow-x: clip;
   }
 
   .pooja-grid > [class*='col-'] {
-    margin-bottom: 24px;
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+    margin-bottom: 28px;
   }
 
   .pooja-card-img-wrap {
     border-radius: 10px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .pooja-card-title {
-    font-size: 19px;
+    font-size: 24px;
     margin-bottom: 14px;
     max-width: 100%;
   }
 
   .pooja-card-actions {
     flex-wrap: nowrap;
-    gap: 10px;
-    padding: 4px 0;
+    justify-content: center;
+    gap: 14px;
+    padding: 6px 4px;
   }
 
   .pooja-btn {
-    --btn-cap: 9px;
-    font-size: 13px;
-    padding: 7px 10px;
+    --btn-cap: 11px;
+    font-size: 14px;
+    padding: 8px 12px;
   }
 
   .pooja-sevas-btn {
@@ -365,7 +385,7 @@
   }
 
   .pooja-card-title {
-    font-size: 20px;
+    font-size: 24px;
   }
 
   .pooja-card-actions {
@@ -387,7 +407,7 @@
 
 @media (max-width: 400px) {
   .pooja-card-title {
-    font-size: 18px;
+    font-size: 22px;
     margin-bottom: 12px;
   }
 

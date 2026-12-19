@@ -76,7 +76,8 @@ export default function SocialImpactSection() {
                     transition="melt"
                     intensity={0.55}
                     aberration={0.35}
-                    drift={0.4}
+                    drift={0.25}
+                    coverFocus={1}
                     autoplay
                     autoplayDelay={4.5}
                     loop

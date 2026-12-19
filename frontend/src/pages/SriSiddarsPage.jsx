@@ -15,7 +15,7 @@ export default function SriSiddarsPage() {
   const next = () => setIndex((i) => (i === SIDDARS_LIST.length - 1 ? 0 : i + 1));
 
   return (
-    <div className="app-container">
+    <div className="app-container siddars-page">
       <main>
         <HeroSection
           bannerSrc="/images/siddar-banner-1.webp"
@@ -118,12 +118,12 @@ export default function SriSiddarsPage() {
                       </thead>
                       <tbody>
                         <tr>
-                          <td>{current.name}</td>
-                          <td>{current.samadhi}</td>
-                          <td>{current.duration}</td>
-                          <td>{current.guru}</td>
-                          <td>{current.disciples}</td>
-                          <td>{current.contributions}</td>
+                          <td data-label="Name of Siddha">{current.name}</td>
+                          <td data-label="Place of Samadhi">{current.samadhi}</td>
+                          <td data-label="Duration of Life">{current.duration}</td>
+                          <td data-label="Guru">{current.guru}</td>
+                          <td data-label="Disciples">{current.disciples}</td>
+                          <td data-label="Contributions">{current.contributions}</td>
                         </tr>
                       </tbody>
                     </table>

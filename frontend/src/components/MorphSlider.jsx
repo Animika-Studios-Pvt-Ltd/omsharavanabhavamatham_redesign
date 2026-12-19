@@ -54,6 +54,7 @@ uniform float uAberration;
 uniform float uDrift;
 uniform float uTime;
 uniform float uReduce;
+uniform float uCoverFocus;
 uniform vec2 uPointer;
 uniform vec3 uOverlay;
 
@@ -102,7 +103,7 @@ mat2 rot(float a) {
   return mat2(c, -s, s, c);
 }
 
-vec2 coverUV(vec2 uv, vec2 res, vec2 img) {
+vec2 coverUV(vec2 uv, vec2 res, vec2 img, float focusY) {
   float rA = res.x / max(res.y, 1.0);
   float iA = img.x / max(img.y, 1.0);
   vec2 s = vec2(1.0);
@@ -112,7 +113,10 @@ vec2 coverUV(vec2 uv, vec2 res, vec2 img) {
   } else {
     s.x = ratio;
   }
-  return (uv - 0.5) * s + 0.5;
+  /* focusY: 0 = center crop, 1 = favor top (keep faces in frame) */
+  vec2 mapped = (uv - 0.5) * s + 0.5;
+  mapped.y -= (1.0 - s.y) * 0.5 * clamp(focusY, 0.0, 1.0);
+  return mapped;
 }
 
 void main() {
@@ -165,8 +169,8 @@ void main() {
     }
   }
 
-  vec2 sC = coverUV(uvC, uResolution, uCurrentSize);
-  vec2 sN = coverUV(uvN, uResolution, uNextSize);
+  vec2 sC = coverUV(uvC, uResolution, uCurrentSize, uCoverFocus);
+  vec2 sN = coverUV(uvN, uResolution, uNextSize, uCoverFocus);
 
   float ca = uReduce < 0.5 ? uAberration * env * 0.03 : 0.0;
 
@@ -265,6 +269,7 @@ class MorphEngine {
         uDrift: { value: opts.drift },
         uTime: { value: 0 },
         uReduce: { value: reducedMotion ? 1 : 0 },
+        uCoverFocus: { value: opts.coverFocus ?? 0 },
         uPointer: { value: [0.5, 0.5] },
         uOverlay: { value: hexToRgb(opts.overlayColor) }
       }
@@ -320,6 +325,7 @@ class MorphEngine {
     this.program.uniforms.uScale.value = opts.scale;
     this.program.uniforms.uAberration.value = opts.aberration;
     this.program.uniforms.uDrift.value = opts.drift;
+    this.program.uniforms.uCoverFocus.value = opts.coverFocus ?? 0;
     this.program.uniforms.uOverlay.value = hexToRgb(opts.overlayColor);
   }
 
@@ -485,6 +491,8 @@ export default function MorphSlider({
   scale = 2.4,
   aberration = 0.35,
   drift = 0.4,
+  /** 0 = center crop, 1 = top-biased (keeps faces in frame) */
+  coverFocus = 0,
   autoplay = false,
   autoplayDelay = 4,
   loop = true,
@@ -507,7 +515,18 @@ export default function MorphSlider({
   onIndexChangeRef.current = onIndexChange;
 
   const optsRef = useRef();
-  optsRef.current = { transition, duration, ease, intensity, scale, aberration, drift, overlayColor, loop };
+  optsRef.current = {
+    transition,
+    duration,
+    ease,
+    intensity,
+    scale,
+    aberration,
+    drift,
+    coverFocus,
+    overlayColor,
+    loop,
+  };
 
   useEffect(() => {
     if (!containerRef.current) return undefined;

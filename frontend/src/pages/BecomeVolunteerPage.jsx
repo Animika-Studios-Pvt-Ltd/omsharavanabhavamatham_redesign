@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { User, Mail, Phone, MessageSquare, CalendarDays } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
-import ActionCardsSection from '../components/ActionCardsSection';
 import './OmSharvanabhavaMathamPage.css';
 import './ContactUsPage.css';
 import './BecomeVolunteerPage.css';
@@ -151,12 +150,6 @@ export default function BecomeVolunteerPage() {
 
           <section className="contact-section volunteer-section" aria-label="Become a Volunteer">
             <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
               <h1 className="matham-page-title">BECOME A VOLUNTEER</h1>
             </div>
 
@@ -312,8 +305,6 @@ export default function BecomeVolunteerPage() {
               </form>
             </div>
           </section>
-
-          <ActionCardsSection />
         </div>
       </main>
 

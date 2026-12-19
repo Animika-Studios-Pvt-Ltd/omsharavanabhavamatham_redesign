@@ -233,7 +233,10 @@
 @media (max-width: 767px) {
   .hero-section:not(.is-inner) {
     width: 100%;
-    padding: 20px 0 0;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 16px 12px 0;
     margin-bottom: 28px;
   }
 
@@ -243,8 +246,14 @@
     margin-bottom: 34px;
   }
 
+  .hero-section:not(.is-inner) .hero-banner-img {
+    min-height: 210px;
+    object-fit: cover;
+    object-position: center top;
+  }
+
   .hero-section.is-inner .hero-banner-img {
-    min-height: 168px;
+    min-height: 220px;
     object-fit: cover;
     object-position: center top;
   }
@@ -272,9 +281,9 @@
   }
 
   .hero-section:not(.is-inner) .hero-banner-img {
-    min-height: 230px;
+    min-height: 220px;
     object-fit: cover;
-    object-position: 40% center;
+    object-position: center top;
   }
 
   .hero-section.is-inner .hero-banner-media {
@@ -282,7 +291,7 @@
   }
 
   .hero-section.is-inner .hero-banner-img {
-    min-height: 200px;
+    min-height: 240px;
     object-fit: cover;
     object-position: center top;
   }
@@ -299,6 +308,10 @@
 
   .hero-section.is-inner {
     padding: 0;
+  }
+
+  .hero-section.is-inner .hero-banner-img {
+    min-height: 230px;
   }
 
   .hero-motif-wrapper {
@@ -320,7 +333,7 @@
   }
 
   .hero-section.is-inner .hero-banner-img {
-    min-height: 140px;
+    min-height: 220px;
   }
 
   .hero-motif-wrapper {

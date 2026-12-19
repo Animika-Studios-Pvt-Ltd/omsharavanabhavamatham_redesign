@@ -1,3 +1,42 @@
+/*
+  Siddars banner: statue faces sit at the top of the art.
+  On small phones the curve-mask scoop + short cover crop cut the heads —
+  move the mask to the frame and nudge the image down so faces stay visible.
+*/
+@media (max-width: 767px) {
+  .siddars-page .hero-section.is-inner .hero-banner-media {
+    overflow: hidden;
+    -webkit-mask-image: url('/images/banner-curve-mask.webp');
+    mask-image: url('/images/banner-curve-mask.webp');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+  }
+
+  .siddars-page .hero-section.is-inner .hero-banner-img {
+    -webkit-mask-image: none;
+    mask-image: none;
+    min-height: 260px;
+    height: 260px;
+    width: 100%;
+    object-fit: cover;
+    object-position: center 12%;
+    transform: translateY(10%);
+  }
+}
+
+@media (max-width: 360px) {
+  .siddars-page .hero-section.is-inner .hero-banner-img {
+    min-height: 240px;
+    height: 240px;
+    object-position: center 10%;
+    transform: translateY(12%);
+  }
+}
+
 /* Intro sits above the full-bleed slider — drop the shared footer clearance gap */
 .siddars-intro-content {
   padding-bottom: 0;
@@ -63,29 +102,30 @@
 .siddars-slider-band .row {
   align-items: stretch;
   /* Fixed row height so portrait + detail never reflow when copy/image changes */
-  min-height: 480px;
+  min-height: 560px;
 }
 
 .siddars-portrait-wrap {
-  height: 480px;
+  height: 560px;
   border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 8px 22px rgb(0 0 0 / 0.14);
-  background: #fff;
+  background: #d7f6f7;
 }
 
 .siddars-portrait-img {
   display: block;
   width: 100%;
   height: 100%;
+  /* Fill the frame (no side gutters); taller box reduces how much is clipped */
   object-fit: cover;
-  object-position: center top;
+  object-position: center center;
 }
 
 .siddars-detail-panel {
   display: flex;
   flex-direction: column;
-  height: 480px;
+  height: 560px;
 }
 
 .siddars-detail-panel .matham-heading-wrap {
@@ -194,13 +234,22 @@
 }
 
 @media (max-width: 991px) {
+  .siddars-slider-band {
+    padding: 36px 0;
+  }
+
   .siddars-slider-band .row {
-    min-height: 440px;
+    min-height: 500px;
   }
 
   .siddars-portrait-wrap,
   .siddars-detail-panel {
-    height: 440px;
+    height: 500px;
+  }
+
+  /* Narrow detail column: allow horizontal scroll instead of crushing headers */
+  .siddars-table {
+    min-width: 620px;
   }
 
   .siddars-table tbody td {
@@ -210,32 +259,121 @@
 }
 
 @media (max-width: 767px) {
+  .siddars-slider-band {
+    padding: 28px 0 32px;
+    margin-bottom: 28px;
+  }
+
   .siddars-name-heading {
-    font-size: 24px;
+    font-size: 22px;
+    letter-spacing: 0.03em;
   }
 
   .siddars-slider-band .row {
     min-height: 0;
+    --bs-gutter-x: 1rem;
   }
 
   .siddars-portrait-wrap {
-    height: 320px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: none;
   }
 
   .siddars-detail-panel {
     height: auto;
-    min-height: 380px;
-    margin-top: 20px;
+    min-height: 0;
+    margin-top: 22px;
+  }
+
+  .siddars-detail-panel .matham-heading-wrap {
+    min-height: 0;
+    margin-bottom: 14px;
+  }
+
+  /* Stack bio fields as label/value rows — 6-col table is unreadable on phone */
+  .siddars-table-wrap {
+    overflow: visible;
+    margin-bottom: 16px;
+  }
+
+  .siddars-table {
+    min-width: 0;
+    table-layout: auto;
+    font-size: 13.5px;
+  }
+
+  .siddars-table thead {
+    display: none;
+  }
+
+  .siddars-table tbody,
+  .siddars-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .siddars-table tbody td {
+    display: grid;
+    grid-template-columns: minmax(110px, 38%) 1fr;
+    gap: 8px 12px;
+    align-items: start;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    padding: 11px 12px;
+    text-align: left;
+    border-right: none;
+    border-bottom: 1px solid #9e3d2b;
+    overflow: visible;
+  }
+
+  .siddars-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .siddars-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #7b2d1f;
+    line-height: 1.35;
   }
 
   .siddars-desc {
     flex: none;
-    height: 9.5em;
-    overflow-y: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+
+  .siddars-controls {
+    justify-content: center;
+    padding-top: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .siddars-portrait-wrap {
+    aspect-ratio: 4 / 5;
+    border-radius: 12px;
+  }
+
+  .siddars-name-heading {
+    font-size: 20px;
   }
 
   .siddars-table tbody td {
-    height: 72px;
-    max-height: 72px;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+
+  .siddars-table tbody td::before {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    opacity: 0.9;
   }
 }

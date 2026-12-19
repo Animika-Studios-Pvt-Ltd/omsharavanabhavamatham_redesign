@@ -3,6 +3,7 @@ import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
 import './OmSharvanabhavaMathamPage.css';
+import './YouthWingPage.css';
 
 const PARAGRAPHS = [
   'Gone are the days when spirituality was commonly associated with mature populace. With the constant modernization, today’s youth are more inclined towards spirituality rather than indulging in materialistic pleasures.',
@@ -31,7 +32,10 @@ export default function YouthWingPage() {
             <span className="matham-breadcrumb-current">Youth Wing</span>
           </nav>
 
-          <section className="matham-intro-section" aria-labelledby="youth-wing-heading">
+          <section
+            className="matham-intro-section youth-wing-intro"
+            aria-labelledby="youth-wing-heading"
+          >
             <div className="matham-heading-wrap">
               <img
                 src="/images/motif-1.webp"
@@ -49,7 +53,7 @@ export default function YouthWingPage() {
                 <img
                   src="/images/youth-wing-inner.webp"
                   alt="Youth Wing"
-                  className="matham-intro-image"
+                  className="matham-intro-image youth-wing-image"
                 />
               </div>
               <div className="matham-intro-text">

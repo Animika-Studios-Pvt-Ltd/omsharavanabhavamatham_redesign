@@ -84,6 +84,40 @@
   min-height: 28px;
 }
 
+@media (max-width: 767.98px) {
+  .contact-page-content.matham-page-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .volunteer-section .volunteer-form-wrap {
+    max-width: none;
+    width: 100%;
+    padding-inline: 4px;
+  }
+
+  .volunteer-section .enquire-title {
+    font-size: 18px;
+  }
+}
+
+/* ~360 phones — keep form fields off the screen edges */
+@media (max-width: 400px) {
+  .contact-page-content.matham-page-content {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .volunteer-section .volunteer-form-wrap {
+    padding-inline: 2px;
+  }
+
+  .volunteer-section .enquire-submit {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+}
+
 @media (max-width: 575.98px) {
   .volunteer-dates {
     grid-template-columns: 1fr;
