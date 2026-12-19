@@ -105,10 +105,18 @@
   font-weight: 400;
   color: #2b5b84;
   text-decoration: none;
-  transition: transform 150ms ease;
+  transition:
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.how-to-get-btn:hover {
+/* Nested reveal on the Read More link */
+.scroll-reveal.is-in-view .how-to-get-btn.reveal-item {
+  transform: none;
+}
+
+.how-to-get-btn:hover,
+.scroll-reveal.is-in-view .how-to-get-btn.reveal-item:hover {
   transform: translateY(-1px);
   color: #167a84;
 }

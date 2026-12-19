@@ -1,5 +1,6 @@
 import React from 'react';
 import { Facebook } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 import './Footer.css';
 
 function YoutubeClassicIcon() {
@@ -13,9 +14,12 @@ function YoutubeClassicIcon() {
 
 export default function Footer() {
   return (
-    <footer className="footer-section">
-      {/* Always visible — no opacity reveal (that caused empty scroll gap + CLS) */}
-      <div className="footer-silhouette-wrapper">
+    <ScrollReveal as="footer" className="footer-section" threshold={0.12}>
+      {/* Wrapper keeps reserved height so reveal does not collapse layout / CLS */}
+      <div
+        className="footer-silhouette-wrapper reveal-item is-fade"
+        style={{ '--reveal-delay': '0ms' }}
+      >
         <img
           src="/images/footer.webp"
           alt="Shree Sharavana Baba Foundation Temple Silhouette"
@@ -29,7 +33,10 @@ export default function Footer() {
       <div className="footer-bar">
         <div className="container">
           <div className="row">
-            <div className="col-12 col-md-6 col-lg-2 footer-col">
+            <div
+              className="col-12 col-md-6 col-lg-2 footer-col reveal-item is-fade"
+              style={{ '--reveal-delay': '220ms' }}
+            >
               <ul className="footer-links">
                 <li><a href="/sitemap" className="footer-link">Sitemap</a></li>
                 <li><a href="/babajis-birth" className="footer-link">Sri Sharavana Baba</a></li>
@@ -39,7 +46,10 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="col-12 col-md-6 col-lg-5 footer-col">
+            <div
+              className="col-12 col-md-6 col-lg-5 footer-col reveal-item is-fade"
+              style={{ '--reveal-delay': '420ms' }}
+            >
               <div className="footer-inline-links">
                 <a href="/contact-us" className="footer-link">Contact Us</a>
                 <span className="footer-sep">|</span>
@@ -53,7 +63,10 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="col-12 col-md-6 col-lg-3 footer-col">
+            <div
+              className="col-12 col-md-6 col-lg-3 footer-col reveal-item is-fade"
+              style={{ '--reveal-delay': '620ms' }}
+            >
               <ul className="footer-links">
                 <li><a href="/disclaimer" className="footer-link">Disclaimer</a></li>
                 <li><a href="/privacy-policy" className="footer-link">Privacy Policy</a></li>
@@ -62,7 +75,10 @@ export default function Footer() {
               </ul>
             </div>
 
-            <div className="col-12 col-md-6 col-lg-2 footer-col">
+            <div
+              className="col-12 col-md-6 col-lg-2 footer-col reveal-item is-fade"
+              style={{ '--reveal-delay': '820ms' }}
+            >
               <div className="footer-social-list">
                 <a
                   href="https://www.facebook.com/sharavanababafoundation"
@@ -96,6 +112,6 @@ export default function Footer() {
           <p className="footer-copyright">Design : LUMOS.in</p>
         </div>
       </div>
-    </footer>
+    </ScrollReveal>
   );
 }

@@ -83,8 +83,12 @@ export default function HowToGetHereSection() {
           style={{ '--reveal-delay': '450ms' }}
         >
           <div className="row">
-            {TRANSPORT_OPTIONS.map((item) => (
-              <div key={item.title} className="col-md-4 how-to-get-item">
+            {TRANSPORT_OPTIONS.map((item, i) => (
+              <div
+                key={item.title}
+                className="col-md-4 how-to-get-item reveal-item"
+                style={{ '--reveal-delay': `${520 + i * 260}ms` }}
+              >
                 <div className="how-to-get-left">
                   <h3 className="how-to-get-title">{item.title}</h3>
                   <img
@@ -105,7 +109,11 @@ export default function HowToGetHereSection() {
           </div>
 
           <div className="how-to-get-btn-wrapper">
-            <a href="/contact-us" className="how-to-get-btn">
+            <a
+              href="/contact-us"
+              className="how-to-get-btn reveal-item"
+              style={{ '--reveal-delay': '1320ms' }}
+            >
               Read More
             </a>
           </div>
@@ -113,7 +121,7 @@ export default function HowToGetHereSection() {
 
         <div
           className="how-to-get-map-wrapper reveal-item"
-          style={{ '--reveal-delay': '700ms' }}
+          style={{ '--reveal-delay': '1520ms' }}
         >
           <div className="how-to-get-map-scene" ref={mapSceneRef}>
             <img
