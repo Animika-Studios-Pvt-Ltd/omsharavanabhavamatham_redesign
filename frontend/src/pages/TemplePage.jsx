@@ -85,8 +85,8 @@ export default function TemplePage({ slug }) {
               Home
             </a>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span className="matham-breadcrumb-mid">Temples</span>
-            <span className="matham-breadcrumb-sep matham-breadcrumb-mid">&gt;</span>
+            <span>Temples</span>
+            <span className="matham-breadcrumb-sep">&gt;</span>
             <span className="matham-breadcrumb-current">{temple.title}</span>
           </nav>
 
@@ -99,12 +99,6 @@ export default function TemplePage({ slug }) {
               className="matham-heading-wrap reveal-item"
               style={{ '--reveal-delay': '0ms' }}
             >
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
               <h1 className="matham-page-title">{temple.title.toUpperCase()}</h1>
               {temple.subtitle ? (
                 <p className="matham-intro-text matham-intro-subtitle">{temple.subtitle}</p>

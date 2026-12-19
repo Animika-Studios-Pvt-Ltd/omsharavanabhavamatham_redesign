@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { User, Mail, Phone, MessageSquare, X } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import ScrollReveal from '../components/ScrollReveal';
 import './OmSharvanabhavaMathamPage.css';
 import './ContactUsPage.css';
 
@@ -127,8 +128,16 @@ export default function ContactUsPage() {
             <span className="matham-breadcrumb-current">Contact Us</span>
           </nav>
 
-          <section className="contact-section" aria-label="Contact Us">
-            <div className="matham-heading-wrap">
+          <ScrollReveal
+            as="section"
+            className="contact-section"
+            aria-label="Contact Us"
+            threshold={0.15}
+          >
+            <div
+              className="matham-heading-wrap reveal-item"
+              style={{ '--reveal-delay': '0ms' }}
+            >
               <img
                 src="/images/motif-1.webp"
                 alt=""
@@ -139,7 +148,10 @@ export default function ContactUsPage() {
             </div>
 
             <div className="row contact-layout">
-              <div className="col-12 col-md-6">
+              <div
+                className="col-12 col-md-6 reveal-item is-from-left"
+                style={{ '--reveal-delay': '120ms' }}
+              >
                 <div className="contact-map-wrap">
                   <iframe
                     title="Shree Sharavana Baba Foundation location"
@@ -166,7 +178,10 @@ export default function ContactUsPage() {
                 </address>
               </div>
 
-              <div className="col-12 col-md-6">
+              <div
+                className="col-12 col-md-6 reveal-item is-from-right"
+                style={{ '--reveal-delay': '280ms' }}
+              >
                 <div className="enquire-form-wrap">
                   <h2 className="enquire-title">ENQUIRE NOW</h2>
 
@@ -255,7 +270,7 @@ export default function ContactUsPage() {
                 </div>
               </div>
             </div>
-          </section>
+          </ScrollReveal>
         </div>
       </main>
 

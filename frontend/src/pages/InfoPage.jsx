@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import ScrollReveal from '../components/ScrollReveal';
 import { LEGAL_PAGES } from '../data/legalPagesData';
 import './OmSharvanabhavaMathamPage.css';
 
@@ -26,8 +27,15 @@ export default function InfoPage({ slug }) {
             <span className="matham-breadcrumb-current">{page.title}</span>
           </nav>
 
-          <section className="matham-intro-section">
-            <div className="matham-heading-wrap">
+          <ScrollReveal
+            as="section"
+            className="matham-intro-section"
+            threshold={0.18}
+          >
+            <div
+              className="matham-heading-wrap reveal-item"
+              style={{ '--reveal-delay': '0ms' }}
+            >
               <img
                 src="/images/motif-1.webp"
                 alt=""
@@ -37,12 +45,15 @@ export default function InfoPage({ slug }) {
               <h1 className="matham-page-title font-serif-heading">{page.heading}</h1>
             </div>
 
-            <div className="matham-intro-text">
+            <div
+              className="matham-intro-text reveal-item"
+              style={{ '--reveal-delay': '180ms' }}
+            >
               {page.paragraphs.map((text, idx) => (
                 <p key={idx}>{text}</p>
               ))}
             </div>
-          </section>
+          </ScrollReveal>
 
           <ActionCardsSection />
         </div>

@@ -4,6 +4,7 @@ import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
 import MediaAudioPlay from '../components/MediaAudioPlay';
+import ScrollReveal from '../components/ScrollReveal';
 import { DEVOTEE_EXPERIENCES } from '../data/devoteeExperiencesData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
@@ -58,24 +59,31 @@ export default function DevoteeExperiencePage() {
           </nav>
 
           <section className="matham-intro-section">
-            <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
-              <h1 className="matham-page-title font-serif-heading">DEVOTEE EXPERIENCE</h1>
-            </div>
+            <ScrollReveal threshold={0.18}>
+              <div
+                className="matham-heading-wrap reveal-item"
+                style={{ '--reveal-delay': '0ms' }}
+              >
+                <img
+                  src="/images/motif-1.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="matham-heading-motif"
+                />
+                <h1 className="matham-page-title font-serif-heading">DEVOTEE EXPERIENCE</h1>
+              </div>
+            </ScrollReveal>
 
             <div className="devotee-accordion">
               {DEVOTEE_EXPERIENCES.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (
-                  <div
+                  <ScrollReveal
                     key={item.title}
                     className={`devotee-accordion-item${isOpen ? ' is-open' : ''}`}
+                    threshold={0.2}
                   >
+                    <div className="reveal-item" style={{ '--reveal-delay': '0ms' }}>
                     <button
                       type="button"
                       className="devotee-accordion-header"
@@ -96,7 +104,8 @@ export default function DevoteeExperiencePage() {
                         </div>
                       </div>
                     </div>
-                  </div>
+                    </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -104,9 +113,17 @@ export default function DevoteeExperiencePage() {
 
           <ActionCardsSection />
 
-          <section className="matham-media-section" aria-label="Babaji's Divine Voice and Videos">
+          <ScrollReveal
+            as="section"
+            className="matham-media-section"
+            aria-label="Babaji's Divine Voice and Videos"
+            threshold={0.15}
+          >
             <div className="row">
-              <div className="col-12 col-md-6 media-col">
+              <div
+                className="col-12 col-md-6 media-col reveal-item is-from-left"
+                style={{ '--reveal-delay': '0ms' }}
+              >
                 <h2 className="media-heading">BABAJI&apos;S DIVINE VOICE</h2>
                 <div className="media-voice-card">
                   {AUDIO_ITEMS.map((audio) => (
@@ -128,7 +145,10 @@ export default function DevoteeExperiencePage() {
                 </div>
               </div>
 
-              <div className="col-12 col-md-6 media-col">
+              <div
+                className="col-12 col-md-6 media-col reveal-item is-from-right"
+                style={{ '--reveal-delay': '220ms' }}
+              >
                 <h2 className="media-heading">BABAJI&apos;S VIDEOS</h2>
                 <a
                   href="https://www.youtube.com/@sharavanababa/videos"
@@ -148,7 +168,7 @@ export default function DevoteeExperiencePage() {
                 </a>
               </div>
             </div>
-          </section>
+          </ScrollReveal>
         </div>
       </main>
 

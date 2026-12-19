@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { User, Mail, Phone, MessageSquare, CalendarDays } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import ScrollReveal from '../components/ScrollReveal';
 import './OmSharvanabhavaMathamPage.css';
 import './ContactUsPage.css';
 import './BecomeVolunteerPage.css';
@@ -148,12 +149,23 @@ export default function BecomeVolunteerPage() {
             <span className="matham-breadcrumb-current">Become a Volunteer</span>
           </nav>
 
-          <section className="contact-section volunteer-section" aria-label="Become a Volunteer">
-            <div className="matham-heading-wrap">
+          <ScrollReveal
+            as="section"
+            className="contact-section volunteer-section"
+            aria-label="Become a Volunteer"
+            threshold={0.12}
+          >
+            <div
+              className="matham-heading-wrap reveal-item"
+              style={{ '--reveal-delay': '0ms' }}
+            >
               <h1 className="matham-page-title">BECOME A VOLUNTEER</h1>
             </div>
 
-            <div className="enquire-form-wrap volunteer-form-wrap">
+            <div
+              className="enquire-form-wrap volunteer-form-wrap reveal-item"
+              style={{ '--reveal-delay': '160ms' }}
+            >
               <h2 className="enquire-title">Volunteer Registration</h2>
 
               {submitted ? (
@@ -304,7 +316,7 @@ export default function BecomeVolunteerPage() {
                 </button>
               </form>
             </div>
-          </section>
+          </ScrollReveal>
         </div>
       </main>
 

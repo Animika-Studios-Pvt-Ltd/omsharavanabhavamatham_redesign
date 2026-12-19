@@ -1,6 +1,7 @@
 import React from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
+import ScrollReveal from '../components/ScrollReveal';
 import { TEMPLES_LIST } from '../data/templesData';
 import { SOCIAL_IMPACT_PAGES } from '../data/socialImpactData';
 import './OmSharvanabhavaMathamPage.css';
@@ -75,30 +76,44 @@ export default function SitemapPage() {
           </nav>
 
           <section className="matham-intro-section">
-            <div className="matham-heading-wrap">
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
-              <h1 className="matham-page-title font-serif-heading">SITEMAP</h1>
-            </div>
+            <ScrollReveal threshold={0.18}>
+              <div
+                className="matham-heading-wrap reveal-item"
+                style={{ '--reveal-delay': '0ms' }}
+              >
+                <img
+                  src="/images/motif-1.webp"
+                  alt=""
+                  aria-hidden="true"
+                  className="matham-heading-motif"
+                />
+                <h1 className="matham-page-title font-serif-heading">SITEMAP</h1>
+              </div>
+            </ScrollReveal>
 
             <div className="row">
-              {SITEMAP_GROUPS.map((group) => (
-                <div key={group.title} className="col-12 col-md-4 mb-4">
-                  <h2 className="matham-mantapam-title font-serif-heading">{group.title}</h2>
-                  <ul className="list-unstyled">
-                    {group.links.map((item) => (
-                      <li key={item.href + item.label} className="mb-2">
-                        <a href={item.href} className="matham-breadcrumb-link">
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              {SITEMAP_GROUPS.map((group, groupIndex) => (
+                <ScrollReveal
+                  key={group.title}
+                  className="col-12 col-md-4 mb-4"
+                  threshold={0.12}
+                >
+                  <div
+                    className="reveal-item"
+                    style={{ '--reveal-delay': `${(groupIndex % 3) * 90}ms` }}
+                  >
+                    <h2 className="matham-mantapam-title font-serif-heading">{group.title}</h2>
+                    <ul className="list-unstyled">
+                      {group.links.map((item) => (
+                        <li key={item.href + item.label} className="mb-2">
+                          <a href={item.href} className="matham-breadcrumb-link">
+                            {item.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </section>

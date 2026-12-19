@@ -3,6 +3,7 @@ import { Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import MediaAudioPlay from '../components/MediaAudioPlay';
+import ScrollReveal from '../components/ScrollReveal';
 import PaymentModal from '../components/PaymentModal';
 import { POOJA_CARDS, POOJA_AUDIO_ITEMS } from '../data/poojaData';
 import '../components/MediaSection.css';
@@ -77,17 +78,29 @@ export default function PoojaPage() {
           </nav>
 
           <section className="pooja-section" aria-label="Pooja listings">
-            <div className="matham-heading-wrap">
-              <h1 className="matham-page-title">POOJA</h1>
-            </div>
+            <ScrollReveal threshold={0.18}>
+              <div
+                className="matham-heading-wrap reveal-item"
+                style={{ '--reveal-delay': '0ms' }}
+              >
+                <h1 className="matham-page-title">POOJA</h1>
+              </div>
+            </ScrollReveal>
 
             <div className="row pooja-grid">
-              {POOJA_CARDS.map((card) => {
+              {POOJA_CARDS.map((card, cardIndex) => {
                 const isOpen = openSevasId === card.id;
 
                 return (
-                  <div key={card.id} className="col-12 col-sm-6 col-lg-4">
-                    <article className="pooja-card">
+                  <ScrollReveal
+                    key={card.id}
+                    className="col-12 col-sm-6 col-lg-4"
+                    threshold={0.12}
+                  >
+                    <article
+                      className="pooja-card reveal-item"
+                      style={{ '--reveal-delay': `${(cardIndex % 3) * 90}ms` }}
+                    >
                       <div className="pooja-card-img-wrap">
                         <img
                           src={card.image}
@@ -141,15 +154,23 @@ export default function PoojaPage() {
                         </div>
                       </div>
                     </article>
-                  </div>
+                  </ScrollReveal>
                 );
               })}
             </div>
           </section>
 
-          <section className="matham-media-section" aria-label="Babaji's Divine Voice and Videos">
+          <ScrollReveal
+            as="section"
+            className="matham-media-section"
+            aria-label="Babaji's Divine Voice and Videos"
+            threshold={0.15}
+          >
             <div className="row">
-              <div className="col-12 col-md-6 media-col">
+              <div
+                className="col-12 col-md-6 media-col reveal-item is-from-left"
+                style={{ '--reveal-delay': '0ms' }}
+              >
                 <h2 className="media-heading">BABAJI&apos;S DIVINE VOICE</h2>
                 <div className="media-voice-card">
                   {POOJA_AUDIO_ITEMS.map((audio) => (
@@ -171,7 +192,10 @@ export default function PoojaPage() {
                 </div>
               </div>
 
-              <div className="col-12 col-md-6 media-col">
+              <div
+                className="col-12 col-md-6 media-col reveal-item is-from-right"
+                style={{ '--reveal-delay': '220ms' }}
+              >
                 <h2 className="media-heading">BABAJI&apos;S VIDEOS</h2>
                 <a
                   href="https://www.youtube.com/@sharavanababa/videos"
@@ -191,7 +215,7 @@ export default function PoojaPage() {
                 </a>
               </div>
             </div>
-          </section>
+          </ScrollReveal>
         </div>
       </main>
 

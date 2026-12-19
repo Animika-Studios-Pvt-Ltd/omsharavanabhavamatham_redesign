@@ -2,6 +2,7 @@ import React from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import ScrollReveal from '../components/ScrollReveal';
 import './OmSharvanabhavaMathamPage.css';
 import './YouthWingPage.css';
 
@@ -32,11 +33,16 @@ export default function YouthWingPage() {
             <span className="matham-breadcrumb-current">Youth Wing</span>
           </nav>
 
-          <section
+          <ScrollReveal
+            as="section"
             className="matham-intro-section youth-wing-intro"
             aria-labelledby="youth-wing-heading"
+            threshold={0.18}
           >
-            <div className="matham-heading-wrap">
+            <div
+              className="matham-heading-wrap reveal-item"
+              style={{ '--reveal-delay': '0ms' }}
+            >
               <img
                 src="/images/motif-1.webp"
                 alt=""
@@ -49,20 +55,26 @@ export default function YouthWingPage() {
             </div>
 
             <div className="matham-intro-flow">
-              <div className="matham-intro-image-wrap">
+              <div
+                className="matham-intro-image-wrap reveal-item is-from-left"
+                style={{ '--reveal-delay': '120ms' }}
+              >
                 <img
                   src="/images/youth-wing-inner.webp"
                   alt="Youth Wing"
                   className="matham-intro-image youth-wing-image"
                 />
               </div>
-              <div className="matham-intro-text">
+              <div
+                className="matham-intro-text reveal-item is-from-right"
+                style={{ '--reveal-delay': '280ms' }}
+              >
                 {PARAGRAPHS.map((text) => (
                   <p key={text.slice(0, 32)}>{text}</p>
                 ))}
               </div>
             </div>
-          </section>
+          </ScrollReveal>
 
           <ActionCardsSection />
         </div>

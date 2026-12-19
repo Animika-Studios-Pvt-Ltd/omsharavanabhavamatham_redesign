@@ -90,8 +90,8 @@ export default function SriSiddarsPage() {
               Home
             </a>
             <span className="matham-breadcrumb-sep">&gt;</span>
-            <span className="matham-breadcrumb-mid">Temples</span>
-            <span className="matham-breadcrumb-sep matham-breadcrumb-mid">&gt;</span>
+            <span>Temples</span>
+            <span className="matham-breadcrumb-sep">&gt;</span>
             <span className="matham-breadcrumb-current">Sri Siddars</span>
           </nav>
 
@@ -104,12 +104,6 @@ export default function SriSiddarsPage() {
               className="matham-heading-wrap reveal-item"
               style={{ '--reveal-delay': '0ms' }}
             >
-              <img
-                src="/images/motif-1.webp"
-                alt=""
-                aria-hidden="true"
-                className="matham-heading-motif"
-              />
               <h1 className="matham-page-title font-serif-heading">SRI SIDDARS</h1>
             </div>
 
