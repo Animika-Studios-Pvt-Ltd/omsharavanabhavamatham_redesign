@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import ScrollReveal from './ScrollReveal';
+import AnimatedList from './AnimatedList';
 import { getUpcomingEvents, parseEventsCsv } from '../data/eventsData';
 import './NewsCalendarSection.css';
 
@@ -24,12 +25,20 @@ export default function NewsCalendarSection() {
   const [events, setEvents] = useState(INITIAL_EVENTS);
   const [currentDate, setCurrentDate] = useState(() => getInitialMonthDate(INITIAL_EVENTS));
   const [selectedDateISO, setSelectedDateISO] = useState(null);
+  const [listHeight, setListHeight] = useState(365);
 
   const eventDates = useMemo(() => new Set(events.map((ev) => ev.date)), [events]);
+  const newsItems = useMemo(
+    () => events.map((item) => ({ ...item, id: `${item.date}-${item.title}` })),
+    [events],
+  );
 
+  const newsCardRef = useRef(null);
   const newsListRef = useRef(null);
   const isProgrammaticScrollRef = useRef(false);
   const scrollTimerRef = useRef(null);
+  const viewRef = useRef({ year: currentDate.getFullYear(), month: currentDate.getMonth() });
+  viewRef.current = { year: currentDate.getFullYear(), month: currentDate.getMonth() };
 
   useEffect(() => {
     let cancelled = false;
@@ -58,19 +67,29 @@ export default function NewsCalendarSection() {
   const firstDayOfMonth = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
 
+  const getNewsViewport = () => {
+    if (newsListRef.current) return newsListRef.current;
+    const viewport = newsCardRef.current?.querySelector('.animated-list__viewport') ?? null;
+    newsListRef.current = viewport;
+    return viewport;
+  };
+
   const scrollNewsToSelector = (selector) => {
-    const container = newsListRef.current;
+    const container = getNewsViewport();
     if (!container) return;
     const target = container.querySelector(selector);
     if (!target) return;
+    const row = target.closest('.animated-list__item') || target;
+    const track = row.parentElement;
 
     isProgrammaticScrollRef.current = true;
     if (scrollTimerRef.current) {
       clearTimeout(scrollTimerRef.current);
     }
 
+    const padTop = parseFloat(getComputedStyle(container).paddingTop) || 0;
     container.scrollTo({
-      top: target.offsetTop,
+      top: Math.max(0, (track?.offsetTop || 0) + row.offsetTop - padTop),
       behavior: 'smooth',
     });
 
@@ -79,25 +98,76 @@ export default function NewsCalendarSection() {
     }, 500);
   };
 
-  const handleNewsScroll = () => {
-    if (isProgrammaticScrollRef.current) return;
-    const container = newsListRef.current;
-    if (!container) return;
+  useLayoutEffect(() => {
+    const card = newsCardRef.current;
+    if (!card) return undefined;
 
-    const scrollTop = container.scrollTop;
-    const items = container.querySelectorAll('.news-item');
-    for (const item of items) {
-      if (item.offsetTop + item.offsetHeight > scrollTop + 12) {
-        const dateStr = item.getAttribute('data-date');
-        if (!dateStr) break;
-        const [evYear, evMonth] = dateStr.split('-').map(Number);
-        if (evYear !== year || evMonth - 1 !== month) {
-          setCurrentDate(new Date(evYear, evMonth - 1, 1));
+    const fitWholeRows = () => {
+      const viewport = card.querySelector('.animated-list__viewport');
+      const item = card.querySelector('.animated-list__item');
+      const track = card.querySelector('.animated-list__track');
+      if (!viewport || !item || !track) return;
+
+      const rowH = item.offsetHeight;
+      if (!rowH) return;
+      const viewportStyle = getComputedStyle(viewport);
+      const pad = parseFloat(viewportStyle.paddingTop) + parseFloat(viewportStyle.paddingBottom);
+      const gap = parseFloat(getComputedStyle(track).rowGap || getComputedStyle(track).gap) || 0;
+      const cardStyle = getComputedStyle(card);
+      const inner = card.clientHeight - parseFloat(cardStyle.paddingTop) - parseFloat(cardStyle.paddingBottom);
+      const stacked = window.innerWidth < 768;
+      const limit = stacked ? 366 : Math.max(inner, 366);
+      const count = Math.max(1, Math.floor((limit - pad + gap) / (rowH + gap)));
+      const items = track.querySelectorAll('.animated-list__item');
+      const fittedCount = Math.min(count, items.length);
+      const last = items[fittedCount - 1];
+      const next = items[fittedCount];
+      const height = next
+        ? Math.floor(track.offsetTop + next.offsetTop)
+        : last
+          ? Math.ceil(track.offsetTop + last.offsetTop + last.offsetHeight + parseFloat(viewportStyle.paddingBottom))
+          : Math.round(pad + count * rowH + Math.max(0, count - 1) * gap);
+      setListHeight((prev) => (prev === height ? prev : height));
+    };
+
+    fitWholeRows();
+    const observer = new ResizeObserver(fitWholeRows);
+    observer.observe(card);
+    window.addEventListener('resize', fitWholeRows);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fitWholeRows);
+    };
+  }, [events]);
+
+  useEffect(() => {
+    const viewport = getNewsViewport();
+    if (!viewport) return undefined;
+
+    const handleNewsScroll = () => {
+      if (isProgrammaticScrollRef.current) return;
+      const scrollTop = viewport.scrollTop;
+      const items = viewport.querySelectorAll('.animated-list__item');
+      const track = viewport.querySelector('.animated-list__track');
+      const trackOffset = track?.offsetTop || 0;
+      const { year: viewYear, month: viewMonth } = viewRef.current;
+
+      for (const item of items) {
+        if (trackOffset + item.offsetTop + item.offsetHeight > scrollTop + 12) {
+          const dateStr = item.querySelector('[data-date]')?.getAttribute('data-date');
+          if (!dateStr) break;
+          const [evYear, evMonth] = dateStr.split('-').map(Number);
+          if (evYear !== viewYear || evMonth - 1 !== viewMonth) {
+            setCurrentDate(new Date(evYear, evMonth - 1, 1));
+          }
+          break;
         }
-        break;
       }
-    }
-  };
+    };
+
+    viewport.addEventListener('scroll', handleNewsScroll, { passive: true });
+    return () => viewport.removeEventListener('scroll', handleNewsScroll);
+  }, []);
 
   const changeMonth = (nextDate) => {
     setCurrentDate(nextDate);
@@ -127,6 +197,10 @@ export default function NewsCalendarSection() {
   for (let d = 1; d <= daysInMonth; d++) {
     calendarCells.push(d);
   }
+  // Always reserve six week rows so changing months does not resize the section.
+  while (calendarCells.length < 42) {
+    calendarCells.push(null);
+  }
 
   return (
     <section className="container news-calendar-section" aria-label="News, Events, and Calendar">
@@ -144,31 +218,39 @@ export default function NewsCalendarSection() {
           />
           <h2 className="news-calendar-heading font-serif-heading">NEWS &amp; EVENTS</h2>
 
-          <div className="news-card">
-            <ul
-              ref={newsListRef}
-              className="news-list"
-              onScroll={handleNewsScroll}
-            >
-              {events.map((item) => {
+          <div className="news-card" ref={newsCardRef}>
+            <AnimatedList
+              className="news-animated-list"
+              items={newsItems}
+              animation="pop"
+              theme="light"
+              frame={false}
+              displayScrollbar={false}
+              showGradients={false}
+              gap={2}
+              radius={10}
+              width="100%"
+              maxHeight={listHeight}
+              accentColor="#890315"
+              selectOnHover={false}
+              enableArrowNavigation={false}
+              onItemSelect={(item) => setSelectedDateISO(item.date)}
+              renderItem={(item) => {
                 const isHighlighted = selectedDateISO === item.date;
                 return (
-                  <li
-                    key={`${item.date}-${item.title}`}
+                  <div
                     data-date={item.date}
-                    className={`news-item${isHighlighted ? ' news-item-highlighted' : ''}`}
+                    className={`news-item-left${isHighlighted ? ' news-item-highlighted' : ''}`}
                   >
-                    <div className="news-item-left">
-                      <div className="news-date-badge">
-                        <span className="news-date-day">{item.day}</span>
-                        <span className="news-date-month">{item.month}</span>
-                      </div>
-                      <span className="news-item-title">{item.title}</span>
+                    <div className="news-date-badge">
+                      <span className="news-date-day">{item.day}</span>
+                      <span className="news-date-month">{item.month}</span>
                     </div>
-                  </li>
+                    <span className="news-item-title">{item.title}</span>
+                  </div>
                 );
-              })}
-            </ul>
+              }}
+            />
           </div>
         </div>
 

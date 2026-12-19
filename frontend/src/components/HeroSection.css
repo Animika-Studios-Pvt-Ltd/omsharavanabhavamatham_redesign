@@ -303,7 +303,8 @@
 
 @media (max-width: 480px) {
   .hero-section:not(.is-inner) {
-    padding-top: 28px;
+    /* iPhone SE: keep the homepage navbar flush with the top of the screen */
+    padding-top: 0;
   }
 
   .hero-section.is-inner {
@@ -325,7 +326,7 @@
 
 @media (max-width: 360px) {
   .hero-section:not(.is-inner) {
-    padding-top: 12px;
+    padding-top: 0;
   }
 
   .hero-section.is-inner {
