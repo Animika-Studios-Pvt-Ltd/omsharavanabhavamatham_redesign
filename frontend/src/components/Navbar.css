@@ -96,6 +96,12 @@
   transition: color 150ms ease;
 }
 
+.navbar-home-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .navbar-item:hover > .navbar-link,
 .navbar-item:focus-within > .navbar-link {
   color: #1aa8b0;
@@ -337,6 +343,11 @@
   .navbar-caret {
     width: 11px;
     height: 11px;
+  }
+
+  .navbar-home-icon {
+    width: 16px;
+    height: 16px;
   }
 
   .navbar-logo-link {

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import ScrollReveal from '../components/ScrollReveal';
 import PaymentModal from '../components/PaymentModal';
 import { TEMPLES_LIST } from '../data/templesData';
 import { POOJA_CARDS } from '../data/poojaData';
@@ -89,8 +90,15 @@ export default function TemplePage({ slug }) {
             <span className="matham-breadcrumb-current">{temple.title}</span>
           </nav>
 
-          <section className="matham-intro-section">
-            <div className="matham-heading-wrap">
+          <ScrollReveal
+            as="section"
+            className="matham-intro-section"
+            threshold={0.18}
+          >
+            <div
+              className="matham-heading-wrap reveal-item"
+              style={{ '--reveal-delay': '0ms' }}
+            >
               <img
                 src="/images/motif-1.webp"
                 alt=""
@@ -141,14 +149,20 @@ export default function TemplePage({ slug }) {
             </div>
 
             <div className="matham-intro-flow">
-              <div className="matham-intro-image-wrap">
+              <div
+                className="matham-intro-image-wrap reveal-item is-from-left"
+                style={{ '--reveal-delay': '120ms' }}
+              >
                 <img
                   src={temple.image}
                   alt={temple.title}
                   className="matham-intro-image"
                 />
               </div>
-              <div className="matham-intro-text">
+              <div
+                className="matham-intro-text reveal-item is-from-right"
+                style={{ '--reveal-delay': '280ms' }}
+              >
                 {temple.paragraphs.map((text, idx) => (
                   <p key={idx}>{text}</p>
                 ))}
@@ -157,14 +171,23 @@ export default function TemplePage({ slug }) {
                 ))}
               </div>
             </div>
-          </section>
+          </ScrollReveal>
 
           <ActionCardsSection />
 
-          <section className="matham-mantapam-section" aria-label="Related Temples">
+          <ScrollReveal
+            as="section"
+            className="matham-mantapam-section"
+            aria-label="Related Temples"
+            threshold={0.15}
+          >
             <div className="row">
-              {nextTemples.map((item) => (
-                <div key={item.slug} className="col-12 col-xl-6">
+              {nextTemples.map((item, cardIndex) => (
+                <div
+                  key={item.slug}
+                  className={`col-12 col-xl-6 reveal-item ${cardIndex % 2 === 0 ? 'is-from-left' : 'is-from-right'}`}
+                  style={{ '--reveal-delay': `${120 + cardIndex * 140}ms` }}
+                >
                   <article className="matham-mantapam-card">
                     <h2 className="matham-mantapam-title">{item.title}</h2>
                     <div className="matham-mantapam-img-wrap">
@@ -183,7 +206,7 @@ export default function TemplePage({ slug }) {
                 </div>
               ))}
             </div>
-          </section>
+          </ScrollReveal>
         </div>
       </main>
 

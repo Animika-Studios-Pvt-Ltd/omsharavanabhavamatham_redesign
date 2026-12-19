@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Home, Menu, X } from 'lucide-react';
 import { FACILITIES_CANONICAL } from '../data/mathamData';
 import './Navbar.css';
 
@@ -77,8 +77,8 @@ export default function Navbar() {
           <ul className="navbar-menu">
             {!onHome && (
               <li className="navbar-item navbar-item-home">
-                <a href="/" className="navbar-link navbar-home-link">
-                  Home
+                <a href="/" className="navbar-link navbar-home-link" aria-label="Home">
+                  <Home className="navbar-home-icon" aria-hidden="true" />
                 </a>
               </li>
             )}

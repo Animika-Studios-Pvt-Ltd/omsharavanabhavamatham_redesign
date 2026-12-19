@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import HeroSection from '../components/HeroSection';
 import Footer from '../components/Footer';
 import ActionCardsSection from '../components/ActionCardsSection';
+import ScrollReveal from '../components/ScrollReveal';
 import MorphSlider from '../components/MorphSlider';
 import { SIDDARS_LIST } from '../data/siddarsData';
 import './OmSharvanabhavaMathamPage.css';
@@ -94,8 +95,15 @@ export default function SriSiddarsPage() {
             <span className="matham-breadcrumb-current">Sri Siddars</span>
           </nav>
 
-          <section className="matham-intro-section siddars-intro-section">
-            <div className="matham-heading-wrap">
+          <ScrollReveal
+            as="section"
+            className="matham-intro-section siddars-intro-section"
+            threshold={0.18}
+          >
+            <div
+              className="matham-heading-wrap reveal-item"
+              style={{ '--reveal-delay': '0ms' }}
+            >
               <img
                 src="/images/motif-1.webp"
                 alt=""
@@ -105,13 +113,19 @@ export default function SriSiddarsPage() {
               <h1 className="matham-page-title font-serif-heading">SRI SIDDARS</h1>
             </div>
 
-            <div className="siddars-emblem-wrap">
+            <div
+              className="siddars-emblem-wrap reveal-item"
+              style={{ '--reveal-delay': '120ms' }}
+            >
               <div className="siddars-teardrop">
                 <img src="/images/siddar.webp" alt="Sri Siddars" className="siddars-teardrop-img" />
               </div>
             </div>
 
-            <div className="siddars-intro-copy">
+            <div
+              className="siddars-intro-copy reveal-item"
+              style={{ '--reveal-delay': '280ms' }}
+            >
               <p>
                 Inside the Sri Shirdi Sai Baba Temple, idols of 18 Siddars (great saints) have been
                 consecrated. Each of these 18 Siddars has lived for hundreds of years conducting
@@ -132,7 +146,7 @@ export default function SriSiddarsPage() {
               </p>
               <p>The eighteen revered great saints include,</p>
             </div>
-          </section>
+          </ScrollReveal>
         </div>
 
         {/* Full-width Light Teal 18 Siddhas Slider Band */}
@@ -150,8 +164,11 @@ export default function SriSiddarsPage() {
           }}
         >
           <div className="container">
-            <div className="row">
-              <div className="col-12 col-md-4">
+            <ScrollReveal className="row" threshold={0.18}>
+              <div
+                className="col-12 col-md-4 reveal-item is-fade"
+                style={{ '--reveal-delay': '120ms' }}
+              >
                 <div className="siddars-portrait-wrap">
                   {sliderReady ? (
                     <MorphSlider
@@ -182,7 +199,10 @@ export default function SriSiddarsPage() {
                   )}
                 </div>
               </div>
-              <div className="col-12 col-md-8">
+              <div
+                className="col-12 col-md-8 reveal-item is-from-right"
+                style={{ '--reveal-delay': '280ms' }}
+              >
                 <div className="siddars-detail-panel">
                   <div className="matham-heading-wrap">
                     <img
@@ -261,7 +281,7 @@ export default function SriSiddarsPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </section>
 
