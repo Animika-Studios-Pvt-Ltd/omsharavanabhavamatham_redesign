@@ -39,10 +39,10 @@ export default function DevoteeExperiencePage() {
   };
 
   return (
-    <div className="app-container">
+    <div className="app-container devotee-experience-page">
       <main>
         <HeroSection
-          bannerSrc="/images/inner-page-banner-1.webp?v=3"
+          bannerSrc="/images/devotte-ex.webp"
           bannerAlt="Devotee Experience"
           useCurveMask
         />

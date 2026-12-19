@@ -8,6 +8,7 @@ import ScrollReveal from '../components/ScrollReveal';
 import { BABAJI_PAGES } from '../data/babajiData';
 import '../components/MediaSection.css';
 import './OmSharvanabhavaMathamPage.css';
+import './BabajiBirthPage.css';
 
 const LIFE_SLUGS = [
   '/babajis-birth',
@@ -79,10 +80,10 @@ export default function BabajiBirthPage() {
   }, []);
 
   return (
-    <div className="app-container">
+    <div className="app-container babaji-birth-page">
       <main>
         <HeroSection
-          bannerSrc="/images/inner-page-banner-1.webp?v=3"
+          bannerSrc="/images/babaji-birth.webp"
           bannerAlt="Babaji's Birth"
           useCurveMask
         />

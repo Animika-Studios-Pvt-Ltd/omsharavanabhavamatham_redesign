@@ -1,3 +1,79 @@
+/*
+  Babaji stands on the left of this banner. Phone layouts crop with
+  cover + center, which cuts him out of the frame.
+*/
+@media (max-width: 767px) {
+  .devotee-experience-page .hero-section.is-inner .hero-banner-img {
+    object-fit: cover;
+    object-position: 16% top;
+    -webkit-mask-image:
+      linear-gradient(#000 0 0),
+      url('/images/banner-curve-mask.webp');
+    mask-image:
+      linear-gradient(#000 0 0),
+      url('/images/banner-curve-mask.webp');
+    -webkit-mask-size: 100% 82%, 100% 100%;
+    mask-size: 100% 82%, 100% 100%;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-repeat: no-repeat, no-repeat;
+    -webkit-mask-position: top, center;
+    mask-position: top, center;
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+}
+
+/*
+  Below 1200 the banner is short, and the hanging logo covers Babaji
+  on the left. Give the frame more height, shift the art down, and
+  keep the curved bottom on the frame.
+*/
+@media (min-width: 768px) and (max-width: 1199px) {
+  .devotee-experience-page .hero-section.is-inner .hero-banner-media {
+    overflow: hidden;
+    background-color: #53a3b3;
+    -webkit-mask-image:
+      linear-gradient(#000 0 0),
+      url('/images/banner-curve-mask.webp');
+    mask-image:
+      linear-gradient(#000 0 0),
+      url('/images/banner-curve-mask.webp');
+    -webkit-mask-size: 100% 82%, 100% 100%;
+    mask-size: 100% 82%, 100% 100%;
+    -webkit-mask-repeat: no-repeat, no-repeat;
+    mask-repeat: no-repeat, no-repeat;
+    -webkit-mask-position: top, center;
+    mask-position: top, center;
+    -webkit-mask-composite: source-over;
+    mask-composite: add;
+  }
+
+  .devotee-experience-page .hero-section.is-inner .hero-banner-img {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .devotee-experience-page .hero-section.is-inner .hero-banner-media,
+  .devotee-experience-page .hero-section.is-inner .hero-banner-img {
+    height: 250px;
+    min-height: 250px;
+  }
+
+  .devotee-experience-page .hero-section.is-inner .hero-banner-img {
+    object-fit: cover;
+    object-position: 8% top;
+    transform: translateY(58px);
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  .devotee-experience-page .hero-section.is-inner .hero-banner-img {
+    transform: translateY(36px);
+  }
+}
+
 .devotee-accordion {
   background-color: #fdf2d6;
   border-radius: 10px;
