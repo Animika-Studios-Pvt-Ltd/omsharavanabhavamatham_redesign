@@ -13,6 +13,7 @@ const SITEMAP_GROUPS = [
       { label: 'Home', href: '/' },
       { label: 'Pooja', href: '/pooja' },
       { label: 'Social Impact', href: '/social-impact' },
+      { label: 'Ashrams & Centres', href: '/ashrams-and-centres' },
       { label: 'Youth Wing', href: '/youth-wing' },
       { label: 'Become a Volunteer', href: '/become-a-volunteer' },
       { label: 'Contact Us', href: '/contact-us' },

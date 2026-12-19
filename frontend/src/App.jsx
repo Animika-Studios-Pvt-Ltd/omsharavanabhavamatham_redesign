@@ -16,6 +16,7 @@ import PoojaPage from './pages/PoojaPage';
 import SocialImpactPage from './pages/SocialImpactPage';
 import SocialImpactDetailPage from './pages/SocialImpactDetailPage';
 import ContactUsPage from './pages/ContactUsPage';
+import AshramsCentresPage from './pages/AshramsCentresPage';
 import YouthWingPage from './pages/YouthWingPage';
 import BecomeVolunteerPage from './pages/BecomeVolunteerPage';
 import SitemapPage from './pages/SitemapPage';
@@ -92,6 +93,10 @@ export default function App() {
 
   if (pathname === '/contact-us') {
     return <ContactUsPage />;
+  }
+
+  if (pathname === '/ashrams-and-centres') {
+    return <AshramsCentresPage />;
   }
 
   if (pathname === '/sitemap') {

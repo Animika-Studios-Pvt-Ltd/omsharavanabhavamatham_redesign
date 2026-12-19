@@ -41,7 +41,7 @@ export default function Footer() {
                 <li><a href="/sitemap" className="footer-link">Sitemap</a></li>
                 <li><a href="/babajis-birth" className="footer-link">Sri Sharavana Baba</a></li>
                 <li><a href="/om-sharvanababa-matham" className="footer-link">Matham</a></li>
-                <li><a href="/#how-to-get-here" className="footer-link">Ashrams &amp; Centres</a></li>
+                <li><a href="/ashrams-and-centres" className="footer-link">Ashrams &amp; Centres</a></li>
                 <li><a href="/sri-maha-ganapathi-temple" className="footer-link">Temples</a></li>
               </ul>
             </div>

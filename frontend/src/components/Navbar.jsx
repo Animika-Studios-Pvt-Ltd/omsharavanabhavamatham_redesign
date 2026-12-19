@@ -40,7 +40,7 @@ const NAV_LINKS = [
   },
   { label: 'POOJA', href: '/pooja' },
   { label: 'SOCIAL IMPACT', href: '/social-impact' },
-  { label: 'ASHRAMS & CENTRES', href: '#' },
+  { label: 'ASHRAMS & CENTRES', href: '/ashrams-and-centres' },
   { label: 'CONTACT US', href: '/contact-us' },
 ];
 
