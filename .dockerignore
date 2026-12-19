@@ -1,0 +1,14 @@
+.git
+.gitignore
+.wrangler
+.dev.vars
+node_modules
+frontend/node_modules
+frontend/dist
+dist
+coverage
+*.log
+.env
+.env.*
+**/.DS_Store
+**/Thumbs.db
