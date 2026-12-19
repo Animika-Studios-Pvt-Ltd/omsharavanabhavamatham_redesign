@@ -110,9 +110,11 @@ export default function PoojaPage() {
                           >
                             Book a Pooja
                           </button>
-                          <a href={card.moreHref} className="pooja-btn pooja-btn-outline">
-                            More
-                          </a>
+                          {card.id !== 'others' && (
+                            <a href={card.moreHref} className="pooja-btn pooja-btn-outline">
+                              More
+                            </a>
+                          )}
                         </div>
 
                         <div

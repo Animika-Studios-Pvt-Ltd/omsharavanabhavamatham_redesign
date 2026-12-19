@@ -62,11 +62,11 @@
   white-space: nowrap;
 }
 
-/* ~992–1199 (e.g. 1126): 3-col row — titles were stuck near 16px */
+/* ~992–1199: 3-col cards are narrow, so keep titles on one line */
 @media (min-width: 992px) and (max-width: 1199px) {
-  .pooja-card-title {
-    font-size: 22px;
-    white-space: normal;
+  .pooja-page-content .pooja-card-title {
+    font-size: 21px;
+    white-space: nowrap;
   }
 }
 

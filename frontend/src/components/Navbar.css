@@ -306,37 +306,47 @@
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
-  .navbar-desktop-nav {
-    padding-top: 0;
-    padding-left: 12px;
-  }
-
-  .navbar-menu {
-    gap: 12px;
-  }
-
-  .navbar-link {
-    font-size: 12.5px;
-    letter-spacing: 0.1px;
-  }
-
-  .navbar-caret {
-    width: 12px;
-    height: 12px;
+  .navbar-header {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
   .navbar-bar {
-    padding: 12px 24px;
+    width: 100%;
+    padding: 10px 40px 10px 16px;
+  }
+
+  .navbar-desktop-nav {
+    padding-top: 0;
+    padding-left: 20px;
+    padding-right: 0;
+    justify-content: flex-start;
+  }
+
+  .navbar-menu {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .navbar-link {
+    font-size: clamp(12px, 1.08vw, 13px);
+    letter-spacing: 0.08px;
+  }
+
+  .navbar-caret {
+    width: 11px;
+    height: 11px;
   }
 
   .navbar-logo-link {
-    margin-bottom: -96px;
+    margin-bottom: -90px;
   }
 
   .navbar-logo-img {
-    top: -20px;
-    width: clamp(124px, 12.5vw, 148px);
-    margin-left: 8px;
+    top: -16px;
+    width: clamp(104px, 10vw, 126px);
+    margin-left: 0;
   }
 }
 
@@ -378,21 +388,6 @@
   }
 }
 
-@media (min-width: 992px) and (max-width: 1099px) {
-  .navbar-desktop-nav {
-    padding-left: 6px;
-  }
-
-  .navbar-menu {
-    gap: 8px;
-  }
-
-  .navbar-link {
-    font-size: 11.5px;
-    letter-spacing: 0;
-  }
-}
-
 @media (max-width: 991px) {
   .navbar-header {
     padding-left: 0;
@@ -421,6 +416,17 @@
 
   .navbar-mobile-btn {
     margin-top: 10px;
+  }
+}
+
+/* Tablet header: keep the hanging logo smaller than the phone-to-desktop jump. */
+@media (min-width: 768px) and (max-width: 991px) {
+  .navbar-logo-link {
+    margin-bottom: -66px;
+  }
+
+  .navbar-logo-img {
+    width: 114px;
   }
 }
 

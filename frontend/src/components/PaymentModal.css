@@ -73,14 +73,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--pay-maroon);
   color: #ffffff;
   cursor: pointer;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.pooja-pay-close svg {
+  width: 12px;
+  height: 12px;
 }
 
 .pooja-pay-close:hover {
