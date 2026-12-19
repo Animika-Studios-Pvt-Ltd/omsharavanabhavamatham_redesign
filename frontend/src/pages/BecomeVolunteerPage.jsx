@@ -28,7 +28,7 @@ const INITIAL_FORM = {
 };
 
 const VOLUNTEER_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbxHmRcV12h3WzmPFda_1pdBpiq8eg9Hu6gqI3YIBiJKdy0QQ97B8T6c9WhPFbpLpRUrrg/exec';
+  'https://script.google.com/macros/s/AKfycbyVJaWaSMt8YVYuLeKZqvBo7PMKX6SrXYbLv098pQDQL3ttVR9k8GWe56zzV3ow7pCTJQ/exec';
 
 export default function BecomeVolunteerPage() {
   const [form, setForm] = useState(INITIAL_FORM);
