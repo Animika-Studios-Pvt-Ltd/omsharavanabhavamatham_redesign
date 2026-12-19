@@ -110,20 +110,40 @@ export default function SocialImpactSection() {
               />
 
               <div className="social-impact-body">
-                <div key={`copy-${fadeKey}`} className="social-impact-slide">
-                  <h3 className="social-impact-subheading social-impact-reveal is-title">
-                    {item.title}
-                  </h3>
-                  <p className="social-impact-text social-impact-reveal is-text">
-                    {item.paragraphs[0]}
-                  </p>
-                  <a
-                    href={item.slug}
-                    className="btn social-impact-btn social-impact-reveal is-btn"
-                  >
-                    Read More
-                  </a>
-                </div>
+                {SOCIAL_IMPACT_PAGES.map((page, pageIndex) => {
+                  const active = pageIndex === index;
+                  return (
+                    <div
+                      key={active ? `copy-${fadeKey}` : page.slug}
+                      className={`social-impact-slide${active ? ' is-active' : ''}`}
+                      aria-hidden={!active}
+                    >
+                      <h3
+                        className={`social-impact-subheading${
+                          active ? ' social-impact-reveal is-title' : ''
+                        }`}
+                      >
+                        {page.title}
+                      </h3>
+                      <p
+                        className={`social-impact-text${
+                          active ? ' social-impact-reveal is-text' : ''
+                        }`}
+                      >
+                        {page.paragraphs[0]}
+                      </p>
+                      <a
+                        href={page.slug}
+                        className={`btn social-impact-btn${
+                          active ? ' social-impact-reveal is-btn' : ''
+                        }`}
+                        tabIndex={active ? undefined : -1}
+                      >
+                        Read More
+                      </a>
+                    </div>
+                  );
+                })}
               </div>
 
               <div className="social-impact-controls">

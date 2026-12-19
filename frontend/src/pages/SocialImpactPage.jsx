@@ -31,7 +31,7 @@ export default function SocialImpactPage() {
           useCurveMask
         />
 
-        <div className="container matham-page-content pooja-page-content">
+        <div className="container matham-page-content pooja-page-content social-impact-page">
           <nav className="matham-breadcrumb" aria-label="Breadcrumb">
             <a href="/" className="matham-breadcrumb-link">
               Home
@@ -46,12 +46,6 @@ export default function SocialImpactPage() {
                 className="matham-heading-wrap reveal-item"
                 style={{ '--reveal-delay': '0ms' }}
               >
-                <img
-                  src="/images/motif-1.webp"
-                  alt=""
-                  aria-hidden="true"
-                  className="matham-heading-motif"
-                />
                 <h1 className="matham-page-title">SOCIAL IMPACT</h1>
               </div>
 

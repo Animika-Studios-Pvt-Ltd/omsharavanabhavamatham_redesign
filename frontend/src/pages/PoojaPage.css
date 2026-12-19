@@ -461,6 +461,40 @@
   }
 }
 
+/* Responsive widths: card titles stay larger than the Donate / Read More labels.
+   Desktop and large screens keep the existing title size. */
+@media (max-width: 1199px) {
+  .social-impact-page .pooja-card-title {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+}
+
+/* Donate and Read More share one size on the Social Impact listing. */
+.social-impact-page .pooja-card-actions .pooja-btn {
+  min-width: 104px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+@media (max-width: 991px) {
+  .social-impact-page .pooja-card-actions .pooja-btn {
+    min-width: 85px;
+  }
+}
+
+@media (max-width: 767px) {
+  .social-impact-page .pooja-card-actions .pooja-btn {
+    min-width: 92px;
+  }
+}
+
+@media (max-width: 400px) {
+  .social-impact-page .pooja-card-actions .pooja-btn {
+    min-width: 83px;
+  }
+}
+
 .pooja-grid + .social-impact-copy {
   margin-top: 8px;
   margin-bottom: 0;
