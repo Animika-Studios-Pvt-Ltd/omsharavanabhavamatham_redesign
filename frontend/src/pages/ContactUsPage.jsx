@@ -27,7 +27,7 @@ const INITIAL_FORM = {
 };
 
 const CONTACT_SCRIPT_URL =
-  'https://script.google.com/macros/s/AKfycbzYN-9u8xGuh6a-Pbz6yv-OTFK6XiG7dyvwJL9lBNiAnxiTIynf3wfRMCuaqAXmxa9dgw/exec';
+  'https://script.google.com/macros/s/AKfycbzcqWmFjnYDslESPH8c24LRGZzr4Hq_V78dAXlXbB-_Nz8ms5_mOeYpNCmoRnXjZgY6/exec';
 
 export default function ContactUsPage() {
   const [form, setForm] = useState(INITIAL_FORM);
